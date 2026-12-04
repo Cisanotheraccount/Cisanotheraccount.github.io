@@ -1,4 +1,10 @@
 (() => {
+  const requested = new URLSearchParams(location.search);
+  const rootEntry = location.pathname.endsWith('/') || location.pathname.endsWith('/index.html');
+  if (rootEntry && (requested.has('from') || requested.has('to'))) {
+    location.replace('./walk.html' + location.search + location.hash);
+    return;
+  }
   const sections = Array.from(document.querySelectorAll('main > section'));
   const chapterLinks = Array.from(document.querySelectorAll('.chapter-index a'));
   const campusTabs = Array.from(document.querySelectorAll('.campus-switch button'));

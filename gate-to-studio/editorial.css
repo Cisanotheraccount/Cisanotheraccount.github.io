@@ -1,0 +1,39 @@
+@font-face {
+  font-family: Inter; src: url('./process-assets/fonts/inter-latin.woff2') format('woff2');
+  font-style: normal; font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk'; src: url('./process-assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-style: normal; font-weight: 300 700; font-display: swap;
+}
+@media screen {
+  :root {
+    color-scheme: dark; --paper: #0d1723; --ink: #eff3f5; --blue: #b9d9eb; --muted: #b4c1ce;
+    --line: rgb(185 217 235 / 22%); --page: clamp(18px, 4.2vw, 104px);
+    --display: 'Space Grotesk', Arial, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  html, body { margin: 0; color: var(--ink); background: var(--paper); }
+  body { -webkit-font-smoothing: antialiased; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(12px, 1.5vw, 30px) var(--page); }
+  .brand { color: var(--ink); font: 500 clamp(.96rem, 1.15vw, 1.28rem)/1.16 var(--display); letter-spacing: -.04em; text-decoration: none; }
+  .site-nav { border-radius: 99px; padding: 3px; display: flex; align-items: center; }
+  .site-nav a { color: inherit; text-decoration: none; border-radius: 99px; padding: 0 .95rem; min-height: 39px; display: inline-flex; align-items: center; justify-content: center; font-size: .87rem; letter-spacing: -.016em; }
+  .site-nav a[aria-current="page"], .site-nav a:hover { background-color: rgb(185 217 235 / 18%); }
+  .site-nav a:focus-visible { outline-offset: -2px; }
+  .begin, .text-link { display: inline-flex; align-items: center; justify-content: center; gap: .8em; min-height: 44px; font-size: clamp(.95rem, 1.05vw, 1.16rem); font-weight: 500; text-decoration: none; }
+  .begin { padding: .48em 1.3em; border: 1px solid var(--blue); border-radius: 100px; background: var(--blue); color: #172837; }
+  .text-link { color: var(--ink); text-decoration: underline; text-underline-offset: .28em; text-decoration-color: #8899a9; }
+  .begin:hover { background: #d4ebf8; }
+  .text-link:hover { color: var(--blue); }
+  :where(a,button,summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .sources-link { color: var(--muted); font-size: .84rem; text-underline-offset: .2em; }
+}
+@media screen and (max-width: 540px) {
+  .site-header { gap: .65rem; }
+  .site-nav a { min-height: 38px; font-size: .82rem; padding-inline: .76rem; }
+  .brand { max-width: 11em; }
+}
+@media (forced-colors: active) {
+  .begin, .site-nav a[aria-current] { border: 1px solid ButtonText; }
+}

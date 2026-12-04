@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#08182b">
+  <title>Morningside Photographs · Columbia</title>
+  <link rel="stylesheet" href="./atlas-glass.css">
+  <link rel="stylesheet" href="./photographs.css">
+  <link rel="stylesheet" href="./reader-navigation.css">
+  <script defer src="./vendor/liquid-glass.js"></script>
+  <script defer src="./atlas-glass.js"></script>
+  <script defer src="./photographs.js"></script>
+</head>
+<body>
+  <nav class="reader-nav atlas-glass" data-atlas-glass aria-label="Project views">
+    <a href="./index.html">Walk</a>
+    <a href="./atlas.html">Atlas</a>
+    <span aria-current="page">Photographs</span>
+  </nav>
+
+  <main class="photographs" aria-label="Morningside photographs by Ci Song">
+    <figure class="exposure" id="low">
+      <img class="projection" src="./opening-views/low.jpg" width="1920" height="1080" fetchpriority="high" alt="A green urn stands beside the sunlit columns of Low Library.">
+      <figcaption>
+        <p class="credit">Ci Song <span aria-hidden="true">·</span> Frame 065</p>
+        <h1>Low Plaza</h1>
+        <p class="observation">An urn at the top of the library steps.</p>
+        <a class="original" href="./landmarks/low.jpg" aria-label="Open the full Low Plaza panorama">Full panorama <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+
+    <figure class="exposure" id="court">
+      <img class="projection" src="./opening-views/court.jpg" width="1920" height="1080" alt="A curled black sculpture on the lawn, with the rear columns of Low Library beyond.">
+      <figcaption>
+        <p class="credit">Ci Song <span aria-hidden="true">·</span> Frame 135</p>
+        <h1>Low–Uris Court</h1>
+        <p class="observation">A black sculpture curls over the lawn behind Low.</p>
+        <a class="original" href="./landmarks/court.jpg" aria-label="Open the full Low–Uris Court panorama">Full panorama <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+
+    <figure class="exposure" id="avery">
+      <img class="projection" src="./opening-views/avery.jpg" width="1920" height="1080" alt="A lit passage beneath scaffolding at Avery Hall, with planting along the brick approach.">
+      <figcaption>
+        <p class="credit">Ci Song <span aria-hidden="true">·</span> Frame 180</p>
+        <h1>Avery Forecourt</h1>
+        <p class="observation">A lit passage beneath the scaffolding.</p>
+        <a class="original" href="./landmarks/avery.jpg" aria-label="Open the full Avery Forecourt panorama">Full panorama <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+  </main>
+
+  <nav class="filmstrip atlas-glass" data-atlas-glass aria-label="Choose a photograph">
+    <button class="step previous" type="button" aria-label="Previous photograph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+    </button>
+    <a class="frame" href="#low" aria-label="Low Plaza, frame 065"><img src="./opening-views/low.jpg" width="80" height="48" alt=""></a>
+    <a class="frame" href="#court" aria-label="Low–Uris Court, frame 135"><img src="./opening-views/court.jpg" width="80" height="48" alt=""></a>
+    <a class="frame" href="#avery" aria-label="Avery Forecourt, frame 180"><img src="./opening-views/avery.jpg" width="80" height="48" alt=""></a>
+    <button class="step next" type="button" aria-label="Next photograph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+    </button>
+  </nav>
+  <p class="announcer" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+@media screen {
+  .reader-nav {
+    position: fixed;
+    z-index: 12;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(clamp(14px, 2vw, 26px), env(safe-area-inset-right));
+    display: flex;
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    padding: 4px;
+    gap: 2px;
+    border-radius: 32px;
+    color: #eff6fd;
+    font: 550 .875rem/1.15 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+  .reader-nav > a, .reader-nav > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 .88rem;
+    border-radius: 24px;
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .reader-nav [aria-current="page"] {
+    background: #c1dcf0;
+    color: #17344e;
+    font-weight: 630;
+  }
+  .reader-nav a:hover { background: rgb(148 188 222 / 23%); }
+  .reader-nav a:focus-visible { outline: 2px solid #c2e7ff; outline-offset: -3px; }
+}
+@media print { .reader-nav { display: none; } }

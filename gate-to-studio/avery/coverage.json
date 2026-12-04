@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "source": "A001_11201103_C002.mov",
+  "duration": 100.13199999999999,
+  "sourceDuration": 100.13199999999999,
+  "status": "partial",
+  "coverageStatus": "partial",
+  "samplingMargins": [
+    {
+      "start": 0.0,
+      "end": 0.2002
+    },
+    {
+      "start": 100.0986,
+      "end": 100.132
+    }
+  ],
+  "gaps": [
+    {
+      "start": 54.0866,
+      "end": 54.12,
+      "location": "Location unverified",
+      "beforeImage": "assets/dc80370e99f2ae790c8ce505.jpg",
+      "beforeTime": 54.0866,
+      "afterImage": "assets/be97adb56786d7fe0e043a8c.jpg",
+      "afterTime": 54.12
+    },
+    {
+      "start": 57.8237,
+      "end": 57.857,
+      "location": "Location unverified",
+      "beforeImage": "assets/a8cb5e6f69aa60db94e172a5.jpg",
+      "beforeTime": 57.8237,
+      "afterImage": "assets/b24101a834a9cd94f32b13e1.jpg",
+      "afterTime": 57.857
+    },
+    {
+      "start": 58.2908,
+      "end": 58.3241,
+      "location": "Location unverified",
+      "beforeImage": "assets/d91d2c5c8d89c481cc033851.jpg",
+      "beforeTime": 58.2908,
+      "afterImage": "assets/ffe21ced443f5e620070cc6a.jpg",
+      "afterTime": 58.3241
+    }
+  ],
+  "chapters": [
+    {
+      "id": "entrance-000200",
+      "title": "Library entrance",
+      "start": 0.2002,
+      "end": 28.494733,
+      "model": "assets/cef77d10c02e5ad77fd10e0d.spz",
+      "poses": "assets/3449429eefabf3b41ec941e6.json",
+      "space": "entrance",
+      "qa": {
+        "psnr_db": 26.198746,
+        "ssim": 0.8521828,
+        "evaluationViews": 17,
+        "registeredViews": 113,
+        "reprojectionPx": 0.8275989370509295,
+        "model": "existing validated entrance"
+      }
+    },
+    {
+      "id": "gap-stair-0-028495",
+      "title": "Walk \u00b7 0:28\u20130:34",
+      "start": 28.494733,
+      "end": 34.700867,
+      "model": "assets/e8c85166f9332609f01baa6e.spz",
+      "poses": "assets/2fa8d70663732693ea9da751.json",
+      "space": "gap-stair-0",
+      "qa": {
+        "psnr_db": 35.83083,
+        "ssim": 0.94878376,
+        "evaluationViews": 72,
+        "registeredViews": 499,
+        "reprojectionPx": 1.3457453104239419,
+        "splats": 511201,
+        "trainingStep": 15000
+      }
+    },
+    {
+      "id": "rescued-midpoint-034701",
+      "title": "Walk \u00b7 0:34\u20130:45",
+      "start": 34.700867,
+      "end": 45.8118,
+      "model": "assets/a875c285d22c1536ef99b59e.spz",
+      "poses": "assets/a69d6aa5b503a93e4f148fbc.json",
+      "space": "rescued-midpoint",
+      "qa": {
+        "psnr_db": 26.419474,
+        "ssim": 0.8743573,
+        "evaluationViews": 8,
+        "registeredViews": 54,
+        "reprojectionPx": 0.7800054382116716,
+        "splats": 22951,
+        "trainingStep": 5000
+      }
+    },
+    {
+      "id": "gap-stair-0-045812",
+      "title": "Walk \u00b7 0:45\u20130:48",
+      "start": 45.8118,
+      "end": 48.1808,
+      "model": "assets/e8c85166f9332609f01baa6e.spz",
+      "poses": "assets/1ef438b40dffedb6914252f1.json",
+      "space": "gap-stair-0",
+      "qa": {
+        "psnr_db": 35.83083,
+        "ssim": 0.94878376,
+        "evaluationViews": 72,
+        "registeredViews": 499,
+        "reprojectionPx": 1.3457453104239419,
+        "splats": 511201,
+        "trainingStep": 15000
+      }
+    },
+    {
+      "id": "rescued-midpoint-048181",
+      "title": "Walk \u00b7 0:48\u20130:51",
+      "start": 48.1808,
+      "end": 51.117033,
+      "model": "assets/a875c285d22c1536ef99b59e.spz",
+      "poses": "assets/4a6c83e742ea1fd16ef6a351.json",
+      "space": "rescued-midpoint",
+      "qa": {
+        "psnr_db": 26.419474,
+        "ssim": 0.8743573,
+        "evaluationViews": 8,
+        "registeredViews": 54,
+        "reprojectionPx": 0.7800054382116716,
+        "splats": 22951,
+        "trainingStep": 5000
+      }
+    },
+    {
+      "id": "gap-stair-0-051117",
+      "title": "Walk \u00b7 0:51\u20130:54",
+      "start": 51.117033,
+      "end": 54.08663333333334,
+      "model": "assets/e8c85166f9332609f01baa6e.spz",
+      "poses": "assets/1a0ee483e4ed451b8b1d9e86.json",
+      "space": "gap-stair-0",
+      "qa": {
+        "psnr_db": 35.83083,
+        "ssim": 0.94878376,
+        "evaluationViews": 72,
+        "registeredViews": 499,
+        "reprojectionPx": 1.3457453104239419,
+        "splats": 511201,
+        "trainingStep": 15000
+      }
+    },
+    {
+      "id": "whole-map-0-054120",
+      "title": "Walk \u00b7 0:54\u20130:57",
+      "start": 54.120000000000005,
+      "end": 57.823667,
+      "model": "assets/091277ce3743390d08afd4e0.spz",
+      "poses": "assets/1ef641445b11197ad4595f04.json",
+      "space": "whole-map-0",
+      "qa": {
+        "psnr_db": 32.52934,
+        "ssim": 0.94255465,
+        "evaluationViews": 6,
+        "registeredViews": 42,
+        "reprojectionPx": 0.8746816276312097,
+        "splats": 31270,
+        "trainingStep": 10000
+      }
+    },
+    {
+      "id": "gap-upper-0-057857",
+      "title": "Walk \u00b7 0:57\u20130:58",
+      "start": 57.857,
+      "end": 58.29076666666667,
+      "model": "assets/3f7e27be197606be5f1b1ff6.spz",
+      "poses": "assets/20d50dc498570b258acb7ada.json",
+      "space": "gap-upper-0",
+      "qa": {
+        "psnr_db": 33.632744,
+        "ssim": 0.9429568,
+        "evaluationViews": 39,
+        "registeredViews": 269,
+        "reprojectionPx": 1.2556213951045208,
+        "splats": 298468,
+        "trainingStep": 15000
+      }
+    },
+    {
+      "id": "arc-2-extended-0-058324",
+      "title": "Walk \u00b7 0:58\u20131:23",
+      "start": 58.324133,
+      "end": 83.81593333333333,
+      "model": "assets/d7253f2e8210875d4f5a0be4.spz",
+      "poses": "assets/99c9823d3a267f132566a300.json",
+      "space": "arc-2-extended-0",
+      "qa": {
+        "psnr_db": 32.539333,
+        "ssim": 0.93235797,
+        "evaluationViews": 20,
+        "registeredViews": 135,
+        "reprojectionPx": 1.0452139475556412,
+        "splats": 111331,
+        "trainingStep": 10000
+      }
+    },
+    {
+      "id": "whole-map-1-083816",
+      "title": "Walk \u00b7 1:23\u20131:40",
+      "start": 83.81593333333333,
+      "end": 100.09863333333334,
+      "model": "assets/a36c86607e1b1b800c94f632.spz",
+      "poses": "assets/2b3cadb0e57730baa30d29c4.json",
+      "space": "whole-map-1",
+      "qa": {
+        "psnr_db": 31.456545,
+        "ssim": 0.93638414,
+        "evaluationViews": 22,
+        "registeredViews": 153,
+        "reprojectionPx": 0.9115070908979597,
+        "splats": 348446,
+        "trainingStep": 15000
+      }
+    }
+  ]
+}

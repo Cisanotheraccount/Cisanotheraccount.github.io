@@ -1,0 +1,332 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f9f5;
+  --ink: #172b38;
+  --blue: #204e65;
+  --muted: #56666c;
+  --line: #cdd4d2;
+  --gutter: clamp(1rem, 4.1vw, 4.25rem);
+  --measure: 92rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; }
+.masthead, .chapter-index, main, .colophon {
+  width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+h1, h2, p, figure, dl, dd { margin: 0; }
+button { font: inherit; }
+a { color: var(--blue); text-underline-offset: .19em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+.masthead { padding: 1.45rem 18rem 1.25rem 0; }
+h1 { font-size: clamp(1.5rem, 2.5vw, 2.35rem); font-weight: 640; line-height: 1.08; letter-spacing: -.052em; }
+.chapter-index {
+  display: flex;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.chapter-index a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: .91rem;
+  font-weight: 520;
+  text-decoration: none;
+}
+.chapter-index a[aria-current] { color: var(--blue); font-weight: 670; }
+.chapter-index a[aria-current]::after {
+  position: absolute;
+  content: "";
+  bottom: -1px;
+  height: 2px;
+  inset-inline: 0;
+  background: currentColor;
+}
+main section { padding-block: clamp(1.4rem, 3vw, 2.75rem) .8rem; }
+.plate-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, .68fr) minmax(0, 1.75fr);
+  grid-template-areas: "heading media" "info media";
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(1.7rem, 3.5vw, 4rem);
+  align-items: start;
+}
+.plate-heading { grid-area: heading; padding-block: .6rem 1.4rem; }
+.eyebrow, .map-count, .room dt { font-size: .81rem; line-height: 1.45; color: var(--muted); font-weight: 570; }
+.eyebrow { margin-bottom: .55rem; }
+h2 { font-size: clamp(2.8rem, 5.2vw, 5.6rem); line-height: 1; letter-spacing: -.065em; font-weight: 570; }
+#campus-name { font-size: clamp(2.4rem, 4.35vw, 4.7rem); }
+#directory[data-campus="map-manhattanville"] #campus-name { font-size: clamp(2.1rem, 3.75vw, 4rem); }
+.campus-switch {
+  display: none;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 1.35rem;
+  padding: 3px;
+  border: 1px solid #c9d1cf;
+  border-radius: 13px;
+  background: #e9ece8;
+}
+.campus-switch button {
+  min-height: 35px;
+  padding: 0 clamp(.45rem, .65vw, .75rem);
+  border: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: .77rem;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.campus-switch button[aria-selected="true"] {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 3px #1d343123;
+}
+.plate-info { grid-area: info; max-width: 27rem; }
+.standfirst { font-size: clamp(1.05rem, 1.47vw, 1.42rem); line-height: 1.4; letter-spacing: -.025em; }
+.note { color: var(--muted); font-size: .93rem; line-height: 1.5; margin: 1.2rem 0 0; }
+.map-count { margin: 1.6rem 0 .6rem; }
+.map-count strong { font: inherit; color: var(--ink); }
+.map-key { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; list-style: none; padding: 0; margin: 0; }
+.map-key li, .distances dt { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); }
+.point, .site { width: .6rem; height: .6rem; flex: none; }
+.point { border-radius: 50%; background: #416d7d; }
+.site { background: white; border: 1.5px solid #315a68; }
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  font-size: .91rem;
+  font-weight: 610;
+  text-decoration-thickness: 1px;
+}
+.evidence-links { display: flex; align-items: flex-start; flex-direction: column; }
+.evidence-links > a + a { display: inline-flex; align-items: center; min-height: 2.4rem; font-size: .85rem; }
+.action-link span { text-decoration: none; font-size: 1.1rem; }
+.campus-media, .route-media, .ground-media, .forecourt-media { grid-area: media; min-width: 0; }
+.campus-media { width: min(100%, max(28rem, calc((100svh - 7.5rem) * 1.2))); justify-self: center; }
+.campus-panel + .campus-panel { margin-top: 1rem; }
+.map-sheet { position: relative; container-type: inline-size; }
+.scan-marker {
+  position: absolute;
+  z-index: 1;
+  left: 59.548%;
+  top: 54.314%;
+  display: grid;
+  place-items: center;
+  width: max(44px, 5cqi);
+  height: max(44px, 5cqi);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.scan-marker::before {
+  content: "";
+  width: max(20px, 4.5cqi);
+  height: max(20px, 4.5cqi);
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #ffffffbb;
+}
+/* Include the printed Avery Hall label in the same link as its mapped point. */
+.scan-marker::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 12.5cqi);
+  top: calc(50% - max(27px, 5.6cqi));
+  width: 25cqi;
+  height: max(44px, 6.5cqi);
+}
+.scan-symbol {
+  position: absolute;
+  top: 55%;
+  left: 59%;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 0 0 1.5px white;
+}
+.scan-symbol svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.scan-tip { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border-radius: 5px; padding: .32rem .5rem; white-space: nowrap; font-size: .74rem; font-weight: 560; color: white; background: var(--ink); }
+.scan-marker:focus-visible .scan-tip, .scan-marker:hover .scan-tip { display: block; }
+.map-sheet img, .route-media img, .ground-media img, .forecourt-media img { display: block; width: 100%; height: auto; }
+.map-sheet::after, .route-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #263f4621;
+}
+.campus-panel figcaption, .ground-media figcaption, .forecourt-media figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  padding-block: .4rem;
+  font-size: .79rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+figcaption span { color: var(--muted); font-weight: 430; }
+.route-media { position: relative; width: min(100%, max(28rem, calc((100svh - 12rem) * 1.36))); justify-self: center; }
+.distances { display: flex; gap: 1.65rem; margin: 1.55rem 0; }
+.distances > div { display: flex; flex-direction: column-reverse; gap: .3rem; }
+.distances dd { font-size: clamp(2.2rem, 3.15vw, 3.4rem); line-height: 1; letter-spacing: -.055em; font-weight: 540; white-space: nowrap; }
+.distances small { font-size: .55em; }
+.line, .dashed { width: 1.05rem; border-top: 3px solid #176682; }
+.dashed { border-top: 2px dashed #555c54; }
+.ground-media {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: .8rem;
+  align-items: start;
+}
+.street-frames { display: grid; gap: .7rem; }
+.ground-media img, .forecourt-media img { border: 1px solid #243b4b21; }
+.room { border-block: 1px solid var(--line); padding: .8rem 0; margin: 1.25rem 0 0; }
+.room dd { font-size: 1.4rem; font-weight: 560; letter-spacing: -.025em; line-height: 1.5; }
+.room dd span { display: block; font-size: .9rem; color: var(--muted); letter-spacing: 0; font-weight: 450; }
+.source-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: 1.35rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.source-line p { max-width: 99ch; }
+.source-line details { flex: 0 0 auto; }
+.source-line details[open] { flex: 1 1 26rem; }
+.source-line summary { cursor: pointer; color: var(--blue); }
+.source-line details p { margin-top: .3rem; }
+.colophon { display: flex; gap: .35rem 1rem; flex-wrap: wrap; padding: 0 0 1.2rem; color: var(--muted); font-size: .76rem; }
+.colophon a { margin-inline-start: auto; }
+@media screen {
+  .atlas-ready main > section:not([data-active]), .atlas-ready .campus-panel:not([data-current]) { display: none; }
+  .atlas-ready .campus-switch { display: inline-flex; }
+  .atlas-ready .campus-panel figcaption { display: none; }
+  .atlas-ready .campus-panel { margin: 0; }
+}
+@media screen and (min-width: 1050px) {
+  .atlas-bar {
+    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 4.7vw, 5rem);
+    min-height: 4.8rem;
+    padding-right: 15rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead, .chapter-index { width: auto; margin: 0; }
+  .masthead { padding: 0; }
+  .masthead h1 { white-space: nowrap; }
+  .chapter-index { gap: clamp(.85rem, 1.85vw, 2rem); border: 0; }
+  .chapter-index a { min-height: 2.5rem; }
+  .chapter-index a[aria-current]::after { bottom: 0; }
+  main section { padding-top: clamp(1.2rem, 2vw, 1.9rem); }
+  #campus-name { font-size: clamp(2.7rem, 4.45vw, 4.8rem); }
+}
+@media screen and (min-width: 681px) and (max-width: 1049px) {
+  .campus-media { width: min(100%, max(22rem, calc((100svh - 11.5rem) * 1.2))); }
+}
+@media screen and (max-width: 850px) {
+  .plate-layout { grid-template-columns: minmax(14rem, .76fr) minmax(0, 1.2fr); gap: 0 1.5rem; }
+  .campus-switch button { padding-inline: .4rem; }
+  .ground-media { grid-template-columns: 1fr; }
+  .street-frames { grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width: 680px) {
+  .masthead { padding: 4.75rem 0 .65rem; }
+  h1 { font-size: clamp(1.63rem, 6.3vw, 2.15rem); }
+  .chapter-index { justify-content: space-between; gap: .65rem; }
+  .chapter-index a { font-size: .87rem; }
+  main section { padding-top: 1rem; }
+  .plate-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "heading" "media" "info"; gap: 0; }
+  .plate-heading { padding: 0 0 .9rem; }
+  .eyebrow { margin-bottom: .25rem; font-size: .74rem; }
+  h2, #campus-name, #directory[data-campus="map-manhattanville"] #campus-name { font-size: clamp(2.35rem, 8.25vw, 3rem); }
+  h2 br { display: none; }
+  h2 br::after { content: " "; }
+  .campus-switch { margin: .75rem 0 0; }
+  .campus-switch button { min-height: 37px; padding-inline: .75rem; }
+  .campus-media { width: min(100%, max(16rem, calc((100svh - 19.5rem) * 1.2))); }
+  .route-media { width: 100%; }
+  .plate-info { max-width: 39rem; padding-top: .9rem; }
+  .standfirst { font-size: 1.06rem; }
+  .map-count { margin: .85rem 0 .33rem; }
+  .action-link { margin-top: .5rem; }
+  .source-line { flex-wrap: wrap; gap: .35rem; margin-top: .85rem; }
+  .ground-media { grid-template-columns: 1fr; }
+  .street-frames { gap: .6rem; }
+  .colophon { line-height: 1.5; }
+}
+@media (hover: hover) {
+  .chapter-index a:hover, .action-link:hover, .source-line a:hover, .source-line summary:hover { color: #0c344c; }
+  .campus-switch button[aria-selected="false"]:hover { background: #ffffff85; }
+}
+@media (forced-colors: active) {
+  .map-key i { border: 1px solid CanvasText; }
+  .campus-switch button[aria-selected="true"] { outline: 1px solid Highlight; }
+}
+@page { size: letter landscape; margin: .45in .55in; }
+@media print {
+  :root { --paper: white; --ink: #172b38; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body { background: white; }
+  .masthead, main, .colophon { width: 100%; }
+  .masthead { padding: 0 0 .09in; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 22pt; }
+  .chapter-index, .campus-switch, .action-link, .evidence-links, .reader-nav, .colophon, .scan-marker { display: none; }
+  main section { padding: .12in 0 0; break-inside: avoid; }
+  main section + section { break-before: page; }
+  main section + section::before { content: "Columbia Campus Atlas"; display: block; border-bottom: 1px solid var(--line); margin-bottom: .16in; padding-bottom: .06in; font-size: 10pt; font-weight: 620; }
+  .plate-layout { display: grid; grid-template-areas: "heading media" "info media"; grid-template-columns: .7fr 1.2fr; grid-template-rows: auto 1fr; gap: 0 .3in; }
+  .plate-heading { padding: 0 0 .13in; }
+  .eyebrow { font-size: 9pt; }
+  h2 { font-size: 40pt; }
+  .plate-info { max-width: initial; padding: 0; }
+  .standfirst { font-size: 13pt; }
+  .note, .room dd span { font-size: 10pt; margin-top: .13in; }
+  #directory .plate-layout { display: flex; flex-direction: column; gap: .05in; }
+  #directory .plate-heading { padding: 0; }
+  #directory .plate-heading .eyebrow { display: none; }
+  #campus-name { font-size: 0 !important; }
+  #campus-name::after { content: "Upper Manhattan"; font-size: 30pt; }
+  .campus-media { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: .12in; }
+  .campus-panel + .campus-panel { margin: 0; }
+  .campus-panel figcaption { display: block; font-size: 13pt; padding-bottom: .07in; }
+  .campus-panel figcaption span { display: block; font-size: 8pt; }
+  #directory .standfirst, .map-count { display: none; }
+  .map-key { gap: .15in; margin-top: .07in; }
+  .map-key li, .distances dt { font-size: 9pt; }
+  .route-media { width: 100%; }
+  .distances { gap: .22in; margin-block: .2in; }
+  .distances dd { font-size: 27pt; }
+  #ground .plate-layout { grid-template-columns: .64fr 1.42fr; }
+  .ground-media { grid-template-columns: 1.08fr 1fr; gap: .09in; }
+  .street-frames { grid-template-columns: 1fr; gap: .06in; }
+  .ground-media figcaption, .forecourt-media figcaption { font-size: 8pt; }
+  .source-line { display: block; margin-top: .2in; padding-top: .07in; font-size: 8.8pt; }
+  .source-line p { max-width: none; }
+  .source-line details::details-content { display: block; content-visibility: visible; }
+  .source-line summary { display: none; }
+  .source-line details p { margin: .04in 0 0; }
+  a { color: inherit; text-decoration: none; }
+}

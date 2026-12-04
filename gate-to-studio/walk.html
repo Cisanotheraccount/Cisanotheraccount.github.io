@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1723">
+  <link rel="icon" href="data:,">
+  <title>Walk the campus · Gate to Studio</title>
+  <link rel="stylesheet" href="./atlas-glass.css">
+  <script defer src="./vendor/liquid-glass.js"></script>
+  <script defer src="./atlas-glass.js"></script>
+  <script type="module" crossorigin src="./assets/walk-B5nfSROX.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/spark.module-D9ojTWDz.js">
+  <link rel="stylesheet" crossorigin href="./assets/walk-CT5Gx57r.css">
+</head>
+<body>
+  <main id="world" aria-label="Continuous campus and Avery Hall walking environment">
+    <canvas id="scene" tabindex="0" aria-label="Free walk. Use W A S D or arrow keys to walk. Drag to look around."></canvas>
+
+    <section class="glass nav-card" data-atlas-glass aria-label="Wayfinding">
+      <div class="place-row">
+        <a class="back" href="./atlas.html" aria-label="Back to the Columbia Campus Atlas" title="Back to the Campus Atlas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 5.5-6.5 6.5 6.5 6.5"/></svg>
+        </a>
+        <h1 id="place">Campus Atlas</h1>
+      </div>
+      <button class="destination-row route-planner-trigger" id="destination-row" aria-haspopup="dialog" aria-controls="trip-planner" aria-label="Choose start and destination" disabled>
+        <span id="destination-prefix">To</span>
+        <span id="route-summary">Avery studio · Floor 6</span>
+        <span class="change-destination">Change route</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4"/></svg>
+      </button>
+    </section>
+
+    <dialog id="trip-planner" class="glass" data-atlas-glass data-atlas-glass aria-labelledby="trip-title">
+      <form method="dialog" class="trip-heading"><h2 id="trip-title">Choose a route</h2><button class="trip-done" type="submit" autofocus>Done</button></form>
+      <div class="trip-fields">
+        <label><span>From</span><input id="trip-from" type="search" placeholder="Search starting points" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
+        <label><span>To</span><input id="trip-to" type="search" placeholder="Search places or rooms" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
+      </div>
+      <ul id="trip-results" role="listbox" aria-label="Matching places" hidden></ul>
+      <div id="trip-directory" hidden></div>
+      <p id="trip-status" role="status" aria-live="polite" hidden></p>
+      <section id="trip-presets" aria-label="Suggested routes"><h3>Suggested routes</h3><div id="trip-options"></div></section>
+    </dialog>
+
+    <button class="glass" data-atlas-glass id="help-toggle" aria-controls="help" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5m5 0H21M3 17h9.5m5 0H21"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      Controls
+    </button>
+    <section id="help" class="glass" data-atlas-glass aria-label="Walking controls" hidden>
+      <header><h2>Controls</h2><button id="help-close" aria-label="Close controls">×</button></header>
+      <div class="option-row">
+        <span>Route line</span>
+        <button id="route-toggle" aria-pressed="true" aria-label="Show directions" disabled>On</button>
+      </div>
+      <p id="guidance"></p>
+      <button id="photo-open" hidden>Nearby photographs <span aria-hidden="true">↗</span></button>
+      <p class="keys-desktop">Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys. Drag to look, or turn with <kbd>J</kbd> and <kbd>L</kbd>. Hold <kbd>Shift</kbd> to walk faster.</p>
+      <p class="keys-touch">Use the pad to walk and drag the scene to look around.</p>
+      <p>Drag to look around during a flight. Release to face forward. Walk or press Escape to take over.</p>
+      <details><summary>About this view</summary><p id="surface">Loading the campus…</p><p>Streets and buildings use GIS data. Ci Song’s photographs and scans join the campus to Avery Hall. Campus map © OpenStreetMap contributors. Subway entrance data from the MTA.</p></details>
+    </section>
+
+    <div id="fly-dock">
+    <button id="fly-route" class="glass" data-atlas-glass type="button" disabled>
+      <svg class="fly-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="progress-ring" cx="16" cy="16" r="13" pathLength="100"/>
+        <path class="play" d="M9 6.5c0-1.1 1.15-1.74 2.1-1.18l15 9.5c.93.58.93 1.78 0 2.36l-15 9.5C10.15 27.24 9 26.6 9 25.5z"/>
+        <rect class="stop" x="11.2" y="11.2" width="9.6" height="9.6" rx="2"/>
+      </svg>
+      <span id="fly-label">Fly through route</span><span id="fly-clock"></span>
+    </button>
+    <div class="hd-feedback"><progress id="hd-progress" max="1" value="0" aria-label="Preparing the high-definition route" hidden></progress><span id="hd-status" role="status" hidden></span></div>
+    </div>
+
+    <div class="atlas-glass map-card" id="map-box">
+      <button id="map-toggle" aria-label="Enlarge local map" aria-expanded="false"><canvas id="minimap" aria-hidden="true"></canvas><span id="map-caption">Local map ↗</span></button>
+    </div>
+    <div id="touch-pad" class="atlas-glass" aria-label="Touch movement pad"><span id="thumb"></span></div>
+    <dialog id="photo" aria-label="Nearby original photographs"><div class="photo-tools"><select id="photo-choice" aria-label="Nearby field photograph"></select><form method="dialog"><button aria-label="Close photograph">Close</button></form></div><figure><img id="field-photo" alt=""><figcaption id="photo-caption"></figcaption></figure></dialog>
+    <div id="notice" role="status" hidden></div>
+  </main>
+</body>
+</html>

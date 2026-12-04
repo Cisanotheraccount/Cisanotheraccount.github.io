@@ -1,0 +1,28 @@
+:root {
+  --columbia-blue: #b9d9eb;
+  --glass-rim: rgb(231 248 255 / 56%);
+  --glass-light: linear-gradient(152deg, rgb(185 217 235 / 22%), rgb(185 217 235 / 14%)), linear-gradient(145deg, rgb(241 248 251 / 57%), rgb(220 237 245 / 45%));
+  --glass-ink: linear-gradient(152deg, rgb(185 217 235 / 17%), rgb(185 217 235 / 10%)), linear-gradient(148deg, rgb(20 40 56 / 65%), rgb(13 23 35 / 70%));
+  --glass-blur: blur(5px) saturate(1.13);
+  --atlas-night: #0d1723;
+  --atlas-text: #f1f5f9;
+  --atlas-secondary: #b3c2d1;
+  --atlas-separator: rgb(185 217 235 / 19%);
+}
+@media screen {
+  .atlas-glass {
+    color: var(--atlas-text);
+    border: 1px solid var(--glass-rim);
+    background: var(--glass-ink);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px .5px rgb(255 255 255 / 20%), inset 0 -1px .5px rgb(185 217 235 / 9%), 0 4px 18px rgb(3 12 22 / 17%);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .atlas-glass { background: #182939 !important; border-color: #73889b; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+  @media (forced-colors: active) {
+    .atlas-glass { background: Canvas !important; color: CanvasText; border: 1px solid CanvasText; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+}

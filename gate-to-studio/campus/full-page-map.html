@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Columbia Campus Map</title>
+  <meta name="description" content="Look up buildings and rooms at Morningside, Manhattanville and the Columbia University Irving Medical Center.">
+  <link rel="stylesheet" href="vendor/maplibre-gl-6.12.0.css">
+  <link rel="stylesheet" href="../atlas-glass.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="../vendor/liquid-glass.js" defer></script>
+  <script src="../atlas-glass.js" defer></script>
+  <script type="importmap">{"imports":{"maplibre-gl":"./vendor/maplibre-gl-6.12.0.mjs"}}</script>
+  <script type="module" src="js/campus.js"></script>
+</head>
+<body>
+  <main aria-label="Columbia campus map">
+    <ml-map id="campus-map" src="maps/full-page.yaml" aria-label="Campus buildings and institutions"></ml-map>
+
+    <a class="return-to-atlas atlas-glass" href="../atlas.html#directory" aria-label="Back to the atlas" title="Back to the atlas">
+      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+    </a>
+
+    <div class="map-tools atlas-glass" data-atlas-glass>
+      <button id="search-toggle" type="button" aria-controls="directory" aria-expanded="false">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.5"/><path d="m15.3 15.3 5 5"/></svg>
+        <span>Search campus</span>
+      </button>
+    </div>
+
+    <nav class="campus-controls atlas-glass" data-atlas-glass aria-label="Map controls">
+      <label class="campus-choice">
+        <span class="sr-only">Campus</span>
+        <select id="campus">
+          <option value="Morningside">Morningside</option>
+          <option value="Manhattanville">Manhattanville</option>
+          <option value="CUIMC">CUIMC</option>
+        </select>
+        <svg class="select-arrow glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </label>
+      <button id="about-toggle" type="button" aria-label="Map information and sources" title="Map information and sources" aria-haspopup="dialog">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 10.8v5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </nav>
+
+    <aside id="directory" class="drawer atlas-glass" aria-label="Campus directory" hidden>
+      <div class="search-header">
+        <label class="search-field" for="search">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.5"/><path d="m15.3 15.3 5 5"/></svg>
+          <span class="sr-only">Search by building or room number</span>
+          <input id="search" type="search" placeholder="Building or room number" autocomplete="off">
+        </label>
+        <button type="button" class="close" id="close-directory" aria-label="Close directory"><span aria-hidden="true">×</span></button>
+      </div>
+      <div id="results" aria-label="Search results"></div>
+      <section id="building-detail" aria-label="Selected place" hidden></section>
+    </aside>
+
+    <dialog id="about" class="atlas-glass" aria-labelledby="map-about-heading">
+      <header><h1 id="map-about-heading">Campus map</h1><button type="button" class="close" id="close-about" aria-label="Close information"><span aria-hidden="true">×</span></button></header>
+      <p>Columbia’s directories list 551 spaces across three campuses. Each point marks a building or institution. Select it to see the rooms listed there.</p>
+      <ul class="legend">
+        <li><span class="dot solid"></span>Building with a documented floor</li>
+        <li><span class="dot pale"></span>Building with a directory only</li>
+        <li><span class="dot empty"></span>Building without a linked directory</li>
+        <li><span class="dot institution"></span>Institution without a confirmed building</li>
+      </ul>
+      <details class="map-sources">
+        <summary>Coverage and sources</summary>
+        <p>The map contains 84 locations, some of which share a point. Twenty-four directory entries have no mapped location. Room coordinates are unavailable.</p>
+        <p>Directory records from Columbia Operations, the Registrar, schools and affiliates were checked on October 9, 2026. OpenStreetMap was used for location checks.</p>
+        <p>Ci Song adapted the Columbia Blue basemap for GIS for Design Practices. Map data from OpenFreeMap and © OpenStreetMap contributors.</p>
+        <p><a href="CODE_SOURCES.txt">Code sources</a> <span aria-hidden="true">·</span> <a href="sources/data-provenance.json">Data provenance</a></p>
+      </details>
+    </dialog>
+    <p class="status" id="status" role="status"></p>
+    <noscript><p class="script-note">The interactive map needs JavaScript. <a href="../atlas.html#directory">View the campus maps in the atlas</a>.</p></noscript>
+  </main>
+</body>
+</html>

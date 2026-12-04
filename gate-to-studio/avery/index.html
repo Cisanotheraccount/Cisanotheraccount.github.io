@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1723">
+  <title>Avery Hall · Columbia Campus Atlas</title>
+  <link rel="stylesheet" href="../atlas-glass.css">
+  <script defer src="../vendor/liquid-glass.js"></script>
+  <script defer src="../atlas-glass.js"></script>
+  <script type="module" crossorigin src="../assets/avery-B2pgCZPn.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/spark.module-D9ojTWDz.js">
+  <link rel="stylesheet" crossorigin href="../assets/avery-vlsiiuQI.css">
+</head>
+<body>
+  <main aria-label="Avery Hall interior">
+    <canvas id="view" tabindex="0" aria-label="Explore the three-dimensional Avery Hall scan. Use W, A, S, D to move, hold F to walk faster, and drag to look."></canvas>
+    <header class="viewer-header">
+      <a id="return-link" class="back atlas-glass" data-atlas-glass href="../atlas.html#directory"><span aria-hidden="true">‹</span><span id="return-label">Atlas</span></a>
+      <div class="address"><h1>Avery Hall</h1><p id="location-name">Library entrance</p></div>
+    </header>
+    <div class="load-note"><span id="status" role="status" aria-live="polite">Opening the scan…</span><button id="retry" hidden>Try again</button></div>
+    <div id="touch-pad" class="touch-pad" aria-label="Walking controls">
+      <button type="button" data-move="KeyW" aria-label="Move forward">↑</button>
+      <button type="button" data-move="KeyA" aria-label="Step left">←</button>
+      <button type="button" data-move="KeyS" aria-label="Move backward">↓</button>
+      <button type="button" data-move="KeyD" aria-label="Step right">→</button>
+      <button type="button" id="fast-walk" aria-label="Triple walking speed" aria-pressed="false">3×</button>
+    </div>
+    <nav class="dock atlas-glass" data-atlas-glass aria-label="Indoor walk">
+      <div class="buttons"><button id="tour" class="primary" type="button">Walk to floor 4</button><button id="landing" type="button">Stair landing</button><button id="floor-four" type="button">Fourth floor</button><button id="rejoin" type="button" hidden>Rejoin path</button></div>
+      <div class="timeline"><input id="time" type="range" aria-label="Position on the recorded path" min="0.2002" max="100.098633" step="0.01" value="0.2002"><output id="stamp" for="time">0:00</output></div>
+    </nav>
+    <p class="guide"><span class="desktop-hint">WASD to move · Hold F for 3× speed · Drag to look</span><span class="touch-hint">Use arrows to move · Drag to look</span></p>
+  </main>
+</body>
+</html>

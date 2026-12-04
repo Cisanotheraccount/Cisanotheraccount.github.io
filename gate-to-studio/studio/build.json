@@ -1,0 +1,412 @@
+{
+  "version": "4e4a2b6f88ba1e50",
+  "parentVersion": "3c6c1f17d12c2b83",
+  "title": "Avery Hall studio ascent",
+  "model": "Jointly optimized Gaussian reconstruction",
+  "spz": "./scan.spz",
+  "spzBytes": 63443376,
+  "webSplats": 3000000,
+  "floatSplats": 6131795,
+  "coverage": {
+    "total": 715,
+    "represented": 705,
+    "missing": [
+      268,
+      269,
+      270,
+      271,
+      318,
+      340,
+      574,
+      575,
+      576,
+      714
+    ],
+    "allFormalModels": 26,
+    "included": 25
+  },
+  "includedModels": [
+    "full-c1",
+    "full-c3",
+    "full-c2",
+    "full-c5",
+    "full-c4",
+    "full-c6",
+    "full-c10",
+    "full-c13",
+    "full-c0",
+    "repair-0636-0638-c0",
+    "full-c7",
+    "repair-0558-0561-c0",
+    "full-c11",
+    "full-c12",
+    "repair-0340-0349-c1",
+    "repair-equalized-0317-0318-c0",
+    "full-c23",
+    "repair-0266-0271-c1",
+    "repair-0549-0549-c1",
+    "full-c15",
+    "repair-0317-0326-c1",
+    "repair-0502-0502-c0",
+    "repair-0573-0577-c1",
+    "repair-0713-0714-c0",
+    "repair-0317-0326-c2"
+  ],
+  "woodSpatialCheck": {
+    "status": "reported"
+  },
+  "gravityAudit": {
+    "referenceUp": [
+      -0.1350237313745472,
+      -0.9812530688003009,
+      -0.1375172968600174
+    ],
+    "maximumSubstantialSectionDifferenceDegrees": 2.3248742526876884
+  },
+  "floorElevation": {
+    "status": "passed",
+    "units": "root reconstruction units",
+    "cameraDirection": "front",
+    "verticalReference": [
+      -0.1350237313745472,
+      -0.9812530688003009,
+      -0.1375172968600174
+    ],
+    "referenceEpoch": 380,
+    "anchors": [
+      {
+        "epoch": 62,
+        "label": "Floor 6 · Elevator lobby",
+        "confirmed": true,
+        "heightRootUnits": 0.7293259854827294,
+        "relativeToWood380RootUnits": 12.485242388991189
+      },
+      {
+        "epoch": 111,
+        "label": "Elevator lobby · Likely floor 5",
+        "confirmed": false,
+        "heightRootUnits": -1.3633031855322646,
+        "relativeToWood380RootUnits": 10.392613217976194
+      },
+      {
+        "epoch": 201,
+        "label": "Floor 4 · Classroom corridor and 400-series room signs",
+        "confirmed": true,
+        "heightRootUnits": -3.8350855832879214,
+        "relativeToWood380RootUnits": 7.920830820220538
+      },
+      {
+        "epoch": 303,
+        "label": "Library level (300) · Avery Library entrance and curved stairs",
+        "confirmed": true,
+        "heightRootUnits": -7.583111307422124,
+        "relativeToWood380RootUnits": 4.172805096086336
+      },
+      {
+        "epoch": 330,
+        "label": "Landing between the library and Wood Auditorium · Likely floor 2",
+        "confirmed": false,
+        "heightRootUnits": -9.699438057630244,
+        "relativeToWood380RootUnits": 2.056478345878215
+      },
+      {
+        "epoch": 375,
+        "label": "Floor 1 · Straight stairway to the Wood Auditorium entrance",
+        "confirmed": true,
+        "heightRootUnits": -11.852563155824818,
+        "relativeToWood380RootUnits": -0.09664675231635833
+      },
+      {
+        "epoch": 380,
+        "label": "Floor 1 · Wood Auditorium, Room 113",
+        "confirmed": true,
+        "heightRootUnits": -11.75591640350846,
+        "relativeToWood380RootUnits": 0
+      }
+    ],
+    "expectedDescending": [
+      {
+        "upper": 62,
+        "lower": 111,
+        "dropRootUnits": 2.092629171014994
+      },
+      {
+        "upper": 111,
+        "lower": 201,
+        "dropRootUnits": 2.471782397755657
+      },
+      {
+        "upper": 201,
+        "lower": 303,
+        "dropRootUnits": 3.7480257241342025
+      },
+      {
+        "upper": 303,
+        "lower": 330,
+        "dropRootUnits": 2.1163267502081204
+      },
+      {
+        "upper": 330,
+        "lower": 375,
+        "dropRootUnits": 2.1531250981945735
+      },
+      {
+        "upper": 330,
+        "lower": 380,
+        "dropRootUnits": 2.056478345878215
+      }
+    ],
+    "limitation": "Only sampled floor anchors are tested. Landing labels at 111 and 330 are inferred and step-by-step stair geometry is unverified."
+  },
+  "estimatedJoins": [
+    {
+      "seamEpochs": [
+        267,
+        272
+      ],
+      "uncertainty": "The image-depth and inertial displacement estimates differ by 1.78 m. The physical error is unknown."
+    },
+    {
+      "seamEpochs": [
+        292,
+        292
+      ],
+      "uncertainty": "Same observed capture with 22/19 triangulated landmarks on each side. Scale ratio across fitting windows: 1.09–1.23."
+    },
+    {
+      "seamEpochs": [
+        317,
+        319
+      ],
+      "uncertainty": "The image-depth and inertial displacement estimates differ by 0.61 m. The physical error is unknown."
+    },
+    {
+      "seamEpochs": [
+        326,
+        326
+      ],
+      "uncertainty": "Both sections use the same recorded camera center. Orientation and scale come from sensor measurements and local camera fits."
+    },
+    {
+      "seamEpochs": [
+        339,
+        341
+      ],
+      "uncertainty": "90th-percentile vertical error on held-out measurements: 6.2 cm. Vertical displacement across fitting windows: -1.6 to -0.5 cm. Horizontal displacement uses measured duration and inertial endpoint velocity. The image-depth translation estimate is less certain."
+    },
+    {
+      "seamEpochs": [
+        566,
+        577
+      ],
+      "uncertainty": "The outbound and return views share architectural features. Across three held-out loop tests, the estimated position shifted by 0.20–0.41 of a local capture step. The physical error is unknown."
+    },
+    {
+      "seamEpochs": [
+        550,
+        572
+      ],
+      "uncertainty": "Held-out camera pairs fit translation directions to within 4.4° median. Scale varies 6.7% across folds. Some original camera poses in this corridor have weak point support."
+    }
+  ],
+  "jumps": [
+    {
+      "kind": "section",
+      "epoch": 72,
+      "direction": "back",
+      "label": "Open studios, glass-partitioned hallway and main stairs · 73"
+    },
+    {
+      "kind": "floor",
+      "epoch": 201,
+      "direction": "right",
+      "label": "Floor 4 · Classroom corridor and 400-series room signs"
+    },
+    {
+      "kind": "section",
+      "epoch": 205,
+      "direction": "back",
+      "label": "Main stairs to the fourth-floor classrooms and GSAPP display · 206"
+    },
+    {
+      "kind": "section",
+      "epoch": 267,
+      "direction": "back",
+      "label": "Route section · 268"
+    },
+    {
+      "kind": "section",
+      "epoch": 282,
+      "direction": "back",
+      "label": "Curved stair landing and seating beside arched windows · 283"
+    },
+    {
+      "kind": "floor",
+      "epoch": 303,
+      "direction": "up",
+      "label": "Library level (300) · Avery Library entrance and curved stairs"
+    },
+    {
+      "kind": "section",
+      "epoch": 304,
+      "direction": "back",
+      "label": "Avery Library entrance and curved stairs · 305"
+    },
+    {
+      "kind": "section",
+      "epoch": 317,
+      "direction": "back",
+      "label": "Route section · 318"
+    },
+    {
+      "kind": "section",
+      "epoch": 322,
+      "direction": "back",
+      "label": "Route section · 323"
+    },
+    {
+      "kind": "section",
+      "epoch": 329,
+      "direction": "back",
+      "label": "Route section · 330"
+    },
+    {
+      "kind": "section",
+      "epoch": 336,
+      "direction": "back",
+      "label": "Small vestibule with a digital display · 337"
+    },
+    {
+      "kind": "section",
+      "epoch": 345,
+      "direction": "back",
+      "label": "Route section · 346"
+    },
+    {
+      "kind": "floor",
+      "epoch": 375,
+      "direction": "back",
+      "label": "Floor 1 · Straight stairway to the Wood Auditorium entrance"
+    },
+    {
+      "kind": "section",
+      "epoch": 366,
+      "direction": "back",
+      "label": "Straight stairway to the Wood Auditorium entrance · 367"
+    },
+    {
+      "kind": "floor",
+      "epoch": 450,
+      "direction": "right",
+      "label": "Floor 1 · Red foyer outside Wood Auditorium"
+    },
+    {
+      "kind": "section",
+      "epoch": 459,
+      "direction": "back",
+      "label": "Red foyer outside Wood Auditorium · 460"
+    },
+    {
+      "kind": "section",
+      "epoch": 487,
+      "direction": "back",
+      "label": "Light-walled room with rows of seats · 488"
+    },
+    {
+      "kind": "section",
+      "epoch": 526,
+      "direction": "back",
+      "label": "Common seating area, food counter and stairs · 527"
+    },
+    {
+      "kind": "section",
+      "epoch": 597,
+      "direction": "back",
+      "label": "Open staircase, green-walled passage and glass doors · 598"
+    },
+    {
+      "kind": "section",
+      "epoch": 577,
+      "direction": "back",
+      "label": "Route section · 578"
+    },
+    {
+      "kind": "floor",
+      "epoch": 380,
+      "direction": "back",
+      "label": "Floor 1 · Wood Auditorium, Room 113"
+    },
+    {
+      "kind": "section",
+      "epoch": 414,
+      "direction": "back",
+      "label": "Wood Auditorium · 415"
+    },
+    {
+      "kind": "section",
+      "epoch": 620,
+      "direction": "back",
+      "label": "Common seating area and passage with roller shutters · 621"
+    },
+    {
+      "kind": "floor",
+      "epoch": 700,
+      "direction": "right",
+      "label": "Floor 1 · Utility corridor to the Output Shop, Room 116"
+    },
+    {
+      "kind": "section",
+      "epoch": 676,
+      "direction": "back",
+      "label": "Utility corridor to the Output Shop · 677"
+    },
+    {
+      "kind": "section",
+      "epoch": 631,
+      "direction": "back",
+      "label": "Route section · 632"
+    },
+    {
+      "kind": "section",
+      "epoch": 502,
+      "direction": "back",
+      "label": "Route section · 503"
+    },
+    {
+      "kind": "section",
+      "epoch": 713,
+      "direction": "back",
+      "label": "Route section · 714"
+    },
+    {
+      "kind": "section",
+      "epoch": 559,
+      "direction": "back",
+      "label": "Route section · 560"
+    },
+    {
+      "kind": "section",
+      "epoch": 571,
+      "direction": "back",
+      "label": "Long, light-walled corridor with lockers · 572"
+    },
+    {
+      "kind": "floor",
+      "epoch": 62,
+      "direction": "left",
+      "label": "Floor 6 · Elevator lobby"
+    },
+    {
+      "kind": "inferred",
+      "epoch": 111,
+      "direction": "right",
+      "label": "Elevator lobby · Likely floor 5"
+    },
+    {
+      "kind": "inferred",
+      "epoch": 330,
+      "direction": "front",
+      "label": "Landing between the library and Wood Auditorium · Likely floor 2"
+    }
+  ]
+}

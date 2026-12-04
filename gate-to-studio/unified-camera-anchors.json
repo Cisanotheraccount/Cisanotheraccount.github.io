@@ -1,0 +1,159 @@
+{
+  "target": "studio003",
+  "anchors": [
+    {
+      "id": "studio-test-001",
+      "label": "Studio desk · take 001",
+      "space": "studio003",
+      "position": [
+        -5.5803798961957884,
+        0.9390691935431257,
+        -3.335055241959276
+      ],
+      "quaternionXYZW": [
+        0.8182907802565069,
+        -0.16660087329075715,
+        -0.47394536084498223,
+        -0.27932086012232193
+      ],
+      "forward": [
+        0.6825800398001759,
+        -0.615050791160581,
+        0.3947113040680916
+      ],
+      "up": [
+        -0.5374215688774276,
+        -0.7884480122385668,
+        -0.29921194712507276
+      ],
+      "horizontalFovDegrees": 52,
+      "photo": {
+        "url": "unified-scan-photographs/studio-001.jpg",
+        "caption": "A desk-height test shot looks across the studio shelving toward its columns and ceiling grid."
+      },
+      "evidence": {
+        "take": "001",
+        "zeroBasedCapture": 4,
+        "lens": "10",
+        "method": "Calibrated two-lens absolute pose against independent 003 tracks; source track IDs split before fitting. Viewed direction is a rectilinear crop of the recorded fisheye.",
+        "fittingInlierObservations": 22,
+        "heldoutInlierObservations": 6,
+        "heldoutMedianPx": 2.596
+      }
+    },
+    {
+      "id": "studio-test-002",
+      "label": "Studio window bays · take 002",
+      "space": "studio003",
+      "position": [
+        -7.814628697600087,
+        1.200116932357304,
+        -5.825998209214468
+      ],
+      "quaternionXYZW": [
+        0.9839641190145904,
+        -0.04548190907200225,
+        -0.08839111995277778,
+        -0.1480980025270455
+      ],
+      "forward": [
+        0.16047582117673548,
+        -0.29948663492961913,
+        0.9405079831219857
+      ],
+      "up": [
+        -0.11568622979453852,
+        -0.9519967551893305,
+        -0.2834058474077604
+      ],
+      "horizontalFovDegrees": 65,
+      "photo": {
+        "url": "unified-scan-photographs/studio-002.jpg",
+        "caption": "The December 3 camera test faces the worktables, arched window bays and overhead lights."
+      },
+      "evidence": {
+        "take": "002",
+        "zeroBasedCapture": 0,
+        "lens": "10",
+        "method": "Calibrated two-lens absolute pose against independent 003 tracks; source track IDs split before fitting. Viewed direction is a rectilinear crop of the recorded fisheye.",
+        "fittingInlierObservations": 356,
+        "heldoutInlierObservations": 122,
+        "heldoutMedianPx": 2.513
+      }
+    },
+    {
+      "id": "lower-seating-021",
+      "label": "Lower common room · take 021",
+      "space": "studio003",
+      "position": [
+        6.687447959498769,
+        11.896634191518336,
+        -6.724763364207913
+      ],
+      "quaternionXYZW": [
+        0.8840006996501598,
+        -0.06219602172803274,
+        0.46327863254701374,
+        -0.006879427636292909
+      ],
+      "forward": [
+        -0.8199330166705456,
+        0.04546533810470358,
+        0.5706511642015321
+      ],
+      "up": [
+        -0.10358846978997917,
+        -0.9921686567132062,
+        -0.06979101347940589
+      ],
+      "horizontalFovDegrees": 89.99999999999999,
+      "photo": {
+        "url": "unified-scan-photographs/lower-seating-021.jpg",
+        "caption": "The November 8 photograph shows the café seating and the stair beyond the tables."
+      },
+      "evidence": {
+        "take": "021",
+        "zeroBasedCapture": 9,
+        "camera": "pano_camera4",
+        "transform": "unified-basement021.json"
+      }
+    },
+    {
+      "id": "studio-027",
+      "label": "Studio skylight · take 027",
+      "space": "studio003",
+      "position": [
+        -2.4092081210799776,
+        0.039121300039795304,
+        -3.17355699016082
+      ],
+      "quaternionXYZW": [
+        0.6398946651777198,
+        -0.09444753870762727,
+        0.7626363599919118,
+        -0.0005121791214002049
+      ],
+      "forward": [
+        -0.9761106245735461,
+        0.1434027728855613,
+        -0.16322895981833074
+      ],
+      "up": [
+        -0.12009173947473671,
+        -0.9821588002092376,
+        -0.1447137356351589
+      ],
+      "horizontalFovDegrees": 96,
+      "photo": {
+        "url": "unified-scan-photographs/studio-027.jpg",
+        "caption": "The December 1 source view faces the skylight, window bays and two rows of studio worktables."
+      },
+      "evidence": {
+        "take": "027",
+        "zeroBasedCapture": 15,
+        "direction": "right",
+        "transform": "unified-studio027.json"
+      }
+    }
+  ]
+}

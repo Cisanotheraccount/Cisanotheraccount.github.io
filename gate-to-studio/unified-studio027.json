@@ -1,0 +1,97 @@
+{
+  "source": "Dec 1 · take 027",
+  "target": "Dec 3 · take 003 root full-c1, delivered studio scene",
+  "coordinateConvention": "Column-vector targetPoint = scale × rotate(quaternionXYZW, sourcePoint) + translation. Native reconstruction worlds match packaged camera coordinates. Units are reconstruction units.",
+  "scale": 1.1781290529315969,
+  "quaternionXYZW": [
+    0.11392330591799396,
+    0.9754068432635791,
+    0.09363064460527627,
+    0.16381780389840178
+  ],
+  "translation": [
+    -0.4277320128847848,
+    -0.619787449049772,
+    -1.0508205708209837
+  ],
+  "matrix4RowMajor": [
+    [
+      -1.084315125357534,
+      0.225689954654268,
+      0.40163767085587376,
+      -0.4277320128847848
+    ],
+    [
+      0.2979722558089726,
+      1.126891708544949,
+      0.17121821556790692,
+      -0.619787449049772
+    ],
+    [
+      -0.35137061495021027,
+      0.2591663306494509,
+      -1.0942392651375255,
+      -1.0508205708209837
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "asset": "unified-studio027.spz",
+  "evidence": {
+    "method": "Matched SIFT descriptors attached to independent COLMAP 3D tracks in the two native fisheye reconstructions. Required reciprocal point-level matches, uniqueness in both reconstructions and a ratio to the next distinct feature. Robust similarity used only fitting landmark pairs. Source track ID modulo 4 predetermined holdout membership.",
+    "sourceMatchRatio": 0.78,
+    "reverseRatioCeiling": 0.9,
+    "trainingCandidates": 569,
+    "trainingConsistent": 298,
+    "heldoutCandidates": 183,
+    "heldoutConsistent": 98,
+    "toleranceTargetUnits": 0.12,
+    "heldout3DResidualTargetUnits": {
+      "n": 98,
+      "median": 0.0453,
+      "p90": 0.0886,
+      "maximum": 0.1183
+    },
+    "fitting3DResidualTargetUnits": {
+      "n": 298,
+      "median": 0.0466,
+      "p90": 0.0942,
+      "maximum": 0.12
+    },
+    "crossReprojectedHeldoutInlierObservationsPixels": {
+      "take027": {
+        "n": 562,
+        "median": 5.0956,
+        "p90": 12.7793,
+        "maximum": 44.827
+      },
+      "take003": {
+        "n": 501,
+        "median": 4.0834,
+        "p90": 10.9333,
+        "maximum": 33.2477
+      }
+    },
+    "heldoutImageEpochs": {
+      "take027": {
+        "distinct": 38,
+        "range": [
+          5,
+          60
+        ]
+      },
+      "take003": {
+        "distinct": 41,
+        "range": [
+          7,
+          60
+        ]
+      }
+    },
+    "referencePoint": "Studio geometry and capture viewpoints align across the two dates. Room number unverified; this is a local alignment without survey control."
+  }
+}

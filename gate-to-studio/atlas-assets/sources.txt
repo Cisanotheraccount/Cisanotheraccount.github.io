@@ -1,0 +1,52 @@
+Columbia Campus Atlas
+Source notes for the four local atlas plates, 20 November 2026
+
+Directory and campus maps
+
+The three insets draw every point in campus/data/buildings.geojson, grouped by its existing map_panel value. The Morningside panel includes nearby and affiliated teaching locations. Together the panels have 83 building points and one institution site. Coordinates come from the October 2026 inventory.
+
+Reference and contextual layers in the GIS coursework folder
+  Assignment 2 - Columbia Teaching Spaces/data/processed/manhattan/building_locations.geojson
+  Assignment 2 - Columbia Teaching Spaces/data/processed/manhattan/context_buildings.geojson
+  Assignment 2 - Columbia Teaching Spaces/data/processed/manhattan/context_paths_and_roads.geojson
+  Assignment 2 - Columbia Teaching Spaces/data/processed/manhattan/spaces.csv
+
+The backgrounds retain the source OpenStreetMap footprints and paths. Each inset is centered on its group of points, with local longitude scaling at the panel's center latitude. The 100 m bars use this local approximation. No room or doorway coordinates were added.
+
+Avery 408 corresponds to space-ac850a6d7d4bc2 in spaces.csv. The building key is operations-avery-hall. The source lists room 408, Classroom, 4th Floor. Position precision is building and room_coordinates is empty. The directory record was checked on 9 October 2026.
+  https://www.arch.columbia.edu/room-reservations
+  https://operations.cufo.columbia.edu/content/avery-hall
+  https://www.openstreetmap.org/copyright
+
+Subway route
+
+Pupin's solid and dashed lines are the stored LineStrings in the walking_routes and straight_lines layers of Assignment 3 - Subway to Campus/data/processed/subway_to_campus.gpkg, selected by the Pupin Hall record. The base uses the same GeoPackage's context_buildings and walk_edges layers. The Avery square is the existing buildings_reference point. All geometry is in EPSG:32618, UTM zone 18N. The drawn 50 m bar uses these coordinates directly.
+
+Assignment 3 - Subway to Campus/data/processed/building_distances.csv records 312.3678 m along the network and 271.3067 m straight to the modeled Pupin endpoint. The corresponding fields for Avery are empty, with status pending_proxy_review. The 312 m figure belongs only to Pupin.
+  https://data.ny.gov/Transportation/MTA-Subway-Entrances-and-Exits-2024/i9wp-a4ja/about_data
+  https://www.openstreetmap.org/copyright
+
+Overhead view
+
+avery-overhead.png is a byte-for-byte copy of Tutorial 7 - Columbia from Above/revision-2026-10-30/data/aerial/13_20.png. Site 13 is Avery Hall. The full 1280 × 1280 image is shown at its original orientation with all copyright and provider credits. The Google satellite service did not supply a photography date. The October atlas recorded retrieval separately in qa/acquisition.json.
+  SHA-256: 76c6e3f34fb4446b7210e126eb6666da542f53789449d522b76ddb73fa3d9a3d
+
+Outdoor photographs
+
+Ci Song's Columbia 360 outdoor panoramas were downsampled from 11264 × 5632 to 2400 × 1200 for the field guide. The photographs page links each original full panorama. Both the photographs page and the atlas use 1920 × 1080 rectilinear projections of the same three source frames, looking toward the columns, curl sculpture and scaffolding respectively. The source image IDs also match sourceCameraId in data/outdoor-route-poses.json.
+
+  low.jpg     frame_000065.jpg    Upper terrace at Low Plaza
+  court.jpg   frame_000135.jpg    Curl sculpture between Low and Uris
+  avery.jpg   frame_000180.jpg    Forecourt outside Avery
+
+The selected 116-position outdoor sequence is bounded by frames 65 and 180 inclusive. A separate iPhone capture follows the library doors, vestibule and stairs to a filmed fourth-floor sign. The joined indoor walk uses the entrance reconstruction as its local coordinate frame. The forecourt-to-door alignment and the location of room 408’s doorway have not been verified.
+
+
+December 4 presentation
+Outdoor hero still: Ci Song, frame_000065.jpg, Low Library, from the outdoor panorama sequence.
+Studio still: Ci Song, Insta360 X3 take 003, December 3. t0000_left.png is the first capture instant of the jointly reconstructed indoor sequence.
+The Broadway gate chapter includes its OSM route and source notes in gate.html. The indoor chapter uses the pinned December joint model 4e4a2b6f88ba1e50.
+Columbia Blue (#B9D9EB) follows the Columbia University color reference: https://visualidentity.columbia.edu/content/color
+
+Continuous walking scene, December 4
+MTA Subway Entrances and Exits 2024 and the archived OpenStreetMap data supply the Morningside campus geometry. Streets without photographic coverage use schematic architecture. Ci Song recorded the outdoor approach and lower common room on November 8 (020 and 021), the iPhone entrance study on November 20, the studio on December 1 (027), and the December 3 studio views and building scan (001, 002, 003). Registration uses shared architecture and photographic landmarks. Floor heights and individual stair dimensions are approximate. Fitted control details are in data/scan-registrations.json and the unified capture registration files.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta name="robots" content="noindex">
+<base href="./"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="scan-revision" content="hq-full-c1"><meta name="theme-color" content="#102942">
+<link rel="icon" href="data:,"><title>Studio Ascent · Avery Hall Atlas</title>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="landmarks.css"><link rel="stylesheet" href="../atlas-glass.css"><link rel="stylesheet" href="studio.css">
+<script defer src="../vendor/liquid-glass.js"></script><script defer src="../atlas-glass.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+<defs><filter id="room-light" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer id="room-transfer"/></filter></defs></svg>
+<nav class="atlas-rail" aria-label="Atlas and film"><a href="../atlas.html" aria-label="Return to the Avery Hall atlas"><span aria-hidden="true">←</span> Atlas</a><a href="../media/studio-ascent.mp4">Watch film</a></nav>
+<main>
+<canvas id="scene" tabindex="0" aria-label="Avery Hall 3D scene. Drag to look around. Use W, A, S and D or the arrow keys to move. Hold Shift to move faster. Press Q to move down or E to move up."></canvas>
+<p id="status" role="status">Opening the Avery Hall 3D model…</p>
+<section id="controls" aria-label="Camera controls" hidden>
+<div class="strip atlas-glass" data-atlas-glass><label class="track">Capture <input id="path" type="range" min="0" step="1" aria-label="Recorded capture"><output id="label" for="path"></output></label><select id="direction" aria-label="Recorded camera direction"></select><button id="return" disabled title="Return to the recorded camera position">Recenter</button><details><summary aria-label="Movement instructions">?</summary><p>Drag to look around. Use WASD or the arrow keys to move. Hold Shift to move faster. Press Q to move down or E to move up.</p></details></div>
+<nav class="touch" aria-label="Touch movement controls"><button data-move="KeyA" aria-label="Move left">←</button><button data-move="KeyW" aria-label="Move forward">↑</button><button data-move="KeyS" aria-label="Move backward">↓</button><button data-move="KeyD" aria-label="Move right">→</button><button data-move="KeyQ" aria-label="Move down">−</button><button data-move="KeyE" aria-label="Move up">+</button></nav>
+</section></main>
+<nav id="building-controls" class="atlas-glass" data-atlas-glass aria-label="Building navigation">
+<strong class="studio-title">Avery Hall <span aria-hidden="true">·</span> Studio ascent</strong><button id="tour-entry" type="button" hidden>Walk upstairs to the studio</button>
+<section id="tour-player" aria-label="Walk upstairs to the studio" data-state="closed" data-stop="0" hidden>
+<div id="tour-info" aria-live="polite" aria-atomic="true"><div class="tour-line"><span id="tour-count"></span><span id="tour-floor"></span></div><h2 id="tour-name"></h2><p id="tour-message"></p></div>
+<progress id="tour-progress" max="6" value="0" aria-label="Ascent progress"></progress>
+<div class="tour-actions"><button id="tour-prev" type="button">Previous stop</button><button id="tour-next" type="button">Walk to next stop</button><button id="tour-pause" type="button" hidden>Pause walk</button><button id="tour-skip" type="button" hidden>Skip to stop</button><button id="tour-photo" type="button" aria-haspopup="dialog" aria-controls="first-photo-dialog" hidden>View first photograph</button><button id="tour-exit" type="button">Explore freely</button></div>
+</section><small role="status">Loading route coverage…</small>
+<span id="geometry-review" hidden></span>
+<details id="seam-note" hidden><summary></summary><div></div></details>
+<select aria-label="Go to a floor or room" disabled><option value="">Choose a floor or room…</option></select>
+<div class="links"><a href="scan.spz" download aria-label="Download the compressed SPZ model">Download SPZ</a><a href="build.json">Registration data</a></div></nav>
+<dialog id="first-photo-dialog" aria-labelledby="first-photo-heading" aria-describedby="first-photo-caption">
+<header><h2 id="first-photo-heading">The starting studio</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></header>
+<figure><div class="first-photo-frame"><img id="first-photo-image" data-src="../atlas-assets/studio.jpg" width="1480" height="1480" alt="A central aisle between shared worktables in the top-floor studio at Avery Hall."></div>
+<figcaption id="first-photo-caption">Avery Hall, top-floor studio. First photograph from Ci Song’s Insta360 X3 recording, December 3, 2026.</figcaption></figure>
+</dialog>
+<script src="tour.js"></script><script type="module" src="scene.js?v=guided-ascent"></script><script defer src="landmarks.js"></script></body></html>

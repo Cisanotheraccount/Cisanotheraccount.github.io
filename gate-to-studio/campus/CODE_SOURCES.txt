@@ -1,5 +1,5 @@
 Columbia Campus Index — Tutorial 8.2
-Ci Song / November 2026
+Ci Song
 
 TEMPLATE AND COURSE
 Plain HTML map structure (<ml-map>, maps/full-page.yaml, relative data paths):
@@ -16,8 +16,8 @@ Maplibre-yaml is MIT licensed; package copyright and source remain with its auth
 
 PROJECT CODE
 HTML/CSS layout, building/directory search, coincident-reference selection,
-data-preparation and validation scripts were prepared with OpenAI Codex assistance
-on 12–13 November 2026, following Ci Song's approved plan and visual directions.
+data-preparation and validation scripts were prepared with OpenAI Codex assistance,
+following Ci Song's approved plan and visual directions.
 The teacher's template provides YAML rendering and MapLibre integration.
 The toolbar uses the atlas’s bundled liquid-glass helper in ../vendor/.
 Custom js/campus.js adds directory interactions and an optional same-origin
@@ -37,6 +37,5 @@ Basemap services: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.
 
 REVIEW STATUS
 Prepared for Ci's review and public classroom access. Canvas submission remains
-with Ci. Ci confirmed instructor permission for this assistance on 13 November
-2026. This disclosure identifies the tools and sources used; Ci remains
+with Ci. Ci confirmed instructor permission for this assistance. This disclosure identifies the tools and sources used; Ci remains
 responsible for explaining the data, decisions and implementation.

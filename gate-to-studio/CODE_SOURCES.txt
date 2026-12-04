@@ -1,6 +1,6 @@
 Finding a Classroom at Columbia — local studio draft
-Ci Song, GIS for Design Practices, November 2026
-20 November 2026. Edited from Ci's Assignment 4 outdoor walk.
+Ci Song, GIS for Design Practices
+Edited from Ci's Assignment 4 outdoor walk.
 
 CLASSROOM EDITION
 Ci Song’s source photographs and scan. The landmark selector and route graphics reuse one consecutive outdoor camera sequence, frames 65 to 180. The courtyard landmark is frame 135. Codex assisted with this local implementation, including route selection, the photographic field guide and narrative atlas.
@@ -53,16 +53,16 @@ DISPLAY AND RESOURCE POLICY
 The near-camera projected-splat coverage correction is retained across device-pixel ratios. No source-scan data or route geometry was synthesized to hide missing detail. Fine texture remains limited by the reconstruction.
 The public viewer does not wait for local telemetry. Ci explicitly lifted the CPU/GPU limit for the final production session. An optional local guarded mode is retained, implemented with Python standard-library macOS Mach host_statistics and IORegistry IOAccelerator PerformanceStatistics. GPU use is read from Device Utilization %, not inferred from frame rate. No credentials or administrator rights are used. Guarding controls this project, not other applications or all visiting devices.
 
-The location photographs are derived from complete outdoor panoramas 065, 135 and 180. Opening views use rectilinear projection of the original pixels. The in-class route selector, printed atlas and room-directory link are part of the November 20 local draft.
+The location photographs are derived from complete outdoor panoramas 065, 135 and 180. Opening views use rectilinear projection of the original pixels. The in-class route selector, printed atlas and room-directory link are part of the classroom draft.
 
 Glass controls use liquid-glass.js from deepika-builds/liquid-glass (MIT). Its license is in licenses/LiquidGlass.txt.
 https://github.com/deepika-builds/liquid-glass
 
 EARLIER AVERY LIBRARY ENTRANCE STUDY
-Ci Song's iPhone capture A001_11201103_C002.mov, 20 November 2026. The reconstructed section covers 0.20–28.49 s. COLMAP registered 113 views. Brush produced 187,839 Gaussians; Spark renders the compressed SPZ. The starting view uses the recorded entrance camera near 8.7 s. The outdoor walk, entrance scan and earlier basement study share one Three.js renderer. Loaded SPZ meshes and camera positions are retained across scene switches. The separate local coordinate frames have not been registered to each other. The recorded entry ends at the start of the stairs.
+Ci Song's iPhone recording of the Avery entrance. The reconstructed section covers 0.20–28.49 s. COLMAP registered 113 views. Brush produced 187,839 Gaussians; Spark renders the compressed SPZ. The starting view uses the recorded entrance camera near 8.7 s. The outdoor walk, entrance scan and earlier basement study share one Three.js renderer. Loaded SPZ meshes and camera positions are retained across scene switches. The separate local coordinate frames have not been registered to each other. The recorded entry ends at the start of the stairs.
 
 AVERY HALL INDOOR WALK — LOCAL ATLAS
-Ci Song, A001_11201103_C002.mov. The 24 November 2026 release supplies seven spatially independent SPZ reconstructions, ten sets of registered camera poses, the route manifest and the coverage audit. Relative files in avery/assets/ are copies of the release assets. All rendering and movement use the local Three.js and Spark libraries named above. The recorded source camera at 74.706967 seconds (frame_002239.jpg) shows the fourth-floor plaque. The last identified waypoint is the floor sign. Room 408 has no verified door position in this scan.
+Ci Song recorded the route from the Avery entrance to the fourth floor. The indoor walk includes seven spatially independent SPZ reconstructions, ten sets of registered camera poses, the route manifest and the coverage audit. Relative files in avery/assets/ are copies of the release assets. All rendering and movement use the local Three.js and Spark libraries named above. The recorded source camera at 74.706967 seconds (frame_002239.jpg) shows the fourth-floor plaque. The last identified waypoint is the floor sign. Room 408 has no verified door position in this scan.
 
-JOINED INDOOR SCENE — 30 NOVEMBER 2026
+JOINED INDOOR SCENE
 The seven source SPZ scans and registered photographs come from Ci Song’s Avery iPhone capture. register-avery-walk.py aligns the scan and camera coordinates. fuse-avery.py transforms the Gaussian centers, axes, scales and view-dependent colors into a single static SPZ. The camera uses one entrance coordinate frame during free movement and the recorded walk. Original captures and local poses are preserved.

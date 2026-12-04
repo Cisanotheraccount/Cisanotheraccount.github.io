@@ -1,6 +1,6 @@
 {
-  "source": "Dec 1 · take 027",
-  "target": "Dec 3 · take 003 root full-c1, delivered studio scene",
+  "source": "Take 027",
+  "target": "Take 003 root full-c1, delivered studio scene",
   "coordinateConvention": "Column-vector targetPoint = scale × rotate(quaternionXYZW, sourcePoint) + translation. Native reconstruction worlds match packaged camera coordinates. Units are reconstruction units.",
   "scale": 1.1781290529315969,
   "quaternionXYZW": [
@@ -92,6 +92,6 @@
         ]
       }
     },
-    "referencePoint": "Studio geometry and capture viewpoints align across the two dates. Room number unverified; this is a local alignment without survey control."
+    "referencePoint": "Studio geometry and capture viewpoints align across the two recordings. Room number unverified; this is a local alignment without survey control."
   }
 }

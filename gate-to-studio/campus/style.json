@@ -5955,7 +5955,6 @@
     "description": "Tutorial 8.1. A flat campus basemap in Columbia blues.",
     "source-style": "https://tiles.openfreemap.org/styles/liberty",
     "palette-source": "https://visualidentity.columbia.edu/content/color",
-    "created": "2026-11-05",
     "maputnik:renderer": "mbgljs"
   },
   "id": "26rnd3t"

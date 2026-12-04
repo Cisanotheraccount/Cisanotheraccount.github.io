@@ -30,7 +30,6 @@
         "codes": [
           "CHA"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.809422,
         "longitude": -73.962833,
@@ -105,7 +104,6 @@
         "codes": [
           "CLA"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8110994,
         "longitude": -73.9627294,
@@ -179,7 +177,6 @@
         "occupants_raw": "Office of Alumni and Development",
         "accessibility_note": "Accessible via the building's main entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8064499,
         "longitude": -73.9666342,
@@ -245,7 +242,6 @@
         "occupants_raw": "Information Technology; Columbia University Graduate School of Business",
         "accessibility_note": "Contact [email protected]",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8090963,
         "longitude": -73.9618931,
@@ -313,7 +309,6 @@
         "codes": [
           "CSC"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.809057,
         "longitude": -73.9598192,
@@ -384,7 +379,6 @@
         "codes": [
           "DEU"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.806158,
         "longitude": -73.960225,
@@ -454,7 +448,6 @@
         "codes": [
           "DOD"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8079381,
         "longitude": -73.9631966,
@@ -525,7 +518,6 @@
         "occupants_raw": "Intercollegiate Athletics and Department of Physical Education",
         "accessibility_note": "Accessible via exterior elevator located at Pupin Plaza; prior authorization required or alert Public Safety",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.80953,
         "longitude": -73.961672,
@@ -591,7 +583,6 @@
         "occupants_raw": "Office of the University Chaplain",
         "accessibility_note": "Accessible via side entrance at south side of building (prior CUID authorization required); lift at interior of building to access floors; no building elevator",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8086046,
         "longitude": -73.9627312,
@@ -659,7 +650,6 @@
         "codes": [
           "ENG"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8095486,
         "longitude": -73.9602526,
@@ -733,7 +723,6 @@
         "occupants_raw": "Event Management",
         "accessibility_note": "Ramp to accessible entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8067526,
         "longitude": -73.9591362,
@@ -801,7 +790,6 @@
         "codes": [
           "FLS"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8091958,
         "longitude": -73.9603205,
@@ -879,7 +867,6 @@
         "codes": [
           "FAY"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.80820982812415,
         "longitude": -73.96039980249158,
@@ -956,7 +943,6 @@
         "codes": [
           "PRN"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.81647665,
         "longitude": -73.95955357256568,
@@ -1053,7 +1039,6 @@
         "codes": [
           "NWC"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8101104,
         "longitude": -73.9619646,
@@ -1128,7 +1113,6 @@
         "codes": [
           "NASH"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8183027,
         "longitude": -73.9560494,
@@ -1202,7 +1186,6 @@
         "codes": [
           "HAM"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8067381,
         "longitude": -73.9616521,
@@ -1275,7 +1258,6 @@
         "occupants_raw": "Department of Chemistry",
         "accessibility_note": "Enter Havemeyer Extension via Havemeyer Hall accessible entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8094654,
         "longitude": -73.9618948,
@@ -1343,7 +1325,6 @@
         "codes": [
           "HAV"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8094421,
         "longitude": -73.9621785,
@@ -1418,7 +1399,6 @@
         "codes": [
           "IAB"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8075434,
         "longitude": -73.9597249,
@@ -1498,7 +1478,6 @@
         "codes": [
           "PHI"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8074728,
         "longitude": -73.9610724,
@@ -1573,7 +1552,6 @@
         "codes": [
           "LER"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8069703,
         "longitude": -73.9640795,
@@ -1644,7 +1622,6 @@
         "occupants_raw": "Graduate School of Business, Goddard Institute for Space Studies, International Students and Scholars Office",
         "accessibility_note": "Accessible via the building's main entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8053865,
         "longitude": -73.9653275,
@@ -1712,7 +1689,6 @@
         "codes": [
           "AVH"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8083479,
         "longitude": -73.9611729,
@@ -1784,7 +1760,6 @@
         "codes": [
           "MUD"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8095486,
         "longitude": -73.9602526,
@@ -1865,7 +1840,6 @@
         "codes": [
           "MAT"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.809114,
         "longitude": -73.9626768,
@@ -1938,7 +1912,6 @@
         "occupants_raw": "Offices of the President, Provost, General Counsel, and Equal Opportunity and Affirmative Action; Public Safety; Public Affairs",
         "accessibility_note": "Accessible entrance via ramp at the northeastern side of the building",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8081563,
         "longitude": -73.9618416,
@@ -2006,7 +1979,6 @@
         "codes": [
           "LEW"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8083549,
         "longitude": -73.9632662,
@@ -2081,7 +2053,6 @@
         "occupants_raw": "School of the Arts",
         "accessibility_note": "Accessible via the building's main entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8171984,
         "longitude": -73.9587136,
@@ -2153,7 +2124,6 @@
         "codes": [
           "KRAF"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8074494,
         "longitude": -73.9652567,
@@ -2226,7 +2196,6 @@
         "codes": [
           "KNT"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8072721,
         "longitude": -73.9616246,
@@ -2301,7 +2270,6 @@
         "codes": [
           "KNX"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8120029,
         "longitude": -73.9618016,
@@ -2374,7 +2342,6 @@
         "occupants_raw": "Zuckerman Institute",
         "accessibility_note": "Access through the building's main entrances on the west, south, and east of the building; wheelchair lifts located in the building lobby and two of the retail spaces",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.816831,
         "longitude": -73.958189,
@@ -2442,7 +2409,6 @@
         "codes": [
           "GRE"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8070804,
         "longitude": -73.9602897,
@@ -2513,7 +2479,6 @@
         "occupants_raw": "Columbia Law School",
         "accessibility_note": "Accessible building entrance via ramp at west side of building; requires prior authorization for Columbia University Identification (CUID) swipe access",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8069579,
         "longitude": -73.9596805,
@@ -2583,7 +2548,6 @@
         "codes": [
           "JRN"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8075642,
         "longitude": -73.963425,
@@ -2656,7 +2620,6 @@
         "codes": [
           "PUP"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8101046,
         "longitude": -73.9615603,
@@ -2732,7 +2695,6 @@
         "codes": [
           "SCEP"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8096251,
         "longitude": -73.9610579,
@@ -2808,7 +2770,6 @@
         "occupants_raw": "Departments of Anthropology, Earth and Environmental Science, Ecology Evolution and Environmental Biology, Psychology; Graduate School of Architecture Planning & Preservation; Center for Environmental Research and Conservation.",
         "accessibility_note": "Enter through Schermerhorn Hall and take the sixth floor interbuilding connection to Schermerhorn Extension; wheelchair lift at the building's entrance from Amsterdam Avenue at 119th Street",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8086115,
         "longitude": -73.9604333,
@@ -2879,7 +2840,6 @@
         "codes": [
           "SCH"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8086115,
         "longitude": -73.9604333,
@@ -2956,7 +2916,6 @@
         "codes": [
           "SSW"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8102457,
         "longitude": -73.9583653,
@@ -3030,7 +2989,6 @@
         "occupants_raw": "Columbia University Religious Life, Office of the Chaplain",
         "accessibility_note": "Accessible via ramp at the building's main entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8078241,
         "longitude": -73.9609801,
@@ -3096,7 +3054,6 @@
         "occupants_raw": "Facilities and Operations, Finance, Human Resources, Information Technology",
         "accessibility_note": "Accessible via main entrance on 131st Street",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8183473,
         "longitude": -73.9580042,
@@ -3162,7 +3119,6 @@
         "occupants_raw": "Office of the President, Columbia World Projects, Obama Foundation Scholars Program",
         "accessibility_note": "Accessible entrances on 125th and 129th Streets, interior ramp on ground level and building elevator",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8162528,
         "longitude": -73.9583887,
@@ -3228,7 +3184,6 @@
         "occupants_raw": "Intercollegiate Athletics and Physical Education",
         "accessibility_note": null,
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8094227,
         "longitude": -73.9620015,
@@ -3296,7 +3251,6 @@
         "codes": [
           "WAT"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8075885,
         "longitude": -73.9655721,
@@ -3366,7 +3320,6 @@
         "codes": [
           "BUE"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.807734,
         "longitude": -73.961435,
@@ -3438,7 +3391,6 @@
         "codes": [
           "BUT"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.80629,
         "longitude": -73.963005,
@@ -3508,7 +3460,6 @@
         "codes": [
           "HIS"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8082264,
         "longitude": -73.9650271,
@@ -3576,7 +3527,6 @@
         "occupants_raw": "Italian Academy",
         "accessibility_note": "Accessible side entrance on Amsterdam Ave.",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8076187,
         "longitude": -73.9601672,
@@ -3644,7 +3594,6 @@
         "codes": [
           "URI"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8089617,
         "longitude": -73.9613538,
@@ -3721,7 +3670,6 @@
         "occupants_raw": "Undergraduate Housing, Disability Services, Mail Services, Facilities & Operations IT",
         "accessibility_note": "Accessible via the building's main entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8067035,
         "longitude": -73.9597074,
@@ -3789,7 +3737,6 @@
         "codes": [
           "WJW"
         ],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8062933,
         "longitude": -73.9612471,
@@ -3860,7 +3807,6 @@
         "occupants_raw": "Columbia Law School",
         "accessibility_note": "Accessible via the building's main entrance",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8062555,
         "longitude": -73.9600784,
@@ -3928,7 +3874,6 @@
         "occupants_raw": "Columbia Housing, Facilities and Operations, Center for Career Education",
         "accessibility_note": "Accessible via entrance at Wien Courtyard (prior CUID authorization required); Heyman Center is accessible via elevator located outdoors across from Faculty House; Center for Career Education accessible via Morningside Drive",
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.807142,
         "longitude": -73.958994,
@@ -3994,7 +3939,6 @@
         "occupants_raw": "Columbia Business School",
         "accessibility_note": null,
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.817812,
         "longitude": -73.958231,
@@ -4063,7 +4007,6 @@
         "occupants_raw": "Columbia Business School",
         "accessibility_note": null,
         "codes": [],
-        "checked_date": "2026-10-09",
         "source_published_date": null,
         "latitude": 40.8181357,
         "longitude": -73.9593244,
@@ -4131,7 +4074,6 @@
         ],
         "codes": [],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.8423574,
         "longitude": -73.94352599985768,
         "geometry_source": "https://www.openstreetmap.org/way/275038470",
@@ -4193,7 +4135,6 @@
         "source_campuses": [
           "Barnard"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.81008105,
         "longitude": -73.96333878923093,
         "geometry_source": "https://www.openstreetmap.org/way/274985931",
@@ -4256,7 +4197,6 @@
         "source_campuses": [
           "Barnard"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.80914225,
         "longitude": -73.9639418248028,
         "geometry_source": "https://www.openstreetmap.org/way/274985932",
@@ -4320,7 +4260,6 @@
           "BWY"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.806112150000004,
         "longitude": -73.96471536109439,
         "geometry_source": "https://www.openstreetmap.org/way/271585091",
@@ -4384,7 +4323,6 @@
           "CAR"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.8065998,
         "longitude": -73.96410641293625,
         "geometry_source": "https://www.openstreetmap.org/way/274995722",
@@ -4449,7 +4387,6 @@
         "source_campuses": [
           "Barnard"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.809892250000004,
         "longitude": -73.96295800594694,
         "geometry_source": "https://www.openstreetmap.org/way/274985964",
@@ -4513,7 +4450,6 @@
         "source_campuses": [
           "Teachers College"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.8102369,
         "longitude": -73.959710829398,
         "geometry_source": "https://www.openstreetmap.org/way/271916914",
@@ -4579,7 +4515,6 @@
         "source_campuses": [
           "CUIMC"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.842724,
         "longitude": -73.94259973922718,
         "geometry_source": "https://www.openstreetmap.org/way/275038431",
@@ -4641,7 +4576,6 @@
           "HTL"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.806390449999995,
         "longitude": -73.96170427785715,
         "geometry_source": "https://www.openstreetmap.org/way/274995733",
@@ -4700,7 +4634,6 @@
           "HEY"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.8074539,
         "longitude": -73.95890895014912,
         "geometry_source": "https://www.openstreetmap.org/way/274995735",
@@ -4765,7 +4698,6 @@
         "source_campuses": [
           "Teachers College"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.810677850000005,
         "longitude": -73.96141848857937,
         "geometry_source": "https://www.openstreetmap.org/way/271916920",
@@ -4824,7 +4756,6 @@
           "INTH"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.813780050000005,
         "longitude": -73.96153684504233,
         "geometry_source": "https://www.openstreetmap.org/way/271921825",
@@ -4887,7 +4818,6 @@
         "source_campuses": [
           "Teachers College"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.8105042,
         "longitude": -73.96043974740402,
         "geometry_source": "https://www.openstreetmap.org/way/271917011",
@@ -4951,7 +4881,6 @@
         "source_campuses": [
           "Barnard"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.81045625,
         "longitude": -73.96259462999112,
         "geometry_source": "https://www.openstreetmap.org/way/274985961",
@@ -5017,7 +4946,6 @@
         "source_campuses": [
           "Barnard"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.809609300000005,
         "longitude": -73.96369171169559,
         "geometry_source": "https://www.openstreetmap.org/way/274985956",
@@ -5079,7 +5007,6 @@
           "RSC"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.81206725,
         "longitude": -73.96301342280043,
         "geometry_source": "https://www.openstreetmap.org/way/274986253",
@@ -5136,7 +5063,6 @@
         ],
         "codes": [],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.81206725,
         "longitude": -73.96301342280043,
         "geometry_source": "https://www.openstreetmap.org/way/274986253",
@@ -5196,7 +5122,6 @@
         "source_campuses": [
           "CUIMC"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.84475585,
         "longitude": -73.94268522032041,
         "geometry_source": "https://www.openstreetmap.org/way/730156337",
@@ -5253,7 +5178,6 @@
         ],
         "codes": [],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.809929100000005,
         "longitude": -73.95997837855748,
         "geometry_source": "https://www.openstreetmap.org/way/271917055",
@@ -5313,7 +5237,6 @@
         ],
         "codes": [],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.807715200000004,
         "longitude": -73.96498715447305,
         "geometry_source": "https://www.openstreetmap.org/way/274982901",
@@ -5372,7 +5295,6 @@
           "SCHP"
         ],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.807916649999996,
         "longitude": -73.96524199237493,
         "geometry_source": "https://www.openstreetmap.org/way/274982907",
@@ -5436,7 +5358,6 @@
         "source_campuses": [
           "Teachers College"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.81044435,
         "longitude": -73.96117856602126,
         "geometry_source": "https://www.openstreetmap.org/way/271917076",
@@ -5493,7 +5414,6 @@
         ],
         "codes": [],
         "source_campuses": [],
-        "checked_date": "2026-10-09",
         "latitude": 40.8107087,
         "longitude": -73.96086660136451,
         "geometry_source": "https://www.openstreetmap.org/way/271917080",
@@ -5556,7 +5476,6 @@
         "source_campuses": [
           "Union Theological Seminary"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.811401849999996,
         "longitude": -73.96214619105054,
         "geometry_source": "https://www.openstreetmap.org/way/137338868",
@@ -5612,7 +5531,6 @@
         "source_campuses": [
           "CUIMC"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.841426850000005,
         "longitude": -73.94145429147176,
         "geometry_source": "https://www.openstreetmap.org/way/275038430",
@@ -5678,7 +5596,6 @@
         "source_campuses": [
           "CUIMC"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.84166915,
         "longitude": -73.94187912793144,
         "geometry_source": "https://www.openstreetmap.org/way/275048197",
@@ -5742,7 +5659,6 @@
         "source_campuses": [
           "Teachers College"
         ],
-        "checked_date": "2026-10-09",
         "latitude": 40.81025805,
         "longitude": -73.96066072603183,
         "geometry_source": "https://www.openstreetmap.org/way/271917090",

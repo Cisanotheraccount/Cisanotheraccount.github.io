@@ -1,6 +1,6 @@
 {
-  "source": "Nov 8 · take 021, lower common seating area",
-  "target": "Dec 3 · take 003 root full-c1, delivered studio scene",
+  "source": "Take 021, lower common seating area",
+  "target": "Take 003 root full-c1, delivered studio scene",
   "coordinateConvention": "Column-vector targetPoint = scale × rotate(quaternionXYZW, sourcePoint) + translation. Units are native reconstruction units.",
   "asset": "models/Columbia-Indoor-v2.spz",
   "scale": 0.29229682936747553,

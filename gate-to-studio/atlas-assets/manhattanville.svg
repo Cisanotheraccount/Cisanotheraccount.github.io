@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" role="img" aria-labelledby="title desc"><title id="title">Manhattanville reference locations</title><desc id="desc">Local north-up view of directory points with OpenStreetMap footprints and paths. 9 locations in the October inventory.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" role="img" aria-labelledby="title desc"><title id="title">Manhattanville reference locations</title><desc id="desc">Local north-up view of directory points with OpenStreetMap footprints and paths. 9 locations in the campus inventory.</desc>
 <style>
   text { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; fill:#213b4c }
   .pathwork { fill:none; stroke:#dadcd5; stroke-width:.72; stroke-linecap:round; stroke-linejoin:round }

@@ -267,8 +267,8 @@
       1.5846878463216962
     ]
   },
-  "source": "Nov 8 · take 020 outdoor tail, frames 205–223",
-  "target": "Nov 8 · take 020 outdoor-main native scene",
+  "source": "Take 020 outdoor tail, frames 205–223",
+  "target": "Take 020 outdoor-main native scene",
   "asset": "models/Columbia-Outdoor-Tail-v2.spz",
   "method": "Three-dimensional main-scene SIFT landmarks were reprojected into native spherical tail images using a single scaled rigid transform. Feature identities were matched using appearance; fit, held landmark IDs and four entire held camera epochs were kept separate. Residual measurements use the original 4096 × 2048 panorama pixels. Entire held epochs: 207, 213, 218 and 222.",
   "heldResidualThresholdPx": 7,
@@ -750,7 +750,7 @@
       "horizontalFovDegrees": 77,
       "photo": {
         "url": "unified-scan-photographs/avery-side-path-204.jpg",
-        "caption": "The original November 8 panorama looks along the path beside the construction scaffold."
+        "caption": "The original outdoor panorama looks along the path beside the construction scaffold."
       }
     },
     {
@@ -782,7 +782,7 @@
       "horizontalFovDegrees": 70,
       "photo": {
         "url": "unified-scan-photographs/avery-door-223.jpg",
-        "caption": "The last November 8 panorama looks under the covered approach toward the glazed entry doors."
+        "caption": "The last outdoor panorama looks under the covered approach toward the glazed entry doors."
       }
     }
   ]

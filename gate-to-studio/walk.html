@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="./atlas-glass.css">
   <script defer src="./vendor/liquid-glass.js"></script>
   <script defer src="./atlas-glass.js"></script>
-  <script type="module" crossorigin src="./assets/walk-B_5NHCSQ.js"></script>
+  <script type="module" crossorigin src="./assets/walk-Dqf5hTOs.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/spark.module-D9ojTWDz.js">
-  <link rel="stylesheet" crossorigin href="./assets/walk-CT5Gx57r.css">
+  <link rel="stylesheet" crossorigin href="./assets/walk-Cvm7Eip2.css">
 </head>
 <body>
   <main id="world" aria-label="Continuous campus and Avery Hall walking environment">
@@ -33,21 +33,20 @@
       </button>
     </section>
 
-    <dialog id="trip-planner" class="glass" data-atlas-glass data-atlas-glass aria-labelledby="trip-title">
-      <form method="dialog" class="trip-heading"><h2 id="trip-title">Choose a route</h2><button class="trip-done" type="submit" autofocus>Done</button></form>
+    <dialog id="trip-planner" class="glass" data-atlas-glass aria-labelledby="trip-title">
+      <form method="dialog" class="trip-heading"><h2 id="trip-title">Route</h2><button class="trip-done" type="submit" autofocus>Done</button></form>
       <div class="trip-fields">
-        <label><span>From</span><input id="trip-from" type="search" placeholder="Search starting points" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
-        <label><span>To</span><input id="trip-to" type="search" placeholder="Search places or rooms" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
+        <label><span>From</span><input id="trip-from" type="search" placeholder="Starting point" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
+        <label><span>To</span><input id="trip-to" type="search" placeholder="Place or room" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
       </div>
       <ul id="trip-results" role="listbox" aria-label="Matching places" hidden></ul>
       <div id="trip-directory" hidden></div>
       <p id="trip-status" role="status" aria-live="polite" hidden></p>
-      <section id="trip-presets" aria-label="Suggested routes"><h3>Suggested routes</h3><div id="trip-options"></div></section>
+      <section id="trip-presets" aria-label="Suggested routes"><h3>Suggestions</h3><div id="trip-options"></div></section>
     </dialog>
 
-    <button class="glass" data-atlas-glass id="help-toggle" aria-controls="help" aria-expanded="false">
+    <button class="glass" data-atlas-glass id="help-toggle" aria-controls="help" aria-expanded="false" aria-label="Controls" title="Controls">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5m5 0H21M3 17h9.5m5 0H21"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
-      Controls
     </button>
     <section id="help" class="glass" data-atlas-glass aria-label="Walking controls" hidden>
       <header><h2>Controls</h2><button id="help-close" aria-label="Close controls">×</button></header>
@@ -56,11 +55,15 @@
         <button id="route-toggle" aria-pressed="true" aria-label="Show directions" disabled>On</button>
       </div>
       <p id="guidance"></p>
-      <button id="photo-open" hidden>Nearby photographs <span aria-hidden="true">↗</span></button>
-      <p class="keys-desktop">Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys. Drag to look, or turn with <kbd>J</kbd> and <kbd>L</kbd>. Hold <kbd>Shift</kbd> to walk faster.</p>
-      <p class="keys-touch">Use the pad to walk and drag the scene to look around.</p>
-      <p>Drag to look around during a flight. Release to face forward. Walk or press Escape to take over.</p>
-      <details><summary>About this view</summary><p id="surface">Loading the campus…</p><p>Streets and buildings use GIS data. Ci Song’s photographs and scans join the campus to Avery Hall. Campus map © OpenStreetMap contributors. Subway entrance data from the MTA.</p></details>
+      <button id="photo-open" hidden>Photos <span aria-hidden="true">↗</span></button>
+      <dl class="keys-desktop key-guide">
+        <div><dt>Walk</dt><dd><kbd>WASD</kbd> / <kbd aria-label="Arrow keys">↑←↓→</kbd></dd></div>
+        <div><dt>Look</dt><dd>Drag / <kbd>J</kbd> <kbd>L</kbd></dd></div>
+        <div><dt>Faster</dt><dd><kbd>Shift</kbd></dd></div>
+        <div><dt>Stop flight</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+      <p class="keys-touch">Pad to walk · Drag to look</p>
+      <details><summary>Sources</summary><p id="surface">Loading the campus…</p><p>Scans by Ci Song. Map © OpenStreetMap contributors. Subway entrances: MTA.</p></details>
     </section>
 
     <div id="fly-dock">
@@ -70,7 +73,7 @@
         <path class="play" d="M9 6.5c0-1.1 1.15-1.74 2.1-1.18l15 9.5c.93.58.93 1.78 0 2.36l-15 9.5C10.15 27.24 9 26.6 9 25.5z"/>
         <rect class="stop" x="11.2" y="11.2" width="9.6" height="9.6" rx="2"/>
       </svg>
-      <span id="fly-label">Fly through route</span><span id="fly-clock"></span>
+      <span id="fly-label">Fly through</span><span id="fly-clock"></span>
     </button>
     <div class="hd-feedback"><progress id="hd-progress" max="1" value="0" aria-label="Preparing the high-definition route" hidden></progress><span id="hd-status" role="status" hidden></span></div>
     </div>

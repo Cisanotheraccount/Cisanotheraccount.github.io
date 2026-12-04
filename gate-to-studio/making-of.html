@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Ci Song’s field notes on building a walk from a Columbia subway exit to a studio in Avery Hall, with original maps, photographs and reconstruction tests.">
+  <meta name="description" content="Ci Song’s maps, field photographs and 3D reconstructions of the walk to Avery Hall.">
   <meta name="theme-color" content="#0d1723">
   <title>Making of · Gate to Studio</title>
   <link rel="stylesheet" href="./atlas-glass.css">
@@ -26,91 +26,76 @@
       <div>
       <a class="back-home" href="./">← Gate to Studio</a>
       <h1>Making of</h1>
-      <p>Tracing one walk through Columbia, from the room directory to the first photograph upstairs.</p>
+      <p>How I mapped the walk to my studio in Avery Hall.</p>
       <p class="byline">Ci Song</p>
       </div>
-      <figure><img src="./process-assets/stair-lenses.webp" width="1280" height="640" fetchpriority="high" alt="Two simultaneous fisheye photographs from a stair landing, one looking up toward a door and one facing the floor below."><figcaption>Avery stairs through both lenses, take 003.</figcaption></figure>
+      <figure><img src="./process-assets/stair-lenses.webp" width="1280" height="640" fetchpriority="high" alt="Two simultaneous fisheye photographs from a stair landing, one looking up toward a door and one facing the floor below."><figcaption>Avery stairwell · both lenses of the 360° camera</figcaption></figure>
     </header>
     <div class="story-layout">
       <nav class="contents" aria-label="Making of chapters">
         <details open>
           <summary>Contents</summary>
           <ul>
-            <li><a href="#idea">Why a classroom?</a></li>
-            <li><a href="#directory">Where the directory ends</a></li>
-            <li><a href="#testing">Testing the walk</a></li>
-            <li><a href="#outside">Taking the camera outside</a></li>
-            <li><a href="#stairs">What broke on the stairs</a></li>
-            <li><a href="#one-avery">Building one Avery Hall</a></li>
-            <li><a href="#first-frame">Back to the first frame</a></li>
+            <li><a href="#idea">Finding the door</a></li>
+            <li><a href="#directory">The room directory</a></li>
+            <li><a href="#outside">The west doors</a></li>
+            <li><a href="#stairs">The stair turn</a></li>
+            <li><a href="#one-avery">Joining the scans</a></li>
+            <li><a href="#first-frame">Studio arrival</a></li>
           </ul>
         </details>
       </nav>
       <article>
         <section id="idea">
-          <h2>Why a classroom?</h2>
-          <p>Over the summer, I built a visibility study around New York landmarks. I could choose a target and ask which buildings had a clear line of sight to it. In my first fall proposal I turned that question around. If I stood on the street at a point on the map, what would I actually see?</p>
-          <p>While looking at examples of 3D Gaussian Splatting, I came back to a problem I knew as a student. Classrooms at Columbia are hard to find. I wanted to type in a room and follow the approach through the building. A view of the door or the landing might help me recognize where to turn.</p>
-          <div class="drafts">
-            <div><p class="date">Initial proposal</p><h3>3D Gaussian Splatting as a Layer for Urban Maps</h3><blockquote>“I am interested in how 3D Gaussian Splatting (3DGS) could add street-level context to a conventional map.”</blockquote></div>
-            <div><p class="date">Revised proposal</p><h3>Finding a Classroom at Columbia</h3><blockquote>“A room number often tells us little about which entrance to use, what floor to reach, or how to get to the door.”</blockquote></div>
-          </div>
-          <p class="source">Earlier work · <a href="https://cisanotheraccount.github.io/landmark-visibility-planner/">Landmark Visibility Planner</a></p>
+          <h2>Finding the door</h2>
+          <p>My New York visibility map asked which landmarks you could see from the street. At Columbia I knew my classroom number. What would help me recognize the right door?</p>
+          <p class="source">Earlier map · <a href="https://cisanotheraccount.github.io/landmark-visibility-planner/">Landmark Visibility Planner</a></p>
         </section>
         <section id="directory">
-          <h2>Where the directory ends</h2>
-          <p>I collected names from the Registrar, University Operations, and individual schools and affiliated institutions. I reconciled building aliases and combined room labels, then linked each record to its source and to the most precise location I could document. The QGIS map covered Morningside, Manhattanville, and the Columbia University Irving Medical Center.</p>
-          <p>The index held 551 space names. It included teaching, meeting, and support spaces. I could place 525 at a building and two at an institution site. The other 24 had no mapped location. Only 76 records gave a floor without conflicting information.</p>
-          <figure class="map-plate"><a href="./process-assets/campus-map.webp"><img src="./process-assets/campus-map.webp" width="1391" height="2150" loading="lazy" alt="Vertical QGIS map plate locating teaching spaces in Columbia’s three Manhattan study areas."></a><figcaption>Each dot on the QGIS map marks a building. A room name inherits that building’s position.</figcaption></figure>
-          <p>Avery 408 was a useful test. Its directory entry identified a classroom on the fourth floor. I could put Avery on the map and report that floor. To tell someone which door to open, I needed to go there with a camera.</p>
-          <p class="source"><a href="./atlas.html#directory">Explore the three campus maps</a></p>
-        </section>
-        <section id="testing">
-          <h2>Testing the walk</h2>
-          <p>I began outside, with MTA subway exits and OpenStreetMap streets and footpaths. In the subway access study, I measured both the straight line and the walkable network between the same two points. The 168 St exit and a walk node near the Allan Rosenfield Building were 344 metres apart. Following the permitted paths took 697 metres. At Avery, the corresponding endpoint was still unresolved.</p>
-          <figure><a href="./process-assets/route-study.webp"><img src="./process-assets/route-study.webp" width="1450" height="967" loading="lazy" alt="Modeled walking route from 168 St to a walk node near the Allan Rosenfield Building, with the direct line between the same endpoints."></a><figcaption>The solid line follows the walkable network. The dashed line connects the same endpoints. MTA 2024, NYC Department of City Planning and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption></figure>
-          <p>The first browser test let me try forward motion and a route line between simple gray walls. I could test how to turn and stop before I had interior photographs. In the next version I could choose two landmarks in one outdoor scan and follow the recorded stretch in either direction.</p>
-          <div class="pair">
-            <figure><a href="./process-assets/prototype.webp"><img src="./process-assets/prototype.webp" width="1163" height="818" loading="lazy" alt="Early prototype with a green line between gray block buildings."></a><figcaption>A first test of steering between buildings.</figcaption></figure>
-            <figure><a href="./process-assets/chooser.webp"><img src="./process-assets/chooser.webp" width="1280" height="800" loading="lazy" alt="Earlier Walking to Avery interface with two searchable endpoints over the Low Library photograph."></a><figcaption>Choosing landmarks in the outdoor scan.</figcaption></figure>
-          </div>
+          <h2>The room directory</h2>
+          <p>I matched room names from Columbia directories to buildings in QGIS. Across three campuses, the directory could locate most buildings but rarely a floor.</p>
+          <dl class="directory-counts">
+            <div><dt>Named spaces</dt><dd>551</dd></div>
+            <div><dt>Located at a building</dt><dd>525</dd></div>
+            <div><dt>With a consistent floor label</dt><dd>76</dd></div>
+          </dl>
+          <figure class="map-plate"><a href="./process-assets/campus-map.webp"><img src="./process-assets/campus-map.webp" width="1391" height="2150" loading="lazy" alt="Vertical QGIS map plate locating teaching spaces in Columbia’s three Manhattan study areas."></a><figcaption>Each dot locates a building. Rooms share its coordinates.</figcaption></figure>
+          <p class="source"><a href="./atlas.html#directory">Open campus maps</a></p>
         </section>
         <section id="outside">
-          <h2>Taking the camera outside</h2>
-          <p>I recorded the approach to Avery with a 360° camera. In take 020, I could pick out three anchors in the panoramas. These were the urn and columns at Low Plaza in frame 065, the black curl sculpture in the Low–Uris court in 135, and the scaffolded Avery forecourt in 180. Take 021 documented the basement separately.</p>
-          <figure><a href="./process-assets/low-contact.webp"><img src="./process-assets/low-contact.webp" width="1300" height="349" loading="lazy" alt="Two full-width camera panoramas, frames 060 and 065 near Low Library."></a><a href="./process-assets/forecourt-contact.webp"><img src="./process-assets/forecourt-contact.webp" width="1300" height="349" loading="lazy" alt="Two panoramas of the Avery approach, frames 180 and 185."></a><figcaption>Two rows from the original outdoor contact sheet. I used the wide frames to identify places before choosing a direction to look.</figcaption></figure>
-          <p>The covered approach in the last part of 020 led to a pair of doors. When I returned with my iPhone, I walked toward those doors from farther out, passed between the columns, and continued inside. The door lights, fluted columns, and railings gave me features to match between the two recordings.</p>
+          <h2>The west doors</h2>
+          <p>I followed three landmarks in the 360° footage, from the Low Plaza urn past the curl sculpture in Low–Uris Court to Avery’s scaffolded forecourt.</p>
+          <figure><a href="./process-assets/low-contact.webp"><img src="./process-assets/low-contact.webp" width="1300" height="349" loading="lazy" alt="Two full-width camera panoramas, frames 060 and 065 near Low Library."></a><a href="./process-assets/forecourt-contact.webp"><img src="./process-assets/forecourt-contact.webp" width="1300" height="349" loading="lazy" alt="Two panoramas of the Avery approach, frames 180 and 185."></a><figcaption>Low Plaza above, Avery forecourt below.</figcaption></figure>
+          <p>At the west doors, I matched the lights, railings and columns across two recordings. The iPhone carried the walk indoors.</p>
           <div class="pair">
-            <figure><a href="./unified-scan-photographs/avery-door-223.jpg"><img src="./unified-scan-photographs/avery-door-223.jpg" width="880" height="508" loading="lazy" alt="The double doors under scaffolding, seen from the outdoor 360° recording."></a><figcaption>360° photograph, take 020, frame 223.</figcaption></figure>
-            <figure><a href="./entrance/first-view.jpg"><img src="./entrance/first-view.jpg" width="1300" height="731" loading="lazy" alt="The same doors with fluted columns and railings, seen during the later iPhone approach."></a><figcaption>The iPhone view of the same entrance.</figcaption></figure>
+            <figure><a href="./unified-scan-photographs/avery-door-223.jpg"><img src="./unified-scan-photographs/avery-door-223.jpg" width="880" height="508" loading="lazy" alt="The double doors under scaffolding, seen from the outdoor 360° recording."></a><figcaption>Outdoor 360° camera</figcaption></figure>
+            <figure><a href="./entrance/first-view.jpg"><img src="./entrance/first-view.jpg" width="1300" height="731" loading="lazy" alt="The same doors with fluted columns and railings, seen during the later iPhone approach."></a><figcaption>iPhone at the same doors</figcaption></figure>
           </div>
         </section>
         <section id="stairs">
-          <h2>What broke on the stairs</h2>
-          <p>My first iPhone reconstruction ran from the entrance to 28.49 seconds into the recording. At 8.71 seconds the model reproduced the door frame and both railings. At the stair turn, the same comparison dissolved into a smear. Too few features carried from one view to the next to locate the camera reliably.</p>
-          <figure><a href="./process-assets/door-test.webp"><img src="./process-assets/door-test.webp" width="1069" height="300" loading="lazy" alt="At 8.71 seconds the iPhone photograph and rendered door frame align."></a><a href="./process-assets/stairs-test.webp"><img src="./process-assets/stairs-test.webp" width="1069" height="300" loading="lazy" alt="At 28.49 seconds the photographed stair rail is recognizable on the left and fragmented in the render on the right."></a><figcaption>Original iPhone frame on the left, render on the right. The entrance at 8.71 seconds and the stair turn at 28.49 seconds.</figcaption></figure>
-          <p>I rebuilt the walk in seven overlapping sections. Shared photographs and visible surfaces let me register each section to the entrance. I also had to correct the viewing horizon. The old browser comparison below shows the same double doors at 0:27 before and after that adjustment. Upstairs, a wall plaque finally gave me a floor I could verify.</p>
-          <figure><a href="./process-assets/levelled.webp"><img src="./process-assets/levelled.webp" width="1000" height="313" loading="lazy" alt="Two screenshots at the same time, with sloping door frames on the left and upright door frames on the right."></a><figcaption>Both views show the same recorded instant. The right-hand door frame stands upright after the horizon correction.</figcaption></figure>
-          <figure><a href="./process-assets/floor-four.webp"><img src="./process-assets/floor-four.webp" width="1100" height="688" loading="lazy" alt="Fourth-floor plaque at the end of the joined iPhone walk."></a><figcaption>iPhone recording, frame 002239 at 74.7 seconds. The plaque marked 4 establishes the floor. Room 408’s door remains unverified.</figcaption></figure>
+          <h2>The stair turn</h2>
+          <p>My first 3D reconstruction held at the doors and blurred at the turn. Too few features stayed in view around the stairs.</p>
+          <figure><a href="./process-assets/door-test.webp"><img src="./process-assets/door-test.webp" width="1069" height="300" loading="lazy" alt="At 8.71 seconds the iPhone photograph and rendered door frame align."></a><a href="./process-assets/stairs-test.webp"><img src="./process-assets/stairs-test.webp" width="1069" height="300" loading="lazy" alt="At 28.49 seconds the photographed stair rail is recognizable on the left and fragmented in the render on the right."></a><figcaption>Photograph on the left, render on the right. Compare the railings.</figcaption></figure>
+          <p>I joined seven overlapping sections using shared photographs and leveled the horizon. A wall plaque confirmed the fourth floor.</p>
+          <figure><a href="./process-assets/levelled.webp"><img src="./process-assets/levelled.webp" width="1000" height="313" loading="lazy" alt="Two screenshots at the same time, with sloping door frames on the left and upright door frames on the right."></a><figcaption>The same doors before and after leveling.</figcaption></figure>
+          <figure><a href="./process-assets/floor-four.webp"><img src="./process-assets/floor-four.webp" width="1100" height="688" loading="lazy" alt="Fourth-floor plaque at the end of the joined iPhone walk."></a><figcaption>Fourth-floor plaque. The door to room 408 remains unverified.</figcaption></figure>
         </section>
         <section id="one-avery">
-          <h2>Building one Avery Hall</h2>
-          <p>I photographed an open workroom in take 027. I checked renders against frames from the same camera poses. The paired image below shows where the model recovered a row of worktables and where the furniture edges still spread into the aisle. The capture does not establish a room number.</p>
-          <figure><a href="./process-assets/workroom-test.webp"><img src="./process-assets/workroom-test.webp" width="914" height="493" loading="lazy" alt="A workroom photograph beside the reconstruction from its camera position."></a><figcaption>Take 027. Photograph and rendered view at the worktables.</figcaption></figure>
-          <p>For take 003, I started in the studio and carried the Insta360 camera downstairs. Each instant produced one view from each fisheye lens. Indoor lights gave the locked-exposure frames a warm cast. I corrected the color and masked the hand and hair that entered the lower edge as I raised the camera.</p>
-          <figure><a href="./process-assets/fisheye-mask.webp"><img src="./process-assets/fisheye-mask.webp" width="720" height="240" loading="lazy" alt="One fisheye view of a staircase in three versions, with a red exclusion mask over the camera holder’s hand in the third."></a><figcaption>Take 003 · frame 0066, one lens. Original, color-corrected, and masked training view.</figcaption></figure>
-          <p>I tested training settings on a sample before rebuilding the longer route. Comparing renders with 40 photographs held out of training, continuing from the existing model gave 23.73 dB at 1280 pixels wide. Starting from the point cloud gave 22.28 dB. The 1536-pixel run improved the result only slightly, so I chose 1280 for that stage.</p>
-          <p>The building sections needed a common scale, position, and orientation. Wood Auditorium made a bad fit easy to see. Its independent model held its shape, but the first fusion doubled up surfaces and lost the room. Correcting the alignment recovered the rows and the walls. The final viewer can move from the auditorium through the library and upper landings in one coordinate system. Two intermediate floor labels remain estimates.</p>
-          <figure><a href="./process-assets/wood.webp"><img src="./process-assets/wood.webp" width="1320" height="312" loading="lazy" alt="Wood Auditorium in the independent model, a severely blurred initial fusion, and the corrected fusion."></a><figcaption>Wood Auditorium registration test. The independent model, first fusion, and corrected fusion are shown from left to right.</figcaption></figure>
+          <h2>Joining the scans</h2>
+          <p>On my Mac, I reconstructed the rooms from photographs using 3D Gaussian splatting. I compared each render with the original camera view. In the workroom, table edges still blur into the aisle.</p>
+          <figure><a href="./process-assets/workroom-test.webp"><img src="./process-assets/workroom-test.webp" width="914" height="493" loading="lazy" alt="A workroom photograph beside the reconstruction from its camera position."></a><figcaption>Take 027 · workroom photo and render. Room number unknown.</figcaption></figure>
+          <p>For take 003, I carried the camera downstairs from my studio, corrected the warm light and masked my hand.</p>
+          <figure><a href="./process-assets/fisheye-mask.webp"><img src="./process-assets/fisheye-mask.webp" width="720" height="240" loading="lazy" alt="One fisheye view of a staircase in three versions, with a red exclusion mask over the camera holder’s hand in the third."></a><figcaption>Original frame → color correction → hand mask</figcaption></figure>
+          <p>When I joined the scans, Wood Auditorium doubled. Adjusting their scale and alignment brought the seats together. Two intermediate floor labels remain estimates.</p>
+          <figure><a href="./process-assets/wood.webp"><img src="./process-assets/wood.webp" width="1320" height="312" loading="lazy" alt="Wood Auditorium in the independent model, a severely blurred initial fusion, and the corrected fusion."></a><figcaption>Wood Auditorium · independent scan → first alignment → corrected alignment</figcaption></figure>
         </section>
         <section id="first-frame">
-          <h2>Back to the first frame</h2>
-          <p>I built the visitor’s route in the opposite direction to take 003. You arrive at the subway, pass the campus gates, and enter Avery through the west doors. Inside, the walk rises toward the place where I first lifted the camera. Look along the aisle and you can compare the tables, lights, and chairs with that first photograph.</p>
+          <h2>Studio arrival</h2>
+          <p>The route follows my recording in reverse and ends where I first lifted the camera. Compare the rows of tables in the model and the photograph.</p>
           <div class="pair arrival-pair">
-            <figure><a href="./process-assets/studio-arrival.webp"><img src="./process-assets/studio-arrival.webp" width="900" height="900" loading="lazy" alt="The rendered studio from the arrival position in the interactive walk."></a><figcaption>The studio at arrival · interactive view.</figcaption></figure>
-            <figure><a href="./atlas-assets/studio.jpg"><img src="./process-assets/first-frame-matched.webp" width="900" height="900" loading="lazy" alt="The first left-facing photograph from take 003, framed to match the interactive arrival view."></a><figcaption>I leveled and cropped the first left-facing photograph from take 003 to match the viewer’s 65° lens. <a href="./atlas-assets/studio.jpg">Full photograph ↗</a></figcaption></figure>
+            <figure><a href="./process-assets/studio-arrival.webp"><img src="./process-assets/studio-arrival.webp" width="900" height="900" loading="lazy" alt="The rendered studio from the arrival position in the interactive walk."></a><figcaption>Studio arrival · model</figcaption></figure>
+            <figure><a href="./atlas-assets/studio.jpg"><img src="./process-assets/first-frame-matched.webp" width="900" height="900" loading="lazy" alt="The first left-facing photograph from take 003, framed to match the interactive arrival view."></a><figcaption>First photograph · take 003. <a href="./atlas-assets/studio.jpg">Open original ↗</a></figcaption></figure>
           </div>
-          <p>The earlier indoor film follows seven stops from Wood Auditorium to the studio in 67 seconds. The interactive flight also covers the streets and the campus. You can leave the route, choose another destination, or walk back down through the building.</p>
           <figure><a href="./media/studio-ascent.mp4"><img src="./process-assets/ascent-film.webp" width="1460" height="411" loading="lazy" alt="Sequence of stills from the indoor film, progressing from Wood Auditorium to the studio."></a><figcaption><a href="./media/studio-ascent.mp4">Watch the indoor film · 1:07 ↗</a></figcaption></figure>
           <a class="begin" href="./walk.html">Explore the walk <span aria-hidden="true">→</span></a>
         </section>

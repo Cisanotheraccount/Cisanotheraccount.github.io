@@ -1,13 +1,13 @@
 const floors = {
   62: 'Floor 6 · Elevator lobby',
   111: 'Elevator lobby · Likely floor 5',
-  201: 'Floor 4 · Classroom corridor and 400-series room signs',
-  303: 'Library level (300) · Avery Library entrance and curved stairs',
-  330: 'Landing between the library and Wood Auditorium · Likely floor 2',
-  375: 'Floor 1 · Straight stairway to the Wood Auditorium entrance',
+  201: 'Floor 4 · Classroom corridor',
+  303: 'Library level · Avery entrance',
+  330: 'Likely floor 2 · Stair landing',
+  375: 'Floor 1 · Auditorium stairs',
   380: 'Floor 1 · Wood Auditorium, Room 113',
-  450: 'Floor 1 · Red foyer outside Wood Auditorium',
-  700: 'Floor 1 · Utility corridor to the Output Shop, Room 116'
+  450: 'Floor 1 · Red foyer',
+  700: 'Floor 1 · Output Shop corridor, 116'
 };
 const rooms = {
   '开放工作室、玻璃隔断走廊与主楼梯': 'Open studios, glass-partitioned hallway and main stairs',
@@ -40,25 +40,6 @@ function locationName(jump) {
   const name = rooms[raw] || (englishText(raw) && raw && !/^repair[-_]/.test(raw) ? raw : 'Route section');
   return name + ' · Capture ' + (jump.epoch + 1);
 }
-function joinEvidence(edge) {
-  const u = edge.uncertainty;
-  if (typeof u === 'object' && u !== null) {
-    const details = [];
-    if (englishText(u.position)) details.push(u.position.charAt(0).toUpperCase() + u.position.slice(1) + '.');
-    if (Array.isArray(u.scaleRatioWindowRange)) details.push('Scale ratio across fitting windows: ' + u.scaleRatioWindowRange.map(n => n.toFixed(2)).join('–') + '.');
-    if (Number.isFinite(u.heldOutVerticalP90Meters)) details.push('90th-percentile vertical error on held-out measurements: ' + (100*u.heldOutVerticalP90Meters).toFixed(1) + ' cm.');
-    if (Array.isArray(u.windowsVerticalRangeMeters)) details.push('Vertical displacement across fitting windows: ' + u.windowsVerticalRangeMeters.map(n => (n*100).toFixed(1)).join(' to ') + ' cm.');
-    if (englishText(u.horizontalEstimate)) details.push('Horizontal displacement uses measured duration and inertial endpoint velocity. The image-depth translation estimate is less certain.');
-    if (details.length) return details.join(' ');
-  }
-  if (englishText(u) && u) return u;
-  const [start,end] = edge.seamEpochs || [];
-  if (start === end) return 'Both sections use the same recorded camera center. Orientation and scale come from sensor measurements and local camera fits.';
-  if (edge.registrationClass === 'closed-loop-depth-estimated') return 'The outbound and return views share architectural features. Across three held-out loop tests, the estimated position shifted by 0.20–0.41 of a local capture step. The physical error is unknown.';
-  const difference = edge.independentTranslationDifferenceMeters;
-  if (Number.isFinite(difference)) return 'The image-depth and inertial displacement estimates differ by ' + difference.toFixed(2) + ' m. The physical error is unknown.';
-  return englishText(edge.method) && edge.method ? edge.method : 'This connection uses an estimated camera position. Its physical error is unknown.';
-}
 function addText(parent,tag,value) {
   const element=document.createElement(tag);
   element.textContent=value;
@@ -74,10 +55,10 @@ async function showLandmarks() {
   const panel=document.getElementById('building-controls');
   const select=panel.querySelector('select');
   const [report,cameras]=await Promise.all([loadRecord('build.json'),loadRecord('cameras.json')]);
-  panel.querySelector('small').textContent=report.coverage.represented+' of '+report.coverage.total+' capture positions · '+report.includedModels.length+' registered sections. The library entrance shows ghosting.';
+  panel.querySelector('small').textContent=report.coverage.represented+'/'+report.coverage.total+' frames · '+report.includedModels.length+' sections. Ghosting at library entrance.';
   const warnings=[];
-  if (report.woodSpatialCheck?.status==='needs-review') warnings.push('The distance from Wood Auditorium to the adjoining corridor is under review.');
-  if (report.gravityAudit?.maximumSubstantialSectionDifferenceDegrees>12) warnings.push('Some rooms tilt across floors. Level alignment is under review.');
+  if (report.woodSpatialCheck?.status==='needs-review') warnings.push('Auditorium–corridor distance uncertain.');
+  if (report.gravityAudit?.maximumSubstantialSectionDifferenceDegrees>12) warnings.push('Some rooms tilt.');
   if (warnings.length) {
     const warning=document.getElementById('geometry-review');warning.hidden=false;warning.textContent=warnings.join(' ');
   }
@@ -85,13 +66,13 @@ async function showLandmarks() {
   const check=report.floorElevation;
   if (check) {
     const box=document.createElement('details');box.id='floor-heights';
-    addText(box,'summary',check.status==='passed'?'Floor elevation order verified':'Floor elevation order under review');
+    addText(box,'summary',check.status==='passed'?'Floor order verified':'Floor order under review');
     for (const anchor of check.anchors) {
       const height=anchor.relativeToWood380RootUnits;
       const name=floorName(anchor.epoch,!anchor.confirmed)||(englishText(anchor.label)?anchor.label:'Floor landmark');
       addText(box,'p',name+' · Frame '+anchor.epoch+' · '+(Number.isFinite(height)?height.toFixed(2):'Under review'));
     }
-    addText(box,'p','Heights use reconstruction units relative to Wood Auditorium at frame 380. Individual stair heights have not been surveyed.');
+    addText(box,'p','Model heights relative to Wood Auditorium. Stair heights unsurveyed.');
     select.before(box);
   }
   const joins=report.estimatedJoins||[];
@@ -99,8 +80,7 @@ async function showLandmarks() {
     const box=document.getElementById('seam-note');box.hidden=false;
     box.querySelector('summary').textContent='Estimated connections ('+joins.length+')';
     const body=box.querySelector('div');
-    addText(body,'p','Source frames start at 0. The stair connections use inertial and image-depth estimates. The locker corridor uses matching features from the return walk. Individual steps and connection errors have not been surveyed.');
-    for (const edge of joins) addText(body,'p','Frames '+(edge.seamEpochs||[]).join(' → ')+' · '+joinEvidence(edge));
+    addText(body,'p','Stairs use motion and depth estimates. Matching landmarks connect the locker corridor. See registration data for errors.');
   }
   const groups=new Map();
   for (const jump of [...report.jumps].sort((a,b)=>a.epoch-b.epoch)) {
@@ -110,7 +90,7 @@ async function showLandmarks() {
     groups.get(jump.kind).append(new Option(locationName(jump),jump.epoch+'|'+jump.direction));
   }
   if (report.jumps.some(j=>j.kind==='inferred')) {
-    const hint=document.createElement('small');hint.textContent='Likely floor numbers follow the walking route and small plaques.';select.after(hint);
+    const hint=document.createElement('small');hint.textContent='Likely floors follow plaques and route order.';select.after(hint);
   }
   select.addEventListener('change',()=>{
     if (!select.value||!window.scanDiagnostic?.().ready) return;
@@ -124,6 +104,6 @@ async function showLandmarks() {
   const timer=setInterval(ready,300);ready();
 }
 showLandmarks().catch(error=>{
-  document.querySelector('#building-controls small').textContent='Floor navigation is unavailable. Reload the viewer to try again.';
+  document.querySelector('#building-controls small').textContent='Floor menu unavailable. Reload to retry.';
   console.error(error);
 });

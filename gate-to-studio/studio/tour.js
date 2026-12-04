@@ -1,7 +1,7 @@
 (() => {
   const stops = [
     {epoch:380, face:'back',  floor:'Floor 1',             title:'Wood Auditorium'},
-    {epoch:330, face:'front', floor:'Likely floor 2',     title:'Landing between Wood and the library'},
+    {epoch:330, face:'front', floor:'Likely floor 2',     title:'Stair landing'},
     {epoch:303, face:'up',    floor:'Library level (300)',title:'Avery Library entrance'},
     {epoch:201, face:'right', floor:'Floor 4',            title:'Classroom corridor'},
     {epoch:111, face:'right', floor:'Likely floor 5',     title:'Elevator lobby'},
@@ -43,19 +43,18 @@
       player.dataset.stop=String(stop);
       panel.classList.toggle('touring',state!=='closed');
       player.hidden=state==='closed';$('tour-entry').hidden=state!=='closed';
-      $('tour-count').textContent=moving?'To stop '+(stop+2)+' of '+stops.length:'Stop '+(stop+1)+' of '+stops.length;
+      $('tour-count').textContent='Stop '+(moving?stop+2:stop+1)+' / '+stops.length;
       $('tour-floor').textContent=dest.floor;
       $('tour-name').textContent=dest.title;
       $('tour-progress').value=moving?stop+elapsed/travel.duration:stop;
-      $('tour-message').textContent=state==='finished'?'You have arrived at the studio where the recording began.':
-        moving?(state==='paused'?'Walk paused.':'Following the recorded route upstairs.') :
-        stop===0?'Walk upstairs from Wood Auditorium to the studio where the recording began.':
-        'Drag to look around, or continue upstairs.';
+      $('tour-message').textContent=state==='finished'?'Where the recording began.':
+        moving?(state==='paused'?'Paused.':'Climbing…') :
+        stop===0?'Up to the studio.':'';
       $('tour-prev').disabled=moving||stop===0;
       $('tour-photo').hidden=state!=='finished';
       $('tour-next').hidden=moving||stop===stops.length-1;
       $('tour-pause').hidden=!moving;$('tour-skip').hidden=!moving;
-      $('tour-pause').textContent=state==='paused'?'Resume walk':'Pause walk';
+      $('tour-pause').textContent=state==='paused'?'Resume':'Pause';
     }
     function cancel() {cancelAnimationFrame(raf);last=0;}
     function goTo(i) {

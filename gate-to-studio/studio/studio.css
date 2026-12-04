@@ -36,7 +36,10 @@ body { font-family: var(--studio-font); }
   font: 14px/1.4 var(--studio-font);
 }
 #building-controls .studio-title { color: var(--studio-navy); font-size: 14px; font-weight: 650; letter-spacing: -.016em; }
-.studio-title span { padding-inline: 1px; }
+.studio-icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.19em; }
+.movement-keys kbd { font: inherit; font-weight: 650; }
+#tour-message:empty { display: none; }
+#tour-prev, #tour-skip { min-width: 42px; min-height: 42px; text-align: center; }
 #building-controls small, #building-controls details p { color: var(--studio-muted); }
 #building-controls details, #building-controls details summary { color: var(--studio-navy); }
 #building-controls select {
@@ -123,8 +126,8 @@ body { font-family: var(--studio-font); }
   #tour-player[data-state=finished] .tour-actions { grid-template-columns: 1fr 1fr; }
   #tour-player[data-state=finished] #tour-photo { grid-column: 1/-1; grid-row: 1; }
   #tour-player[data-state=finished] #tour-exit { grid-column: auto; }
-  #first-photo-dialog { height: auto; }
-  #first-photo-dialog figure { grid-template-rows: auto auto; }
+  #first-photo-dialog[open] { height: fit-content; grid-template-rows: auto auto; }
+  #first-photo-dialog figure { grid-template-rows: auto auto; align-content: start; }
   .first-photo-frame { height: min(83vw,63dvh); }
 }
 @media(max-width:340px) {

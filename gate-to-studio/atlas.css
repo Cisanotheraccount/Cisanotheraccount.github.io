@@ -218,6 +218,25 @@ figcaption span { color: var(--muted); font-weight: 430; }
 .source-line details p { margin-top: .3rem; }
 .colophon { display: flex; gap: .35rem 1rem; flex-wrap: wrap; padding: 0 0 1.2rem; color: var(--muted); font-size: .76rem; }
 .colophon a { margin-inline-start: auto; }
+#journey .route-cue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45em .65em;
+  max-width: none;
+  font-size: clamp(.86rem, 1.12vw, 1.35rem);
+}
+.route-cue span { display: inline-flex; align-items: center; gap: .35em; }
+.route-cue svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.route-cue-arrow { color: var(--blue); }
 @media screen {
   .atlas-ready main > section:not([data-active]), .atlas-ready .campus-panel:not([data-current]) { display: none; }
   .atlas-ready .campus-switch { display: inline-flex; }

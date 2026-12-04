@@ -38,7 +38,7 @@
       <div class="journey-intro">
         <h1 id="journey-title">Gate to Studio</h1>
         <div class="intro-action">
-          <p>A walk from the 116 St subway exit to my sixth-floor studio in Avery Hall.</p>
+          <p class="route-cue"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M8 18l-2 3m10-3 2 3M8 20h8"/><circle cx="8.5" cy="14.5" r=".7"/><circle cx="15.5" cy="14.5" r=".7"/></svg>116 St subway</span><span class="route-cue-arrow" aria-hidden="true">→</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19h5v-4h5v-4h5V7h5"/></svg>Avery studio, 6th floor</span></p>
           <div class="intro-links"><a class="begin" href="./walk.html">Explore the walk <span aria-hidden="true">→</span></a><a class="text-link" href="./making-of.html">Making of</a></div>
         </div>
       </div>
@@ -46,16 +46,15 @@
         <img class="hero-image" src="./opening-views/low.jpg" width="1920" height="1080" fetchpriority="high" alt="A bronze urn on Low Plaza stands in front of Low Library’s colonnade.">
       </figure>
       <div class="journey-note">
-        <h2>Finding my classroom</h2>
+        <h2>Which door?</h2>
         <div>
-          <p>My campus map gave me a building. I still had to work out which door to use and where to turn on the stairs. I started photographing that part of the walk.</p>
-          <p>Choose a starting place and a destination. Walk at your own pace, or let the camera take you there. At the studio, you can open the first photograph I took.</p>
-          <a class="text-link" href="./walk.html?from=studio">Start inside Avery <span aria-hidden="true">↗</span></a>
+          <p>My map stopped at Avery Hall. I photographed the doors and stairs to find my way upstairs.</p>
+          <a class="text-link" href="./walk.html?from=studio">Explore the studio <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="journey-diptych">
-        <figure><a href="./making-of.html#outside"><img src="./unified-scan-photographs/avery-door-223.jpg" width="880" height="508" loading="lazy" alt="The west doors under Avery’s scaffolding, seen from the outdoor capture."></a><figcaption>The west doors <a href="./making-of.html#outside">Fieldwork ↗</a></figcaption></figure>
-        <figure><a href="./making-of.html#first-frame"><img src="./atlas-assets/studio.jpg" width="1480" height="1480" loading="lazy" alt="A central aisle between worktables in the sixth-floor studio."></a><figcaption>The sixth-floor studio <a href="./media/studio-ascent.mp4">Indoor film · 1:07 ↗</a></figcaption></figure>
+        <figure><a href="./making-of.html#outside"><img src="./unified-scan-photographs/avery-door-223.jpg" width="880" height="508" loading="lazy" alt="The west doors under Avery’s scaffolding, seen from the outdoor capture."></a><figcaption>West doors <a href="./making-of.html#outside">Fieldwork ↗</a></figcaption></figure>
+        <figure><a href="./making-of.html#first-frame"><img src="./atlas-assets/studio.jpg" width="1480" height="1480" loading="lazy" alt="A central aisle between worktables in the sixth-floor studio."></a><figcaption>Studio <a href="./media/studio-ascent.mp4" aria-label="Play the indoor film, 1 minute 7 seconds"><span aria-hidden="true">▶</span> 1:07</a></figcaption></figure>
       </div>
     </section>
     <section id="directory" aria-labelledby="campus-name">
@@ -69,96 +68,92 @@
           </div>
         </div>
         <div class="campus-media">
-          <figure class="campus-panel" id="map-morningside" data-name="Morningside" data-count="70" data-description="Avery Hall sits just east of Low Library. Select Avery Hall to walk inside the building and up to the studio.">
-            <figcaption>Morningside <span>70 mapped locations</span></figcaption>
+          <figure class="campus-panel" id="map-morningside" data-name="Morningside" data-count="70" data-description="Select Avery Hall to enter the building.">
+            <figcaption>Morningside <span>70 locations</span></figcaption>
             <div class="map-sheet">
               <img src="./atlas-assets/morningside.svg" alt="Morningside campus and affiliates, with Avery Hall marked among 70 directory locations. North is up. Scale bar 100 metres." width="420" height="350">
               <a class="scan-marker" href="./walk.html?from=doorway" aria-label="Enter the Avery Hall 3D scan">
                 <span class="scan-symbol" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m8 1.8 5.6 3.1v6.2L8 14.2l-5.6-3.1V4.9L8 1.8Zm0 6.1 5.6-3M8 7.9v6.3M8 7.9l-5.6-3"/></svg></span>
-                <span class="scan-tip" aria-hidden="true">Walk inside Avery Hall ↗</span>
+                <span class="scan-tip" aria-hidden="true">Enter Avery ↗</span>
               </a>
             </div>
           </figure>
-          <figure class="campus-panel" id="map-manhattanville" data-name="Manhattanville" data-count="9" data-description="The Lenfest Center and the Forum anchor the Broadway campus. International House appears farther south in this directory group.">
-            <figcaption>Manhattanville <span>9 mapped locations</span></figcaption>
+          <figure class="campus-panel" id="map-manhattanville" data-name="Manhattanville" data-count="9" data-description="Find the Lenfest Center and the Forum along Broadway.">
+            <figcaption>Manhattanville <span>9 locations</span></figcaption>
             <div class="map-sheet">
               <img src="./atlas-assets/manhattanville.svg" alt="Nine Manhattanville directory points. The Lenfest Center and the Forum are near one another. International House is farther south. North is up. Scale bar 100 metres." width="420" height="350">
             </div>
           </figure>
-          <figure class="campus-panel" id="map-cuimc" data-name="CUIMC" data-count="5" data-description="Five locations in the directory fall within Columbia University Irving Medical Center, from the Vagelos Education Center to the medical school.">
-            <figcaption>CUIMC <span>5 mapped locations</span></figcaption>
+          <figure class="campus-panel" id="map-cuimc" data-name="CUIMC" data-count="5" data-description="Columbia University Irving Medical Center.">
+            <figcaption>CUIMC <span>5 locations</span></figcaption>
             <div class="map-sheet">
               <img src="./atlas-assets/cuimc.svg" alt="Five directory locations at Columbia University Irving Medical Center. North is up. Scale bar 100 metres." width="420" height="350">
             </div>
           </figure>
         </div>
         <div class="plate-info">
-          <p class="standfirst" id="campus-description">Avery Hall sits just east of Low Library. Select Avery Hall to walk inside the building and up to the studio.</p>
-          <p class="map-count"><strong id="campus-count">70</strong> mapped locations</p>
+          <p class="standfirst" id="campus-description">Select Avery Hall to enter the building.</p>
+          <p class="map-count"><strong id="campus-count">70</strong> locations</p>
           <ul class="map-key" aria-label="Campus map legend">
             <li><i class="point"></i>Building</li>
             <li><i class="site"></i>Institution site</li>
           </ul>
-          <a class="action-link" id="campus-directory" href="./campus/full-page-map.html#campus=Morningside">Open the campus directory <span aria-hidden="true">↗</span></a>
+          <a class="action-link" id="campus-directory" href="./campus/full-page-map.html#campus=Morningside">Campus directory <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <footer class="source-line">
-        <p>University and affiliate directories. Footprints and paths © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
-        <details><summary>Inventory notes</summary><p>The October inventory contains 551 space names. Of these, 525 link to a building and two to an institution site. The remaining 24 have no mapped reference. The three maps show 83 buildings and one institution site. Distances on these north-up plates use local latitude scaling. <a href="./atlas-assets/sources.txt">Source notes</a></p></details>
+        <p>University directories · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+        <a href="./atlas-assets/sources.txt">Source notes</a>
       </footer>
     </section>
 
     <section id="subway" aria-labelledby="subway-title">
       <div class="plate-layout">
         <div class="plate-heading">
-          <p class="eyebrow">Broadway at 116th Street</p>
+          <p class="eyebrow">116 St · Broadway</p>
           <h2 id="subway-title">Subway to <br>Pupin Hall</h2>
         </div>
         <figure class="route-media">
           <img src="./atlas-assets/pupin-route.svg" alt="The modeled walk turns off Broadway toward Pupin. A dashed line connects the same endpoints directly. Avery is marked separately. North arrow and 50-metre scale included." width="740" height="545">
         </figure>
         <div class="plate-info">
-          <p class="standfirst">From the 116 St–Columbia University exit, the model follows the street network to a point near Pupin Hall.</p>
-          <dl class="distances"><div><dt><i class="line"></i>Along the network</dt><dd>312 <small>m</small></dd></div><div><dt><i class="dashed"></i>Straight line</dt><dd>271 <small>m</small></dd></div></dl>
-          <p class="note">The square marks Avery Hall. The October subway-distance study left its endpoint unresolved.</p>
+          <p class="standfirst">Modeled distance from the subway exit to the path near Pupin.</p>
+          <dl class="distances"><div><dt><i class="line"></i>On foot</dt><dd>312 <small>m</small></dd></div><div><dt><i class="dashed"></i>Straight line</dt><dd>271 <small>m</small></dd></div></dl>
         </div>
       </div>
-      <footer class="source-line"><p>Ci Song, <i>Subway to Campus</i>, October 2026. <a href="https://data.ny.gov/Transportation/MTA-Subway-Entrances-and-Exits-2024/i9wp-a4ja/about_data">MTA exit inventory, 2024</a>. Network and footprints © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
-        <details><summary>Route notes</summary><p>Both distances use the same exit and the same walk node near Pupin, measured in UTM zone 18N. Of 58 building records, 39 had a stable modeled route. Six endpoints need review and 13 had no connected route in this network. Avery’s distance is blank in the source table.</p></details>
+      <footer class="source-line"><p>Ci Song, <i>Subway to Campus</i> · <a href="https://data.ny.gov/Transportation/MTA-Subway-Entrances-and-Exits-2024/i9wp-a4ja/about_data">MTA exits</a>. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
       </footer>
     </section>
 
     <section id="ground" aria-labelledby="ground-title">
       <div class="plate-layout">
-        <div class="plate-heading"><p class="eyebrow">Morningside</p><h2 id="ground-title">Around <br>Low Library</h2></div>
+        <div class="plate-heading"><h2 id="ground-title">Around <br>Low Library</h2></div>
         <div class="ground-media">
-          <figure class="overhead"><img src="./atlas-assets/avery-overhead.png" alt="The full original Google satellite plate showing Avery Hall from above with its imagery credit." width="1280" height="1280"><figcaption>Avery Hall from above <span>Plate 13</span></figcaption></figure>
+          <figure class="overhead"><img src="./atlas-assets/avery-overhead.png" alt="The full original Google satellite plate showing Avery Hall from above with its imagery credit." width="1280" height="1280"><figcaption>Avery from above</figcaption></figure>
           <div class="street-frames">
-            <figure><img src="./opening-views/low.jpg" alt="Stone columns and a pedestal at the upper terrace of Low Library." width="1920" height="1080"><figcaption>Low Plaza <span>Frame 065</span></figcaption></figure>
-            <figure><img src="./opening-views/court.jpg" alt="The black curl sculpture on the lawn between Low Library and Uris Hall." width="1920" height="1080"><figcaption>Low–Uris court <span>Frame 135</span></figcaption></figure>
+            <figure><img src="./opening-views/low.jpg" alt="Stone columns and a pedestal at the upper terrace of Low Library." width="1920" height="1080"><figcaption>Low Plaza</figcaption></figure>
+            <figure><img src="./opening-views/court.jpg" alt="The black curl sculpture on the lawn between Low Library and Uris Hall." width="1920" height="1080"><figcaption>Low–Uris court</figcaption></figure>
           </div>
         </div>
         <div class="plate-info">
-          <p class="standfirst">Avery’s outline is clear from above. On foot, I use the columns on Low Plaza, then the black curl sculpture on the lawn behind Low Library.</p>
-          <p class="note">The outdoor scan extends from Low Plaza past the forecourt and around to Avery’s west doors. You can enter or leave the scanned area from the surrounding campus.</p>
-          <a class="action-link" href="./field-guide.html#low">View the photographs <span aria-hidden="true">↗</span></a>
+          <p class="standfirst">Pass the columns. Look for the black sculpture behind Low Library.</p>
+          <a class="action-link" href="./field-guide.html#low">Photographs <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <footer class="source-line"><p>Google satellite imagery, zoom 20, from Ci Song’s <i>Columbia from Above</i>. Photography date unavailable. Outdoor frames 065 and 135 by Ci Song.</p></footer>
+      <footer class="source-line"><p>Satellite imagery via Google · Photographs by Ci Song.</p></footer>
     </section>
 
     <section id="forecourt" aria-labelledby="forecourt-title">
       <div class="plate-layout">
-        <div class="plate-heading"><p class="eyebrow">Morningside</p><h2 id="forecourt-title">Avery <br>forecourt</h2></div>
-        <figure class="forecourt-media"><img src="./opening-views/avery.jpg" alt="Scaffolding across Avery’s facade, a lit passage ahead and planting beside the brick path." width="1920" height="1080"><figcaption>Avery Hall from the forecourt <span>Frame 180</span></figcaption></figure>
+        <div class="plate-heading"><h2 id="forecourt-title">Avery <br>forecourt</h2></div>
+        <figure class="forecourt-media"><img src="./opening-views/avery.jpg" alt="Scaffolding across Avery’s facade, a lit passage ahead and planting beside the brick path." width="1920" height="1080"><figcaption>Avery from the forecourt</figcaption></figure>
         <div class="plate-info">
-          <p class="standfirst">From the forecourt, the bright passage under the scaffolding is easy to recognize. The west doors come farther along the walk.</p>
-          <dl class="room"><dt>Indoor destination</dt><dd>Sixth-floor studio <span>Avery Hall</span></dd></dl>
-          <p class="note">The same double doors appear in the outdoor panoramas and the iPhone scan. Walk through them to reach the library, the stairs and the upper studio.</p>
-          <div class="evidence-links"><a class="action-link" href="./walk.html?from=doorway">Walk upstairs to the studio <span aria-hidden="true">↗</span></a><a href="./field-guide.html#avery">Forecourt panorama</a></div>
+          <p class="standfirst">Follow the scaffolding to the west doors.</p>
+          <dl class="room"><dt>Upstairs</dt><dd>Sixth-floor studio</dd></dl>
+          <div class="evidence-links"><a class="action-link" href="./walk.html?from=doorway">Enter Avery <span aria-hidden="true">↗</span></a><a href="./field-guide.html#avery">Forecourt panorama</a></div>
         </div>
       </div>
-      <footer class="source-line"><p>Photograph by Ci Song. <a href="https://www.arch.columbia.edu/room-reservations">GSAPP room reservations</a> and <a href="https://operations.cufo.columbia.edu/content/avery-hall">Avery Hall building profile</a>. The basement scan records a separate level.</p></footer>
+      <footer class="source-line"><p>Photograph by Ci Song. <a href="https://www.arch.columbia.edu/room-reservations">GSAPP rooms</a> · <a href="https://operations.cufo.columbia.edu/content/avery-hall">Avery Hall</a>.</p></footer>
     </section>
   </main>
   <footer class="colophon"><a href="./atlas-assets/sources.txt">Atlas sources</a></footer>

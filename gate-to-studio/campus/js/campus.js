@@ -87,15 +87,16 @@ function showBuilding(id, focus = true) {
     search.focus({ preventScroll: true });
   };
   detail.append(back, node('h2', p.name, 'detail-title'));
-  detail.append(node('p', `${p.map_panel} · ${p.entity_type === 'institution_site' ? 'Institution reference' : 'Building reference'}`, 'detail-meta'));
+  detail.append(node('p', `${p.map_panel} · ${p.entity_type === 'institution_site' ? 'Institution' : 'Building'}`, 'detail-meta'));
   if (p.address) detail.append(node('p', p.address, 'detail-meta'));
   const list = spaces.filter(r => r.building_id === id);
-  detail.append(node('p', list.length ? `${list.length} directory entries. Room positions are not mapped.` : 'No space directory linked in this index.', 'detail-meta'));
+  detail.append(node('p', list.length ? `${list.length} entries · building location only` : 'No directory.', 'detail-meta'));
   const buildingSource = p.source_url || p.source_urls?.[0];
   if (buildingSource) detail.append(sourceLink(buildingSource));
   if (p.building_id === 'operations-avery-hall') {
-    const scan = node('a', 'Walk upstairs to the studio ↗', 'explore entrance-link');
+    const scan = node('a', 'Studio tour ↗', 'explore entrance-link');
     scan.href = '../studio/index.html?tour=up';
+    scan.setAttribute('aria-label', 'Walk upstairs to the studio');
     if (window.parent !== window) {
       scan.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -106,7 +107,7 @@ function showBuilding(id, focus = true) {
     detail.append(scan);
   }
   if (window.parent !== window && p.building_id === 'operations-avery-hall') {
-    const explore = node('button', 'Earlier basement study', 'explore');
+    const explore = node('button', 'Basement study', 'explore');
     explore.onclick = () => window.parent.postMessage({ type: 'avery-explore', buildingId: p.building_id }, location.origin);
     detail.append(explore);
   }
@@ -114,7 +115,7 @@ function showBuilding(id, focus = true) {
   for (const r of list.sort((a,b) => a.room_key.localeCompare(b.room_key, undefined, { numeric: true }))) {
     const li = node('li');
     li.append(node('strong', r.room_labels.join(' / ') || r.room_key));
-    const floor = r.accepted_floor_values.length ? `Floor: ${r.accepted_floor_values.join(' / ')}` : r.floor_status.includes('conflict') ? 'Floor statement requires review' : 'Floor not confirmed';
+    const floor = r.accepted_floor_values.length ? `Floor: ${r.accepted_floor_values.join(' / ')}` : r.floor_status.includes('conflict') ? 'Conflicting floor records' : 'Floor unconfirmed';
     li.append(node('p', `${floor}${r.room_types.length ? ' · ' + r.room_types.join(' / ') : ''}`));
     if (r.source_urls[0]) li.append(sourceLink(r.source_urls[0]));
     ul.append(li);
@@ -151,14 +152,14 @@ function renderResults() {
   for (const f of candidates) {
     const p = f.properties;
     const matching = q ? spaces.filter(r => r.building_id === p.building_id && r.room_labels.join(' ').toLowerCase().includes(q)) : [];
-    const countText = p.directory_count ? `${p.directory_count} directory ${p.directory_count === 1 ? 'entry' : 'entries'}` : 'Map location only';
+    const countText = p.directory_count ? `${p.directory_count} directory ${p.directory_count === 1 ? 'entry' : 'entries'}` : 'Map only';
     const roomText = matching.length ? 'Room ' + matching.slice(0, 3).map(r => r.room_key).join(', ') : countText;
     const subtitle = q ? p.map_panel + ' · ' + roomText : countText;
     results.append(resultButton(p.name, subtitle, () => showBuilding(p.building_id)));
   }
   for (const r of unplaced) {
     const row = node('div', undefined, 'result');
-    row.append(node('strong', `${r.building_name} / ${r.room_labels.join(' / ')}`), node('small', 'Building location unconfirmed.'));
+    row.append(node('strong', `${r.building_name} / ${r.room_labels.join(' / ')}`), node('small', 'Location unconfirmed.'));
     if (r.source_urls[0]) row.append(sourceLink(r.source_urls[0]));
     results.append(row);
   }
@@ -183,7 +184,7 @@ campus.addEventListener('change', () => { map?.jumpTo(views[campus.value]); sear
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('about').open && !drawer.hidden) closeDirectory();
 });
-host.addEventListener('ml-map:error', e => { status.textContent = e.detail.fatal ? 'Map unavailable. Check the connection and reload.' : 'Some map content could not load. Directory remains available.'; });
+host.addEventListener('ml-map:error', e => { status.textContent = e.detail.fatal ? 'Map unavailable. Reload to retry.' : 'Map incomplete. Directory available.'; });
 
 try {
   const response = await Promise.all([fetch('data/buildings.geojson'), fetch('data/spaces.json')]);
@@ -220,6 +221,6 @@ try {
   else if (views[hash.get('campus')]) { campus.value = hash.get('campus'); map.jumpTo(views[campus.value]); }
   window.campusReview = { map, buildings, spaces, showBuilding };
 } catch (error) {
-  status.textContent = byId.size ? 'Basemap unavailable. The building directory is available.' : 'Directory unavailable. Reload to try again.';
+  status.textContent = byId.size ? 'Basemap unavailable. Directory available.' : 'Directory unavailable. Reload to try again.';
   console.error(error);
 }

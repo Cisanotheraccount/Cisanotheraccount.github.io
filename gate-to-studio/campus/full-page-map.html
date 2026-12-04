@@ -59,23 +59,23 @@
 
     <dialog id="about" class="atlas-glass" aria-labelledby="map-about-heading">
       <header><h1 id="map-about-heading">Campus map</h1><button type="button" class="close" id="close-about" aria-label="Close information"><span aria-hidden="true">×</span></button></header>
-      <p>Columbia’s directories list 551 spaces across three campuses. Each point marks a building or institution. Select it to see the rooms listed there.</p>
+      <p>Select a point to see its rooms.</p>
       <ul class="legend">
-        <li><span class="dot solid"></span>Building with a documented floor</li>
-        <li><span class="dot pale"></span>Building with a directory only</li>
-        <li><span class="dot empty"></span>Building without a linked directory</li>
-        <li><span class="dot institution"></span>Institution without a confirmed building</li>
+        <li><span class="dot solid"></span>Floor documented</li>
+        <li><span class="dot pale"></span>Directory only</li>
+        <li><span class="dot empty"></span>No directory</li>
+        <li><span class="dot institution"></span>Institution site</li>
       </ul>
       <details class="map-sources">
-        <summary>Coverage and sources</summary>
-        <p>The map contains 84 locations, some of which share a point. Twenty-four directory entries have no mapped location. Room coordinates are unavailable.</p>
-        <p>Directory records come from Columbia Operations, the Registrar, schools and affiliates. OpenStreetMap was used for location checks.</p>
-        <p>Ci Song adapted the Columbia Blue basemap for GIS for Design Practices. Map data from OpenFreeMap and © OpenStreetMap contributors.</p>
-        <p><a href="CODE_SOURCES.txt">Code sources</a> <span aria-hidden="true">·</span> <a href="sources/data-provenance.json">Data provenance</a></p>
+        <summary>Sources</summary>
+        <p>84 sites · 551 spaces · 24 unmapped. Points locate buildings.</p>
+        <p>Columbia and affiliate directories.</p>
+        <p>Basemap by Ci Song. OpenFreeMap · © OpenStreetMap contributors.</p>
+        <p><a href="CODE_SOURCES.txt">Code</a> <span aria-hidden="true">·</span> <a href="sources/data-provenance.json">Data</a></p>
       </details>
     </dialog>
     <p class="status" id="status" role="status"></p>
-    <noscript><p class="script-note">The interactive map needs JavaScript. <a href="../atlas.html#directory">View the campus maps in the atlas</a>.</p></noscript>
+    <noscript><p class="script-note"><a href="../atlas.html#directory">View static maps</a></p></noscript>
   </main>
 </body>
 </html>

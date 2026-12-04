@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1723"><title>Walking to Avery · Columbia</title><link rel="stylesheet" href="./atlas-glass.css"><script defer src="./vendor/liquid-glass.js"></script><script defer src="./atlas-glass.js"></script>  <script type="module" crossorigin src="./assets/spark.module-D9ojTWDz.js"></script>
-  <script type="module" crossorigin src="./assets/main-B7_Mn_NI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-DUkQuKre.css">
+  <script type="module" crossorigin src="./assets/main-BJV19x40.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BCdaJ-TZ.css">
 </head>
 <body>
   <main id="experience" aria-label="Columbia outdoor route preview">
@@ -28,18 +28,16 @@
       <div id="tools-menu" hidden>
         <button id="map-open" aria-haspopup="dialog">Campus map</button>
         <a id="field-guide-link" href="./field-guide.html">Photographs</a>
-        <button id="about-open" aria-haspopup="dialog">About this walk</button>
+        <button id="about-open" aria-haspopup="dialog">About</button>
         <div id="walk-options" hidden>
-          <button id="reset">Return to the start</button>
-          <button id="help" aria-expanded="false" aria-controls="controls-hint">Walking controls</button>
+          <button id="reset">Restart</button>
+          <button id="help" aria-expanded="false" aria-controls="controls-hint">Controls</button>
         </div>
       </div>
     </nav>
     <section id="welcome" tabindex="-1" aria-label="Choose a walk">
       <div id="walk-intro">
-        <p class="walk-loc">Columbia University · Morningside</p>
         <h1 id="walk-title">Walking to Avery</h1>
-        <p id="walk-description">Follow the campus recording to Avery Hall, then walk upstairs to the studio.</p>
       </div>
       <div class="composer atlas-glass" data-atlas-glass>
         <div id="route-panel">
@@ -50,7 +48,7 @@
           <button id="start" class="primary" disabled><span id="start-label">Start walk</span><svg class="icon" aria-hidden="true"><use href="#ic-forward"/></svg></button>
         </div>
       </div>
-      <div class="walk-shortcuts"><a href="./studio/index.html?tour=up">Start inside Avery <span aria-hidden="true">↗</span></a><a href="./field-guide.html">View the route photographs</a></div>
+      <div class="walk-shortcuts"><a href="./studio/index.html?tour=up">Inside Avery <span aria-hidden="true">↗</span></a><a href="./field-guide.html">Photos</a></div>
       <p id="welcome-note" hidden></p>
     </section>
     <div id="walk-ui" hidden>
@@ -68,14 +66,14 @@
         </div>
         <div class="route-scrub"><label for="route-progress" class="sr-only">Position along the walk</label><input id="route-progress" type="range" min="0" max="100" step="0.1" value="0"><span id="route-start">Low Plaza</span><span id="route-end">Avery forecourt</span></div>
         <div id="controls-hint" hidden>
-          <p>Drag to look around. Use W and S to walk, A and D to step sideways.</p>
-          <div class="touch-controls"><button data-step="-1">Step back</button><button data-step="1">Step forward</button></div>
+          <p><kbd>WASD</kbd> walk · Drag to look</p>
+          <div class="touch-controls"><button data-step="-1" aria-label="Step back">↓</button><button data-step="1" aria-label="Step forward">↑</button></div>
         </div>
       </div>
     </div>
     <div id="status" role="status" hidden></div>
     <button id="retry" class="pill retry" hidden>Retry loading</button>
-    <dialog id="map-dialog" aria-label="Campus building map"><button class="dialog-close" aria-label="Close campus map">Done</button><p id="map-status" hidden>Map paused for resource headroom.</p><iframe title="Columbia teaching space index" loading="lazy"></iframe></dialog>
+    <dialog id="map-dialog" aria-label="Campus building map"><button class="dialog-close" aria-label="Close campus map">Done</button><p id="map-status" hidden>Map paused.</p><iframe title="Columbia teaching space index" loading="lazy"></iframe></dialog>
     <dialog id="avery-interior-dialog" aria-label="Walk inside Avery Hall"></dialog>
     <dialog id="entrance-dialog" aria-labelledby="entry-scan-title"><section id="entry-scan" data-scan="scan" aria-labelledby="entry-scan-title">
   <div id="entry-viewport" data-scan="viewport" tabindex="0" aria-label="First-person view of the Avery entrance" aria-describedby="entry-navigation-help">
@@ -89,9 +87,9 @@
     <h2 id="entry-scan-title" data-scan="scan-title">Avery Library entrance</h2>
     <a id="entry-origin-link" data-scan="origin-link" href="./atlas.html" hidden>Atlas</a>
   </header>
-  <a class="studio-threshold" href="./studio/index.html?tour=up">Walk upstairs to the studio <span aria-hidden="true">↗</span></a>
+  <a class="studio-threshold" aria-label="Walk upstairs to the studio" href="./studio/index.html?tour=up">Studio <span aria-hidden="true">↗</span></a>
   <div id="entry-status-panel" data-scan="status-panel">
-    <span id="entry-status" data-scan="status" role="status">Opening the 3D scan…</span>
+    <span id="entry-status" data-scan="status" role="status">Loading scan…</span>
     <button id="entry-retry" data-scan="retry" type="button" hidden>Retry</button>
   </div>
   <div id="entry-touch-pad" data-scan="touch-pad" aria-label="Move in the scan" hidden></div>
@@ -107,23 +105,23 @@
       <button id="entry-next" data-scan="next" type="button" aria-label="Next recorded view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></svg></button>
     </div>
     <div class="entry-destinations">
-      <button type="button" data-scan="full-route" id="entry-full-route">Earlier fourth-floor study <span aria-hidden="true">↗</span></button>
-      <button type="button" data-scan="basement" id="entry-basement">Earlier basement study <span aria-hidden="true">↗</span></button>
+      <button type="button" data-scan="full-route" id="entry-full-route">Floor 4 study <span aria-hidden="true">↗</span></button>
+      <button type="button" data-scan="basement" id="entry-basement">Basement study <span aria-hidden="true">↗</span></button>
     </div>
-    <p id="entry-navigation-help" data-scan="navigation-help"><span class="entry-keyboard-help">WASD to move · Drag to look · Space / Shift to rise or lower</span><span class="entry-touch-help">Move with the pad · Drag to look</span></p>
+    <p id="entry-navigation-help" data-scan="navigation-help"><span class="entry-keyboard-help">WASD walk · Drag to look · Space ↑ / Shift ↓</span><span class="entry-touch-help">Pad to walk · Drag to look</span></p>
   </div>
 </section>
 </dialog>
     <dialog id="about-dialog" aria-labelledby="about-title">
       <button class="dialog-close" aria-label="Close information">×</button>
       <article>
-        <p class="eyebrow">Ci Song · Fall 2026</p><h2 id="about-title">From a building<br>to a place inside.</h2>
-        <p id="about-description">The campus index locates buildings. A scan adds the experience of being there. Here, three existing Gaussian-splat reconstructions are arranged as one walk: the main outdoor route, its final section, and Avery Hall’s basement.</p>
-        <h3>Where the evidence ends</h3><p id="evidence-description">The scans have independent coordinate systems. Both joins are approximate. The pale lobby and stairway are <strong>schematic</strong>: the entrance-to-basement connection was not captured or surveyed. This is an exploratory map, not verified wayfinding.</p>
-        <p id="movement-description">Movement stays near the recorded camera path. The scan is incomplete away from it. Model units are not verified metres; room door positions, travel times and accessible routes are not provided.</p>
+        <h2 id="about-title">Into Avery</h2>
+        <p id="about-description">Two outdoor scans join Avery’s basement scan.</p>
+        <h3>Coverage</h3><p id="evidence-description">Both joins are approximate. The pale lobby and stairs mark an unscanned connection.</p>
+        <p id="movement-description">Coverage follows the camera path. Distances and access remain unverified.</p>
         <p id="resource-detail" hidden></p>
-        <h3>Sources</h3><p>Ci Song’s Columbia 360 capture → COLMAP → Brush → SPZ. Rendered with Three.js and Spark. Building and space-directory records reuse Assignment 2; their original sources remain linked in the campus map.</p>
-        <p><a href="?experience=connected">Earlier basement study</a> · <a href="./CODE_SOURCES.txt" target="_blank" rel="noopener">Sources</a> · <a href="./METHOD.md" target="_blank" rel="noopener">Method and limitations</a></p>
+        <h3>Sources</h3><p>Ci Song · 360° capture → COLMAP → Brush → SPZ. Viewer: Three.js + Spark.</p>
+        <p><a href="?experience=connected">Basement study</a> · <a href="./CODE_SOURCES.txt" target="_blank" rel="noopener">Sources</a> · <a href="./METHOD.md" target="_blank" rel="noopener">Method</a></p>
       </article>
     </dialog>
   </main>

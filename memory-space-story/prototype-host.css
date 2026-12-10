@@ -23,11 +23,6 @@
  .is-presenting .workspace-actions {margin:4px 0}
 }
 #demo-dialog[open] {max-width:98vw}
-.workspace-guide.live-album {transform-origin:top left;border:0;max-width:none;max-height:none}
-.act-sticky:has(> .live-album),.comparison:has(> .live-album) {overflow:hidden}
-.is-presenting .comparison:has(> .live-album) {position:relative}
-.is-presenting .comparison > .live-album {position:absolute;top:0;left:0}
-#tour-dialog > .live-album {position:static;min-height:0}
 .site-header .present-btn {
   position:relative;min-height:0;min-width:0;padding:4px 6px;gap:5px;
   font-size:12px;font-weight:550;line-height:1.35;color:var(--muted);
@@ -94,7 +89,6 @@
   .media-page-buttons output {min-width:33px;text-align:center;font:540 12px/1.2 var(--sans);font-variant-numeric:tabular-nums}
   .media-pagination .gallery-detail {min-height:44px;border-radius:4px;text-underline-offset:3px}
   .media-pagination .gallery-detail:hover {text-decoration:underline}
-  .reader-gallery-surface > .workspace-guide.live-album {transform-origin:top left}
   html[data-act-reader] body:not(.is-presenting) #turn-left > .act-watch,
   html[data-act-reader] body:not(.is-presenting) [data-act="apartment"]:has([data-gallery-panel="cover"]) #play-original,
   html[data-act-reader] body:not(.is-presenting) #turn-left .turn-grid aside,

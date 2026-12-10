@@ -10,7 +10,7 @@
     show:scene.querySelector('[data-show-tour]'), proof:scene.querySelector('.comparison,.house-frame'),
     step:0, showProof:false
   }));
-  let current, frame, openedCase, returnFocus, liveAlbum, resizeAlbum, readyTimer, expanded = false;
+  let current, frame, openedCase, returnFocus, expanded = false;
   const galleries = {
     beyond: [
       ['#beyond-simulator', 'Apartment playback · Build 28 simulator · 12 sec'],
@@ -66,7 +66,7 @@
     if (expand && (g.kind === 'entrance' || g.kind === 'campus')) expand.hidden = source !== 'workspace';
     const film = g.surface.querySelector('video');
     if (film) {film.pause();film.removeAttribute('src');film.load();}
-    // Release the iframe through its bridge before replacing the picture surface.
+    // Removing the embedded page stops its running media and releases the stage.
     if (frame && g.surface.contains(frame)) release();
     g.surface.replaceChildren();
     g.caption.textContent = note;
@@ -120,7 +120,12 @@
     if (gallery && gallery.scene === scene && kind) return;
     if (gallery) {
       gallery.surface.querySelector('video')?.pause();
-      if (gallery.surface.contains(frame)) release();
+      if (gallery.surface.contains(frame)) {
+        // Keep an open album alive when its reading stage becomes the projected slide.
+        if (isPresenting() && gallery.scene === scene && frame.hasAttribute('data-album-state')) {
+          moveFrame(current.proof);
+        } else release();
+      }
       gallery.nav.remove();gallery.display.remove();
       gallery.panel.removeAttribute('data-gallery-entrance');
       gallery.panel.removeAttribute('data-gallery-panel');
@@ -238,84 +243,50 @@
   };
   function isPresenting(){return document.body.classList.contains('is-presenting')}
   function release() {
-    clearTimeout(readyTimer);
-    resizeAlbum?.disconnect();resizeAlbum = null;
-    const previous = frame;
-    const bridge = liveAlbum;
-    frame = liveAlbum = null;
-    if (!previous) return;
-    if (!bridge) {previous.remove();return;}
-    previous.hidden = true;
-    previous.classList.remove('workspace-guide');
-    bridge.dispose().finally(() => previous.remove());
+    frame?.remove();
+    frame = null;
   }
-  function fitAlbum(host, f) {
-    resizeAlbum?.disconnect();
-    function fit() {
-      const w = host.clientWidth, h = host.clientHeight;
-      if (!w || !h) return;
-      const scale = expanded ? 1 : Math.min(1, w / 920, h / 590);
-      f.style.width = (w / scale) + 'px';f.style.height = (h / scale) + 'px';
-      f.style.transform = 'scale(' + scale + ')';
-    }
-    // The modal heading occupies its own row. A native-size viewport fills the remaining row.
-    if (expanded) {f.style.removeProperty('width');f.style.removeProperty('height');f.style.removeProperty('transform');return;}
-    fit();
-    resizeAlbum = new ResizeObserver(fit);resizeAlbum.observe(host);
+  function moveFrame(host) {
+    if (frame.parentNode === host) return;
+    if (host.moveBefore) host.moveBefore(frame, null);
+    else host.append(frame);
   }
-  async function loadAlbum(f, url) {
-    function fallback() {
-      if (f !== frame) return;
-      const project = current;
-      project.savedReplay = true;
-      render();
+  const albumCaptions = {
+    recording: 'Columbia · recorded album walkthrough',
+    live: 'Columbia · interactive spatial album',
+    unavailable: 'Columbia · recorded walkthrough · live album unavailable'
+  };
+  function showAlbumState(state) {
+    if (!Object.hasOwn(albumCaptions, state)) return;
+    const caption = albumCaptions[state];
+    frame.dataset.albumState = state;
+    frame.title = caption;
+    if (gallery?.kind === 'campus' && gallery.items[gallery.index][0] === 'workspace') {
+      gallery.caption.textContent = caption;
+      gallery.counter.setAttribute('aria-label', 'View 1 of ' + gallery.items.length + '. ' + caption);
     }
-    try {
-      const { MemorySpaceEmbed } = await import('./classroom-embed.mjs');
-      if (f !== frame) return;
-      liveAlbum = new MemorySpaceEmbed(f, {prototype:'columbia',src:url,onStatus(data) {
-        if (f !== frame) return;
-        if (data.error) fallback();
-        else if (data.ready) clearTimeout(readyTimer);
-      }});
-      readyTimer = setTimeout(fallback, 30000);
-      liveAlbum.setActive(!document.hidden);
-    } catch { fallback(); }
+    if (expanded) dialog.querySelector('h2').textContent = caption;
   }
   function render() {
     if (!openedCase && (!current || (!expanded && current.showProof))) {release();return;}
     const host = expanded ? dialog : isPresenting() ? current.proof : (gallery?.surface || current.act.querySelector('.act-sticky'));
-    const localModule = document.querySelector('script[data-classroom-module]');
-    const albumUrl = !openedCase && !current.savedReplay && localModule && document.body.classList.contains('is-classroom') && location.protocol !== 'file:' &&
-      current.scene.querySelector('[data-inline-album]')?.dataset.classroomUrl;
-    if (!openedCase && current.scene.dataset.readingGallery === 'campus') {
-      // The saved walkthrough already has native fullscreen and playback controls.
-      current.link.hidden = true;
-      if (gallery?.kind === 'campus') {
-        const workspace = gallery.items[gallery.index][0] === 'workspace';
-        if (workspace) gallery.caption.textContent = albumUrl ? 'Columbia · spatial album' : 'Columbia · recorded album walkthrough';
-      }
-      if (expanded && !albumUrl) dialog.querySelector('h2').textContent = 'Columbia · recorded album walkthrough';
-    }
+    const album = !openedCase && current.scene.dataset.readingGallery === 'campus';
     const source = openedCase ? openedCase.href : current.link.href;
-    if (frame?.dataset.source === (albumUrl || source)) {
-      if (frame.parentNode !== host) {
-        if (host.moveBefore) host.moveBefore(frame, null);else host.append(frame);
-      }
-      if (albumUrl) fitAlbum(host,frame);
+    if (album) current.link.hidden = true;
+    if (frame?.dataset.source === source) {
+      moveFrame(host);
+      if (album) showAlbumState(frame.dataset.albumState);
       return;
     }
     release();
-    const f = document.createElement('iframe');
-    f.className = 'workspace-guide';
-    f.dataset.source = albumUrl || source;
-    f.title = openedCase ? 'Uncaptured read-only case' : current.scene.dataset.inlineWorkspace;
-    f.allowFullscreen = true;
-    if (!albumUrl) f.src = openedCase || current.link.hash ? source : source + '#' + current.step;
-    host.append(f);frame = f;
-    if (albumUrl) {
-      f.classList.add('live-album');fitAlbum(host,f);void loadAlbum(f,albumUrl);
-    }
+    frame = document.createElement('iframe');
+    frame.className = 'workspace-guide';
+    frame.dataset.source = source;
+    frame.title = openedCase ? 'Uncaptured read-only case' : current.scene.dataset.inlineWorkspace;
+    frame.allowFullscreen = true;
+    frame.src = album || openedCase || current.link.hash ? source : source + '#' + current.step;
+    if (album) showAlbumState('recording');
+    host.append(frame);
   }
   function chooseProof(value) {
     if (!current) return;
@@ -378,7 +349,7 @@
       lastMode = isPresenting();
       if(current) {current.show.hidden = true;current.act.removeAttribute('data-entrance-proof-held');}
       current=next;
-      if(current){current.showProof=!isPresenting() || current.scene.id==='doorway';current.savedReplay=false;current.step=0;current.show.hidden=!current.showProof;}
+      if(current){current.showProof=!isPresenting() || current.scene.id==='doorway';current.step=0;current.show.hidden=!current.showProof;}
     }
     selectGallery(scene);
     render();
@@ -386,10 +357,16 @@
   document.getElementById('demo-dialog')?.addEventListener('toggle',e=>{
     if (e.newState === 'open') frame?.contentWindow?.postMessage({channel:'memory-space-tour',action:'pause'},location.origin);
   });
-  document.addEventListener('visibilitychange',()=>liveAlbum?.setActive(!document.hidden));
   addEventListener('message',e=>{
     if (!frame || e.source!==frame.contentWindow || !localOrigin(e.origin) ||
         !e.data || e.data.channel!=='memory-space-tour') return;
+    if (frame.hasAttribute('data-album-state')) {
+      if (e.data.action === 'album-state') showAlbumState(e.data.value);
+      if (e.data.action === 'present' && !isPresenting() && !document.hidden &&
+          !document.fullscreenElement && !document.querySelector('dialog[open]')) {
+        document.getElementById('present')?.click();
+      }
+    }
     if(current && e.data.action==='step' && Number.isInteger(e.data.value) && e.data.value>=0)current.step=e.data.value;
     if(e.data.action==='leave') {
       if(expanded) dismiss();else (gallery?.nav.querySelector('button:not(:disabled)') || document.getElementById('next'))?.focus({preventScroll:true});

@@ -63,7 +63,8 @@
       const url = new URL(location.href);
       // A fragment on the cover makes browsers scroll past the site header after loading.
       url.hash = index === 0 && !presenting ? '' : scenes[index].id;
-      if (!presenting) url.searchParams.delete('present');
+      if (presenting) url.searchParams.set('present', '1');
+      else url.searchParams.delete('present');
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
 
@@ -162,7 +163,7 @@
         control.setAttribute('aria-pressed', String(choice?.dataset.state === (control.dataset.view || control.dataset.angle)));
       }
       selectScene(target, true);
-      if (document.activeElement === present) {
+      if (requestFullscreen) {
         if (!scenes[target].hasAttribute('tabindex')) scenes[target].tabIndex = -1;
         scenes[target].focus({ preventScroll: true });
       }
@@ -185,6 +186,7 @@
       const current = index;
       selectScene(current, true);
       scrollToScene(current);
+      present?.focus({ preventScroll: true });
     }
 
     document.addEventListener('fullscreenchange', () => {
@@ -250,11 +252,28 @@
     window.addEventListener('scroll', followScroll, { passive: true });
     window.addEventListener('resize', followScroll);
 
+    function startFromShortcut(event) {
+      if (presenting || event.defaultPrevented || event.repeat || event.isComposing ||
+          !event.shiftKey || event.altKey || event.ctrlKey || event.metaKey ||
+          event.key.toLowerCase() !== 'p') return;
+      const origin = event.target;
+      if (origin?.isContentEditable || origin?.closest?.('input, textarea, select, [role="textbox"], dialog[open]') ||
+          document.querySelector('dialog[open]') || document.fullscreenElement) return;
+      event.preventDefault();
+      enter(true);
+    }
+    document.addEventListener('keydown', startFromShortcut);
+    // Key events stay inside the document that has focus, including an inline gallery.
+    document.addEventListener('load', event => {
+      if (event.target.matches?.('iframe.workspace-guide')) {
+        event.target.contentDocument?.addEventListener('keydown', startFromShortcut);
+      }
+    }, true);
     document.addEventListener('keydown', event => {
       if (!presenting || event.defaultPrevented || event.isComposing ||
           event.ctrlKey || event.metaKey || event.altKey) return;
       const origin = event.target instanceof Element ? event.target : null;
-      if (origin?.closest('input, textarea, select, iframe, video, [contenteditable="true"]')) return;
+      if (origin?.isContentEditable || origin?.closest('input, textarea, select, iframe, video, [role="textbox"]')) return;
       if (document.fullscreenElement && document.fullscreenElement !== root) return;
       if (event.key === 'Escape') { event.preventDefault(); leave(); return; }
       if ((event.key === ' ' || event.code === 'Space') && origin?.closest('button, a[href]') &&

@@ -138,7 +138,7 @@ body.is-presenting{overflow:hidden;background:#151422;--s:min(1vw,1.777778vh);--
   .is-presenting .present-controls { bottom: max(6px, env(safe-area-inset-bottom, 0px)); font-size: 14px; }
   .is-presenting .present-controls button { min-height: 44px; padding: 5px 8px; }
   .is-presenting #presentNotes:not([hidden]) {
-    bottom: max(68px, calc(env(safe-area-inset-bottom, 0px) + 62px));
+    bottom: max(79px, calc(env(safe-area-inset-bottom, 0px) + 73px));
     width: max-content; max-width: calc(100% - 24px); max-height: 38dvh; overflow: auto;
   }
 }

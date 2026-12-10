@@ -27,60 +27,38 @@
 
 .is-presenting .live-tools:has(> [data-inline-album][hidden]:only-child) {display: none}
 
-/* The archive is an original print. Its full border and the whole current view
-   stay visible, so the two cameras can be compared without matching their crops. */
+/* Keep the photographs registered inside one stage as the divider moves. */
 .is-presenting #for-later[data-present-view] .date-pair {
   display: grid;
-  inset: 4% 4% 8%;
+  position: absolute;
+  inset: 4% 4% 5%;
   margin: 0;
-  grid-template: minmax(0,1fr) / minmax(0,1fr);
-  align-items: stretch;
-  overflow: hidden;
-}
-.is-presenting #for-later[data-present-view] .date-pair figure {
-  grid-area: 1 / 1;
-  position: relative;
-  inset: auto;
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-  grid-template-rows: minmax(0,1fr) auto;
+  grid-template: auto auto / minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
   align-items: center;
-  gap: 1.2%;
-  margin: 0;
-  visibility: hidden;
+  gap: clamp(5px, 1.25dvh, 14px);
+  container-type: size;
 }
-.is-presenting #for-later[data-present-view] .date-pair figure:first-child {
-  transform: translateX(-100%);
-}
-.is-presenting #for-later[data-present-view] .date-pair figure:last-child {
-  transform: translateX(100%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-presenting #for-later[data-slide-photos] .date-pair figure {
-    transition: transform .64s cubic-bezier(.4,0,.2,1), visibility 0s linear .64s;
-  }
-}
-.is-presenting #for-later[data-present-view="0"] .date-pair figure:first-child,
-.is-presenting #for-later[data-present-view="1"] .date-pair figure:last-child {
-  visibility: visible;
-  transform: translateX(0);
-  transition-delay: 0s;
-}
-.is-presenting #for-later[data-present-view] .date-pair img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-  object-position: center;
+.is-presenting #for-later[data-present-view] .photo-wipe {
+  width: min(100%, calc((100cqh - clamp(36px, 5dvh, 62px)) * 1.5));
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
 }
 .is-presenting #for-later[data-present-view] .date-pair figcaption {
-  position: static;
   display: block;
-  width: 100%;
+  position: static;
+  align-self: start;
+  margin: 0;
+  color: inherit;
   text-align: center;
-  font: 500 clamp(15px,1.5vw,24px)/1.25 var(--sans);
-  letter-spacing: -.02em;
+  font: 500 clamp(13px, 1.25vw, 21px)/1.3 var(--sans);
+  letter-spacing: -.01em;
+}
+.is-presenting #for-later .date-pair figcaption span {
+  display: inline;
+  color: inherit;
+  font: inherit;
 }
 
 .is-presenting #remember[data-present-view="0"] {
@@ -100,11 +78,10 @@
 @media (max-width:800px) and (orientation:portrait) {
   .is-presenting #remember[data-present-view="0"] blockquote {font-size:clamp(39px,10.5vw,65px)}
   .is-presenting #for-later[data-present-view] .date-pair {
-    inset: 50% 3% auto;
-    height: min(76dvh, calc(94vw + 2rem));
-    transform: translateY(-50%);
+    inset: 4%;
+    grid-template-rows: auto auto;
+    align-content: center;
   }
-  .is-presenting #for-later[data-present-view] .date-pair img {max-height: 66dvh}
   .is-presenting .present-controls {max-width: calc(100% - 8px);gap: 1px;padding-inline: 3px}
   .is-presenting .present-controls .indicator {min-width: 0}
   .is-presenting .present-controls .indicator small {white-space: normal;text-align: center}
@@ -112,8 +89,7 @@
   .is-presenting .present-controls #next {min-width: 5.4em}
 }
 @media (prefers-reduced-motion:reduce) {
-  .is-presenting #remember[data-present-view="1"] .route-reveal,
-  .is-presenting #for-later[data-present-view] .date-pair figure {animation: none;transition: none}
+  .is-presenting #remember[data-present-view="1"] .route-reveal {animation: none;transition: none}
 }
 
 @media (max-width:800px) and (max-height:540px) and (orientation:portrait) {

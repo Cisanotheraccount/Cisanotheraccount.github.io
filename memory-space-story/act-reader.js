@@ -162,7 +162,10 @@
         else if (chapter !== home && reduced.matches) pose = Math.round(progress * intervals) / intervals;
         stage.render(chapter.act, pose);
       }
-      if (visible && chapter.laterCopy) window.MemoryReadingGallery?.photoProgress(progress);
+      if (visible && readingScene?.dataset.readingGallery === 'later' && chapter.laterCopy) {
+        const fraction = (scrollY - readingStart(readingScene)) / readingSpan(readingScene);
+        window.MemoryReadingGallery?.photoProgress(Math.max(0, Math.min(1, fraction)));
+      }
       if (visible && chapter === home && readingScene?.dataset.readingGallery === 'model') {
         const progress = (scrollY - readingStart(readingScene)) / readingSpan(readingScene);
         window.MemoryReadingGallery?.modelProgress(Math.max(0, Math.min(1, progress)));
@@ -245,12 +248,10 @@
     if (event.detail.presenting) chapters.forEach(c => stage.pause(c.act));
     schedule();
   });
-  function scrollToPhoto(number) {
+  function scrollToPhoto(fraction, instant = false) {
     const scene = document.getElementById('for-later');
-    const title = scene.querySelector('.future-title');
-    const travel = number ? Math.max(0, scene.offsetHeight - title.offsetHeight) : 0;
-    const top = scrollY + scene.getBoundingClientRect().top - inset(scene) + travel;
-    window.scrollTo({top, behavior: reduced.matches ? 'instant' : 'smooth'});
+    const top = readingStart(scene) + fraction * readingSpan(scene);
+    window.scrollTo({top, behavior: instant || reduced.matches ? 'instant' : 'smooth'});
     schedule();
   }
   function scrollToModelView(fraction) {

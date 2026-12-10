@@ -22,13 +22,30 @@
   let scene = null;
   let view = 0;
   let steppingBack = false;
+  let photoWipe;
+  let wipeFraction = 0;
+
+  function setPhotoWipe(fraction, animate) {
+    const element = scene.querySelector('.date-pair > .photo-wipe');
+    if (!photoWipe && element && window.MemoryPhotoWipe) {
+      photoWipe = window.MemoryPhotoWipe.connect(element, value => {
+        if (scene?.id !== 'for-later') return;
+        wipeFraction = value;
+        view = value >= 1 ? 1 : 0;
+        updateControls();
+      });
+    }
+    wipeFraction = fraction;
+    photoWipe?.set(fraction, animate);
+  }
 
   function updateControls() {
     if (!scene) return;
     const position = scenes.indexOf(scene);
     const names = views[scene.id] || [];
-    const hasPreviousView = view > 0;
-    const hasNextView = view + 1 < names.length;
+    const comparing = scene.id === 'for-later' && wipeFraction > 0 && wipeFraction < 1;
+    const hasPreviousView = comparing || view > 0;
+    const hasNextView = comparing || view + 1 < names.length;
     scene.dataset.presentView = String(view);
     previous.disabled = !hasPreviousView && position === 0;
     next.disabled = !hasNextView && position === scenes.length - 1;
@@ -43,10 +60,11 @@
     const label = names[view];
     if (label) {
       const detail = document.createElement('small');
-      detail.textContent = (view + 1) + '/' + names.length + ' · ' + label;
+      detail.textContent = comparing ? 'Then and now' : (view + 1) + '/' + names.length + ' · ' + label;
       indicator.append(detail);
     }
-    indicator.setAttribute('aria-label', label ? sceneLabel + ', view ' + (view + 1) + ' of ' + names.length + ', ' + label : sceneLabel);
+    indicator.setAttribute('aria-label', comparing ? sceneLabel + ', comparing the two photographs' :
+      label ? sceneLabel + ', view ' + (view + 1) + ' of ' + names.length + ', ' + label : sceneLabel);
   }
 
   function showCoverFilm(show) {
@@ -81,7 +99,7 @@
   function showView(target, withinScene = false) {
     if (!scene) return;
     view = target;
-    if (scene.id === 'for-later') scene.toggleAttribute('data-slide-photos', withinScene);
+    if (scene.id === 'for-later') setPhotoWipe(view, withinScene);
     if (scene.id === 'first-apartment') showCoverFilm(view === 1);
     if (scene.id === 'beyond') void selectBeyondFilm(view, withinScene);
     if (scene.id === 'doorway') {
@@ -122,6 +140,10 @@
   window.MemoryPresentMedia = {
     advance(direction) {
       if (!scene) return false;
+      if (scene.id === 'for-later' && wipeFraction > 0 && wipeFraction < 1) {
+        showView(direction > 0 ? 1 : 0, true);
+        return true;
+      }
       const target = view + direction;
       if (target >= 0 && target < (views[scene.id]?.length || 1)) {
         showView(target, true);
@@ -159,6 +181,17 @@
   });
   document.addEventListener('memoryscene', ({ detail }) => {
     select(detail.presenting ? document.getElementById(detail.id) : null);
+  });
+  // Let a focused slider keep its arrow keys. Escape still leaves the deck.
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing ||
+        event.ctrlKey || event.metaKey || event.altKey || scene?.id !== 'for-later' ||
+        !event.target.matches?.('.photo-wipe input[type="range"]')) return;
+    const exit = document.getElementById('exit');
+    if (exit) {
+      event.preventDefault();
+      exit.click();
+    }
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && scene?.id === 'beyond') beyondFilms.forEach(film => film.pause());

@@ -97,16 +97,12 @@
         arrive('.compare-side', 'translateX(8%)', 480, 135);
         break;
       case 'for-later':
-        // Today's view fills the screen and hands the story to the date.
-        animate(later.querySelector('.date-pair figure:last-child img'), [
-          { transform: 'scale(1.095)' }, { transform: 'none' }
-        ], 770);
-        arrive('.date-pair figure:last-child figcaption', 'translateY(17%)', 530, 160);
+        arrive('.date-pair figcaption', 'translateY(17%)', 530, 160);
         break;
       case 'remember':
-        // Let the campus photograph withdraw before delivering the remembered sentence.
-        animate(earlier.querySelector('.date-pair figure:last-child img'), [
-          { transform: 'none', opacity: 1 }, { transform: 'scale(.96)', opacity: .35 }
+        // Fade the comparison as a single registered surface.
+        animate(earlier.querySelector('.photo-wipe'), [
+          { opacity: 1 }, { opacity: .35 }
         ], 590);
         arrive('blockquote', 'translateY(10%)', 690, 120);
         break;

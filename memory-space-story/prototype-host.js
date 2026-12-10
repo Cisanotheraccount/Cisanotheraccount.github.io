@@ -38,8 +38,8 @@
       ['.compare-model', 'Campus model · same estimated camera position']
     ],
     later: [
-      ['.date-pair figure:first-child img', 'Archival photograph'],
-      ['.date-pair figure:last-child img', 'Present-day panorama']
+      ['.photo-wipe img:first-of-type', 'Archival photograph'],
+      ['.photo-wipe img:last-of-type', 'Present-day panorama']
     ]
   };
   let gallery = null;
@@ -54,13 +54,8 @@
   function setGalleryView(index, manual) {
     if (!gallery || !gallery.items[index]) return;
     const g = gallery;
-    if (g.kind === 'later' && manual) {
-      window.MemoryActReader.scrollToPhoto(index);
-      return;
-    }
     g.index = index;
     updateGalleryControls();
-    if (g.kind === 'later') return;
     const [source, note] = g.items[index];
     const expand = g.nav.querySelector('.gallery-detail');
     if (expand && (g.kind === 'entrance' || g.kind === 'campus')) expand.hidden = source !== 'workspace';
@@ -106,7 +101,9 @@
     icon.setAttribute('aria-hidden', 'true');icon.className = direction < 0 ? 'back' : 'forward';
     button.append(icon);
     button.addEventListener('click', () => {
-      if (gallery.kind === 'model') {
+      if (gallery.kind === 'later') {
+        window.MemoryActReader.scrollToPhoto(direction > 0 ? 1 : 0);
+      } else if (gallery.kind === 'model') {
         const last = gallery.items.length - 1;
         const target = Math.max(0, Math.min(last, (gallery.target ?? gallery.index) + direction));
         gallery.target = target;
@@ -167,7 +164,16 @@
     }
     panel.append(display,nav);panel.dataset.galleryPanel = kind;
     gallery = {kind, scene, items, panel, display, surface, caption, nav, counter, previous, next, index:0};
-    if (kind === 'model') {
+    if (kind === 'later') {
+      const comparison = scene.querySelector('.photo-wipe').cloneNode(true);
+      surface.append(comparison);
+      caption.textContent = scene.querySelector('.date-pair figcaption').textContent;
+      gallery.wipe = window.MemoryPhotoWipe.connect(comparison, fraction => {
+        window.MemoryActReader.scrollToPhoto(fraction, true);
+      });
+      display.hidden = false;
+      window.MemoryReadingGallery.photoProgress(0);
+    } else if (kind === 'model') {
       // Keep the five media in place so the reader can reverse a transition mid-scroll.
       for (const [selector] of items) {
         const original = scene.querySelector(selector);
@@ -235,10 +241,17 @@
   }
   window.MemoryReadingGallery = {
     modelProgress: renderModelProgress,
-    photoProgress(p) {
+    photoProgress(fraction) {
       if (gallery?.kind !== 'later') return;
-      const index = p >= .835 ? 1 : 0;
-      if (gallery.index !== index) {gallery.index = index;updateGalleryControls();}
+      gallery.wipe.set(fraction);
+      const index = fraction < .5 ? 0 : 1;
+      if (gallery.fraction === undefined || gallery.index !== index) {
+        gallery.index = index;
+        updateGalleryControls();
+      }
+      gallery.fraction = fraction;
+      gallery.previous.disabled = fraction <= .002;
+      gallery.next.disabled = fraction >= .998;
     }
   };
   function isPresenting(){return document.body.classList.contains('is-presenting')}

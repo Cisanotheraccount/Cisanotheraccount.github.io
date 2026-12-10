@@ -1,0 +1,74 @@
+/* Both exposures stay still while the vertical edge reveals the present-day view. */
+.photo-wipe {
+  --reveal: 0%;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.photo-wipe > img, .is-presenting #for-later .photo-wipe > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+}
+.photo-wipe > img:nth-of-type(2), .is-presenting #for-later .photo-wipe > img:nth-of-type(2) {
+  object-position: 50% 67%;
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+.photo-divider, .photo-grip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.photo-divider {
+  left: var(--reveal);
+  inset-block: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 3px #1118;
+  transform: translateX(-50%);
+}
+.photo-grip {
+  left: clamp(16px, var(--reveal), calc(100% - 16px));
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: #21202edb;
+  color: #fff;
+  box-shadow: 0 0 0 1px #fffc;
+  font: 500 17px/28px var(--sans);
+  text-align: center;
+}
+.photo-wipe input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.photo-wipe:has(input:focus-visible) .photo-grip {outline: 3px solid white;outline-offset: 3px}
+[data-gallery-panel="later"] .reader-gallery-surface {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+[data-gallery-panel="later"] .photo-wipe {width: min(100%, 150cqh)}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-wipe[data-animate] > img:nth-of-type(2) {transition: clip-path .52s cubic-bezier(.33,0,.2,1)}
+  .photo-wipe[data-animate] > :is(.photo-divider,.photo-grip) {transition: left .52s cubic-bezier(.33,0,.2,1)}
+}

@@ -148,15 +148,13 @@
     const today = imagePlane(picture, 'campus-2026.webp', true);
     const archive = imagePlane(picture, 'archive-1918.webp', true);
     return (progress, manual, weight) => {
-      // The two prints take turns on the final reading stop. Their cameras
-      // differ, so slide the complete photographs past one another.
+      // The final stop mounts its own interactive photo comparison.
       if (progress >= 2 / 3) {
-        const slide = ease(.7, .955, progress);
         pose(model, {alpha: 0});
         pose(overlay, {alpha: 0});
-        pose(archive, {x: -100 * slide, alpha: 1 - ease(.72, 1, slide)});
-        pose(today, {x: 100 * (1 - slide), alpha: ease(0, .28, slide)});
-        label(caption, 'Low Library · archival photograph and present-day panorama');
+        pose(today, {alpha: 0});
+        pose(archive, {alpha: 1});
+        label(caption, 'Low Library · archival photograph');
         return;
       }
       const approach = progress * 1.5;

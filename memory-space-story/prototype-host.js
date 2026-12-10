@@ -39,7 +39,7 @@
     ],
     later: [
       ['.photo-wipe img:first-of-type', 'Archival photograph'],
-      ['.photo-wipe img:last-of-type', 'Present-day panorama']
+      ['.photo-wipe img:last-of-type', 'Present-day photograph aligned at the portico']
     ]
   };
   let gallery = null;

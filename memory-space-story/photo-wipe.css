@@ -23,7 +23,6 @@
   pointer-events: none;
 }
 .photo-wipe > img:nth-of-type(2), .is-presenting #for-later .photo-wipe > img:nth-of-type(2) {
-  object-position: 50% 67%;
   clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
 }
 .photo-divider, .photo-grip {

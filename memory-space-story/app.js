@@ -208,7 +208,9 @@
           destination.hash = target === 0 ? '' : scenes[target].id;
           history.pushState(null, '', destination);
         }
-        jumpTo(target);
+        // A tap can beat WebKit's first native fragment scroll on a slow load.
+        if (!presenting && document.readyState !== 'complete') openReadingFragment(target);
+        else jumpTo(target);
         if (link.classList.contains('skip')) scenes[target].focus({preventScroll:true});
       });
     }

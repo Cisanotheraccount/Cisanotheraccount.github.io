@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="370" viewBox="0 0 552 370" role="img" aria-labelledby="title desc">
+  <title id="title">The remembered floor plan of a childhood apartment</title>
+  <desc id="desc">From a short entrance hall, the dining room is ahead and the kitchen opens directly to the right. The bathroom is reached by going ahead, turning left for two steps and turning left again. To the left, the living room and parents’ bedroom have equal dimensions. A wood-framed frosted-glass sliding door connects them. Both rooms open to a side balcony. A rear room and a separate terrace lie beyond the dining area. Their extents and connections are uncertain. Room dimensions are approximate.</desc>
+  <defs>
+    <linearGradient id="interior-wash" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff8eb"/><stop offset=".6" stop-color="#ece4dc"/><stop offset="1" stop-color="#e0d7ce"/>
+    </linearGradient>
+    <clipPath id="floor"><path d="M70 109H406V215H515V314H70Z"/></clipPath>
+    <filter id="wall-light" x="-15%" y="-15%" width="140%" height="145%">
+      <feGaussianBlur stdDeviation="2.1"/>
+    </filter>
+    <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#57515c"/>
+      <path d="M-1 1 1-1M0 5 5 0M4 6 6 4" fill="none" stroke="#918480" stroke-width=".7"/>
+    </pattern>
+    <pattern id="balcony" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M2 7V0" fill="none" stroke="#9b9090" stroke-width=".75" opacity=".52"/>
+    </pattern>
+    <pattern id="glass" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="m0 4 4-4" fill="none" stroke="#917868" stroke-width=".7"/>
+    </pattern>
+    <path id="walls" d="M70 142 V109 H284 V229 M70 167 V251 M70 276 V314 H284 V259 M70 211.5 H137 M235 211.5 H284 M284 109 H328 M365 109 H406 V215 H515 V314 H394 M369 314 H284 M406 215 V274 M406 298 V314 M284 269 H309 M337 269 H356 V314"/>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#332e3a;text-anchor:middle}
+      .space{font-family:Georgia,'Times New Roman',serif;font-size:23px;letter-spacing:-.5px}
+      .utility{font-size:17px}.note{font-size:14px;fill:#5a515f}.unknown{fill:none;stroke:#756c7c;stroke-width:1.5;stroke-dasharray:5 5;stroke-linecap:square}
+      @media (max-width:430px){.note{font-size:16.5px}.utility{font-size:18.5px}}
+    </style>
+  </defs>
+
+  <!-- The rear extent and connections are remembered only approximately. -->
+  <g class="unknown">
+    <path d="M284 109 V64 H406 V109 M292 53 V19 H398 V53 H292 M345 54 V65"/>
+  </g>
+  <text class="utility" x="345" y="42">Terrace</text>
+  <text class="utility" x="345" y="91">Rear room</text>
+
+  <!-- A shared side balcony, two equal rooms, and the direct kitchen opening. -->
+  <path d="M23 109H70V314H23Z" fill="url(#balcony)" stroke="#796e75" stroke-width="1.6"/>
+  <path d="M28 111V312" stroke="#797077" stroke-width=".8"/>
+  <path d="M70 109H406V215H515V314H70Z" fill="url(#interior-wash)" opacity=".88"/>
+  <rect x="284" y="269" width="72" height="45" fill="#f1e4e5" opacity=".46"/>
+  <g clip-path="url(#floor)" fill="none" stroke="#584554">
+    <use href="#walls" transform="translate(3 4.5)" stroke-width="7" opacity=".18" filter="url(#wall-light)"/>
+    <use href="#walls" transform="translate(1.6 2.4)" stroke-width="5.2" opacity=".16"/>
+  </g>
+  <use href="#walls" fill="none" stroke="#342e3a" stroke-width="6.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <use href="#walls" fill="none" stroke="url(#cut)" stroke-width="4.25" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <g fill="none" stroke="#a2948b" stroke-width="1">
+    <path d="M69 143V166 M71 143V166 M69 252V275 M71 252V275"/>
+  </g>
+
+  <!-- Only the remembered sliding door is shown with a door mechanism.
+       Other openings express adjacency without assigning a swing direction. -->
+  <g stroke="#705849" fill="url(#glass)">
+    <rect x="137" y="207" width="53" height="3.7"/>
+    <rect x="183" y="212" width="52" height="3.7"/>
+    <path d="M137 217.5H235" fill="none" stroke-width=".7"/>
+  </g>
+  <text x="186" y="198" class="note">Frosted-glass slider</text>
+
+  <!-- The bathroom path follows the two left turns confirmed in plan 03. -->
+  <path d="M381.5 331V251H323V280" fill="none" stroke="#206258" stroke-width="2.6" stroke-dasharray="3 4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m318.6 277.4 4.4 5.4 4.4-5.4" fill="none" stroke="#206258" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="381.5" cy="330" r="4.5" fill="#206258"/>
+  <g>
+    <text class="space" x="177" y="155">Parents’ bedroom</text>
+    <text class="space" x="177" y="277">Living room</text>
+    <text class="space" x="345" y="145">Dining</text>
+    <text class="space" x="345" y="169">room</text>
+    <circle cx="327" cy="192" r="3" fill="#82446a"/>
+    <text class="note" x="337" y="197" style="text-anchor:start">Table</text>
+    <text class="space" x="460" y="271">Kitchen</text>
+    <text class="utility" x="321" y="303">Bath</text>
+    <text class="utility" x="382" y="355">Entry</text>
+    <text class="utility" x="47" y="212" transform="rotate(-90 47 212)">Balcony</text>
+  </g>
+
+  <g transform="translate(27 48)">
+    <path d="M0 0 H25" class="unknown"/>
+    <text class="note" x="35" y="4" style="text-anchor:start">Extent uncertain</text>
+    <path d="M0 22 H25" fill="none" stroke="#206258" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+    <text class="note" x="35" y="26" style="text-anchor:start">Two turns to the bath</text>
+  </g>
+</svg>

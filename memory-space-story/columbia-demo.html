@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Columbia album recording · Memory Space</title>
+<link rel="stylesheet" href="prototype-tour.css">
+<style>
+html,body{height:100%;margin:0;background:#232033;color:#f7f4ff}
+figure{height:100%;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.4rem}
+video{width:100%;height:100%;object-fit:contain;min-height:0}
+figcaption{font:500 clamp(12px,2vmin,16px)/1.3 "DM Sans",sans-serif;text-align:center;padding:0 .5rem .5rem}
+</style>
+</head>
+<body>
+<figure><video controls muted playsinline preload="metadata" src="assets/columbia-portfolio-walk.mp4" poster="assets/columbia-portfolio-poster.webp" aria-label="Full-window recording of the English Columbia spatial album"></video><figcaption><a href="index.html#columbia-1918" hidden style="color:inherit">Memory Space</a> <span>Recorded walkthrough · Select a photograph, then look through its camera.</span></figcaption></figure>
+<script>
+const video = document.querySelector('video');
+const embedded = parent !== window;
+document.querySelector('figcaption a').hidden = embedded;
+if (embedded) addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || document.fullscreenElement) return;
+  event.preventDefault();
+  parent.postMessage({channel:'memory-space-tour',action:'leave'}, location.protocol === 'file:' ? '*' : location.origin);
+});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+addEventListener('pagehide', () => video.pause());
+document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+</script>
+</body>
+</html>

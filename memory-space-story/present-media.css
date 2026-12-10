@@ -1,0 +1,117 @@
+.is-presenting .present-controls .indicator {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  padding: 0 6px;
+  line-height: 1.1;
+}
+.is-presenting .present-controls .indicator small {
+  color: #e2d8e7;
+  font-size: max(.86em, 10px);
+}
+.is-presenting .present-controls #prev {min-width: 32px;font-size: 1.25em}
+.is-presenting .present-controls #next {min-width: 6.25em}
+.is-presenting .present-controls button:disabled {opacity: .48}
+
+/* Keep the transport below the projected 16:9 image, including native video controls. */
+@media screen and (min-width: 801px), screen and (orientation: landscape) {
+  body.is-presenting {
+    --present-rail: calc(clamp(54px, 6.8dvh, 64px) + env(safe-area-inset-bottom, 0px));
+    --s: min(1vw, calc((100dvh - var(--present-rail)) / 56.25));
+  }
+  .is-presenting #story {
+    top: min(50dvh, calc(100dvh - var(--present-rail) - var(--s) * 28.125));
+  }
+}
+
+.is-presenting .live-tools:has(> [data-inline-album][hidden]:only-child) {display: none}
+
+/* The archive is an original print. Its full border and the whole current view
+   stay visible, so the two cameras can be compared without matching their crops. */
+.is-presenting #for-later[data-present-view] .date-pair {
+  display: grid;
+  inset: 4% 4% 8%;
+  margin: 0;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  align-items: stretch;
+  overflow: hidden;
+}
+.is-presenting #for-later[data-present-view] .date-pair figure {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 1.2%;
+  margin: 0;
+  visibility: hidden;
+}
+.is-presenting #for-later[data-present-view] .date-pair figure:first-child {
+  transform: translateX(-100%);
+}
+.is-presenting #for-later[data-present-view] .date-pair figure:last-child {
+  transform: translateX(100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-presenting #for-later[data-slide-photos] .date-pair figure {
+    transition: transform .64s cubic-bezier(.4,0,.2,1), visibility 0s linear .64s;
+  }
+}
+.is-presenting #for-later[data-present-view="0"] .date-pair figure:first-child,
+.is-presenting #for-later[data-present-view="1"] .date-pair figure:last-child {
+  visibility: visible;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+.is-presenting #for-later[data-present-view] .date-pair img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.is-presenting #for-later[data-present-view] .date-pair figcaption {
+  position: static;
+  display: block;
+  width: 100%;
+  text-align: center;
+  font: 500 clamp(15px,1.5vw,24px)/1.25 var(--sans);
+  letter-spacing: -.02em;
+}
+
+.is-presenting #remember[data-present-view="0"] {
+  grid-template-columns: 1fr;
+  grid-template-areas: "lead" "quote" "caption";
+}
+.is-presenting #remember[data-present-view="0"] blockquote {
+  max-width: 17ch;
+  font-size: calc(var(--s)*6.6);
+}
+.is-presenting #remember[data-present-view="0"] .route-reveal {display: none}
+.is-presenting #remember[data-present-view="1"] .route-reveal {animation: present-plan-in .48s ease-out both}
+.is-presenting #remember[data-present-view="1"] [data-plan-trace="ahead"] {animation-delay: .18s}
+.is-presenting #remember[data-present-view="1"] [data-plan-trace="left"] {animation-delay: .75s}
+@keyframes present-plan-in {from {opacity: 0;transform: translateY(2%)} to {opacity: 1;transform: none}}
+
+@media (max-width:800px) and (orientation:portrait) {
+  .is-presenting #remember[data-present-view="0"] blockquote {font-size:clamp(39px,10.5vw,65px)}
+  .is-presenting #for-later[data-present-view] .date-pair {
+    inset: 50% 3% auto;
+    height: min(76dvh, calc(94vw + 2rem));
+    transform: translateY(-50%);
+  }
+  .is-presenting #for-later[data-present-view] .date-pair img {max-height: 66dvh}
+  .is-presenting .present-controls {max-width: calc(100% - 8px);gap: 1px;padding-inline: 3px}
+  .is-presenting .present-controls .indicator {min-width: 0}
+  .is-presenting .present-controls .indicator small {white-space: normal;text-align: center}
+  .is-presenting .present-controls #prev {min-width: 32px}
+  .is-presenting .present-controls #next {min-width: 5.4em}
+}
+@media (prefers-reduced-motion:reduce) {
+  .is-presenting #remember[data-present-view="1"] .route-reveal,
+  .is-presenting #for-later[data-present-view] .date-pair figure {animation: none;transition: none}
+}

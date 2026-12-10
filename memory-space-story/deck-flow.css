@@ -1,0 +1,12 @@
+/* During a cut both real scenes can be painted; only the new scene accepts input. */
+.deck-flow-ready .is-presenting .scene { transition: none; }
+.deck-flow-ready .is-presenting .scene[data-deck-leaving] {
+  visibility: visible;
+  opacity: 1;
+  z-index: 0;
+  pointer-events: none;
+}
+.deck-flow-ready .is-presenting .scene[data-deck-leaving="front"] { z-index: 2; }
+.is-presenting #story[data-deck-ground="night"] { background: var(--night); }
+.is-presenting #story[data-deck-ground="recollection"] { background: var(--recollection); }
+.is-presenting #story[data-deck-ground="daylight"] { background: var(--daylight); }

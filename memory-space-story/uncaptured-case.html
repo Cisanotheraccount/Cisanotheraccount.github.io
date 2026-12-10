@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Childhood home · Uncaptured</title>
+  <link rel="stylesheet" href="assets/case-workspace.css">
+  <script defer src="assets/case-workspace.js"></script>
+</head>
+<body>
+<div class="app-shell"><main class="main">
+  <header class="topbar">
+    <a href="index.html#doorway" class="brand" aria-label="Return to the childhood home in Memory Space"><svg class="brand-mark small" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 31V15a12 12 0 0 1 24 0v16M12 31V15a6 6 0 0 1 12 0v16M3 31h30" stroke="currentColor" stroke-width="1.5"/><path d="M18 3v28M6 15h24" stroke="currentColor" stroke-width=".6" opacity=".4"/></svg><span>Memory Space</span></a>
+    <div class="top-actions"><span class="case-readonly">Read-only case study</span></div>
+  </header>
+  <div class="workspace">
+    <div class="workspace-heading"><div><h1>Childhood home</h1><div class="memory-meta"><span>China</span><span>Fifth-floor apartment</span></div></div><button id="history-button" hidden class="text-button history-button" type="button" data-dialog="history" aria-haspopup="dialog">Version <span id="active-version">4</span> ▾</button></div>
+    <nav class="study-switch" aria-label="Housing studies"><a href="#atlas-input" data-study-link="atlas" aria-current="page">Atlas · multi-view</a><a href="#image" data-study-link="archive">Single-view history · V2 / V4</a></nav>
+    <section id="atlas-study" aria-labelledby="atlas-title">
+      <div class="section-heading"><div><h2 id="atlas-title">A home from eighteen views.</h2><p class="section-copy">The corrected layout guided each camera. Atlas built the draft and refined model from the same 18 generated views and their camera positions.</p></div></div>
+      <nav class="atlas-modes" aria-label="Atlas evidence"><button type="button" disabled data-atlas-mode="input" aria-pressed="true">Generated inputs</button><button type="button" disabled data-atlas-mode="model" aria-pressed="false">Refined model</button><button type="button" disabled data-atlas-mode="film" aria-pressed="false">Play 33s inspection</button></nav>
+      <figure class="atlas-evidence">
+        <img id="atlas-image" src="assets/atlas-input-entry.webp" alt="Generated input from the entrance looking toward the dining table.">
+        <video hidden id="atlas-film" controls muted playsinline preload="none" poster="assets/atlas-refined-entry.webp" src="assets/atlas-refined-walk.mp4" aria-label="Complete automated camera inspection of the refined Atlas housing candidate with the bathtub display color adjusted"></video>
+        <figcaption id="atlas-caption" aria-live="polite">Generated input · From the narrow entrance, the table is ahead. Its shape and the furniture are interpretations.</figcaption>
+      </figure>
+      <nav id="atlas-angles" aria-label="Choose a viewpoint"></nav>
+      <details class="atlas-review"><summary>Compare the balcony doorway</summary>
+        <p>The camera stays in the same position in the living room. Look at the wall beyond the sofa.</p>
+        <div class="review-pair"><figure><img loading="lazy" src="assets/atlas-render-living.webp" alt="Previous draft at the living-room camera position, with a pale patch where the balcony door should reach the floor."><figcaption>Earlier draft · The balcony opening fades into the wall.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/atlas-refined-living.webp" alt="Refined model at the same position with a full-height balcony doorway."><figcaption>Refined model · The balcony doorway reaches the floor.</figcaption></figure></div>
+        <p>The model was inspected from 22 camera positions and at seven checkpoints along the recorded route. The sofa and bedding still blend together, the kitchen is blurred and the sliding-door hardware remains indistinct. I have yet to confirm the layout or the route through the doorway.</p>
+        <p>I remembered a dark green bathtub against the wall. Four bathroom views were regenerated while fourteen other views were kept. The tub came back bright turquoise. A local display adjustment shows it in dark green during model inspection. Its geometry stays the same.</p>
+      </details>
+      <details id="process" class="process-record">
+        <summary>How the childhood home was made</summary>
+        <div class="process-content">
+          <section>
+            <h3>Begin with a walk remembered at age three</h3>
+            <p>I remember a fifth-floor apartment in China, with a shoe rack and the kitchen on my right as I entered. The whole bathroom wall came before the narrow opening to the living room. To reach the bathroom, I walked through the short entrance passage, turned left, took two steps and turned left again. The living room and my parents’ bedroom shared a balcony on the left. A separate terrace lay beyond the dining room.</p>
+            <p>The route, the wooden sliding door with frosted glass and the dark green tub against the wall came from my account. The room dimensions, furniture styles and exact outline of the terrace had to be interpreted.</p>
+          </section>
+          <section>
+            <h3>Correct the plan before generating another entrance</h3>
+            <p>In the deployed Uncaptured workspace, an entrance image supplied the starting view for a Marble model. V2 made the apartment look too large and the living room too small. I corrected the proportions and traced the bathroom route on a plan. In V4, a solid wall replaced the misplaced bathroom door beside the entrance. Its model still extended the hall and added doors.</p>
+          </section>
+          <section>
+            <h3>A door became a window</h3>
+            <p>The multi-view study ran Atlas through the local Memory Space backend. Its first entrance image added cabinets and a sink to a rear room whose purpose I could no longer recall. A second entrance image removed some of those details but left the rear door closed. Across two sets of 16 views, openings vanished and the terrace sometimes became an indoor room.</p>
+            <figure><img loading="lazy" width="1280" height="720" src="assets/atlas-rejected-balcony.webp" alt="Rejected generated bedroom view showing a waist-height window on the balcony wall."><figcaption>One rejected bedroom view. The door to the shared balcony became a waist-height window.</figcaption></figure>
+            <p>The next pass kept the walls and moved the cameras, adding reverse and outdoor views. Seventeen of the 20 images went into a first model. Moving its camera still revealed overlapping walls at openings.</p>
+          </section>
+          <section>
+            <h3>Keep the furniture. Change the tub.</h3>
+            <p>I asked for signs that someone had lived there. A 22-view pass added furniture and a tub, along with a red hanging knot that I explicitly ruled out. Four images received local masks. In view 6, the knot became a round red ornament. The attempted removal had failed.</p>
+            <p>The first tub was a freestanding oval. I remembered a tub built against the wall. A revised 18-image set kept 14 views and regenerated the four bathroom views around that constraint. The position improved. The generated tub was still brighter than the green I remembered.</p>
+            <figure><img loading="lazy" width="1280" height="720" src="assets/atlas-input-tub.webp" alt="Actual generated image supplied to the model with a bright turquoise tub against the bathroom wall."><figcaption>One of the four regenerated inputs. The darker green seen later is a local color adjustment in the viewer.</figcaption></figure>
+          </section>
+          <section>
+            <h3>Test two ways of estimating depth</h3>
+            <p>The two drafts shared all 18 generated images and their camera positions. Using depth returned by Atlas retained more of the furniture. Depth from the simplified room geometry gave the dining table a clearer shape. Both drafts still broke up around openings. The Atlas-depth draft was chosen for refinement.</p>
+            <details id="draft-evidence" class="draft-evidence">
+              <summary>Inspect the earlier Atlas draft</summary>
+              <div class="draft-frames">
+                <figure><img loading="lazy" width="1280" height="720" src="assets/atlas-render-entry.webp" alt="Earlier Atlas draft from the entrance looking toward the dining room."><figcaption>Entrance</figcaption></figure>
+                <figure><img loading="lazy" width="1280" height="720" src="assets/atlas-render-partition.webp" alt="Earlier draft viewed beside the frosted partition."><figcaption>Frosted partition</figcaption></figure>
+                <figure><img loading="lazy" width="1280" height="720" src="assets/atlas-render-tub.webp" alt="Earlier draft viewed from the bathroom, with the tub’s display color darkened."><figcaption>Tub · display color adjusted</figcaption></figure>
+              </div>
+              <figure><video id="draft-film" controls playsinline muted preload="none" poster="assets/atlas-render-entry.webp" src="assets/atlas-model-walk.mp4" aria-label="Complete 33-second automated camera inspection of the earlier Atlas draft"></video><figcaption>Earlier draft · 33-second automated camera inspection. The return past the wall shows stretching. The viewer darkens the tub in this recording.</figcaption></figure>
+            </details>
+          </section>
+          <section>
+            <h3>Check the refined model from the same positions</h3>
+            <p>The two-million-point refinement held the entrance, table and partition together more clearly during motion. At the same living-room camera position, the balcony door now reads as an opening down to the floor. The sofa still blends with the bedding, the kitchen looks soft, and some exterior details appear doubled.</p>
+            <p>The review covered 22 camera positions and seven checkpoints along the route. The camera had no collision checks. I have yet to confirm that the route and proportions match the home I remember.</p>
+          </section>
+        </div>
+      </details>
+    </section>
+    <div id="archive-study" hidden>
+    <nav class="step-nav" aria-label="Reconstruction steps">
+      <button type="button" data-step="memory"><span class="step-number">1</span>Memory</button>
+      <button type="button" data-step="references"><span class="step-number">2</span>References</button>
+      <button type="button" data-step="scene"><span class="step-number">3</span>Scene</button>
+      <button type="button" data-step="image" class="active" aria-current="step"><span class="step-number">4</span>Image</button>
+      <button type="button" data-step="space"><span class="step-number">5</span>Space</button>
+    </nav>
+    <section class="panel original-panel" data-view="memory" hidden aria-labelledby="memory-title">
+      <div class="section-heading"><h2 id="memory-title">Your original account</h2><span class="source-tag remembered"><span></span>Remembered</span></div>
+      <blockquote>“I don’t remember what the dining table looked like. But I remember where it was.”</blockquote>
+      <p class="muted">Translated excerpt from the original account.</p>
+      <div class="detail-grid"><div><span class="eyebrow">Spatial relationships</span><p>The dining room lay straight ahead of the entrance. Turn left for the living room.</p></div><div><span class="eyebrow">Certain details</span><p>A wooden door with frosted glass slid between the living room and the parents’ bedroom.</p></div><div><span class="eyebrow">Unknowns</span><p>The shape of the dining table and the use of the room behind the dining area.</p></div></div>
+    </section>
+    <section data-view="references" hidden aria-labelledby="references-title">
+      <div class="section-heading"><div><h2 id="references-title">The floor plan</h2><p class="section-copy">I corrected the plan by tracing the walk from the front door to the bathroom. This drawing shows the relationships in the third plan.</p></div></div>
+      <figure class="main-picture case-plan"><img loading="lazy" src="assets/childhood-floor-plan.svg" alt="Diagram showing the kitchen immediately to the right at the entrance and two left turns into the bathroom."><figcaption class="image-caption">Presentation drawing from plan 03 · approximate dimensions</figcaption></figure>
+    </section>
+    <section data-view="scene" hidden aria-labelledby="scene-title">
+      <div class="section-heading"><div><h2 id="scene-title">Review your scene.</h2><p class="section-copy" id="scene-intro"></p></div></div>
+      <div class="panel"><div class="section-heading"><h3>Layout from memory</h3><span class="source-tag remembered"><span></span>Remembered</span></div><ul id="scene-relations"></ul></div>
+    </section>
+    <section class="picture-page" data-view="image" aria-labelledby="image-title">
+      <div class="section-heading"><div><h2 id="image-title">Does this look familiar?</h2><p class="section-copy">Look at the entrance wall and the opening to the living room.</p></div><button class="text-button" type="button" data-dialog="compare">Compare versions</button></div>
+      <figure class="main-picture"><img id="entrance-image" src="assets/home-v4-entrance.webp" alt="Revised generated entrance candidate with a solid wall immediately left of the entry."><figcaption class="image-caption"><span class="source-tag generated"><span></span>Generated</span><span id="image-caption">Version 4 · entrance candidate</span></figcaption></figure>
+      <div class="page-footer"><p id="image-note"></p><button type="button" class="secondary" data-dialog="observations">Observations</button></div>
+    </section>
+    <section class="enter-page" data-view="space" hidden aria-labelledby="space-title">
+      <div class="section-heading"><div><h2 id="space-title">Your memory space.</h2><p id="space-intro" class="section-copy"></p></div><button class="text-button" type="button" data-dialog="observations">Observations</button></div>
+      <div id="v4-space"><video id="inspection" controls muted playsinline preload="none" poster="assets/home-v4-origin.webp" src="assets/home-v4-inspection.mp4" aria-label="Twenty-second automated camera inspection of the version 4 draft"></video><p class="case-caption">Version 4 · recorded camera inspection · 20 seconds</p></div>
+      <div id="v2-space" hidden><button type="button" class="secondary" data-space-version="4">See the Version 4 inspection</button></div>
+    </section>
+    <details class="atlas-review historical-screens"><summary>Original workspace screens</summary>
+      <p>Uncaptured’s single-view workspace, V4. The original interface shows the saved V4 record. The Space tab replays the earlier model inspection. These presentation views omit identifying text.</p>
+      <div class="review-pair">
+        <figure><img loading="lazy" src="assets/uncaptured-ui-scene-portfolio.webp" alt="V4 Scene tab with the saved description and unresolved details."><figcaption>Scene · the floor-plan correction guides the description.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/uncaptured-ui-image-portfolio.webp" alt="V4 Image tab with the revised entrance view."><figcaption>Image · The misplaced bathroom door becomes a solid wall.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/uncaptured-ui-home-portfolio.webp" alt="Deployed V4 Space tab with the generated entrance hall."><figcaption>Space · The generated hall extends farther than I remember.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/uncaptured-ui-notes-portfolio.webp" alt="Two V4 observations saved with the housing case."><figcaption>Observations · The saved notes record extra doors and the unresolved route.</figcaption></figure>
+      </div>
+    </details>
+    </div>
+    <details class="case-source"><summary>About this read-only case</summary><p>The single-view history presents selected V2 and V4 evidence from the Uncaptured workspace. The later Atlas study ran through the local Memory Space backend. This study pairs selected input views with a camera recording and stills from the refined model. The same-position doorway comparison also includes one frame from the earlier draft.</p></details>
+  </div>
+</main></div>
+<dialog class="modal" id="case-dialog" aria-labelledby="dialog-title"><div class="modal-body"><div class="section-heading"><h2 id="dialog-title"></h2><button class="icon-button" type="button" id="close-dialog" aria-label="Close">×</button></div><div id="dialog-content"></div></div></dialog>
+<noscript><p>Enable JavaScript to switch viewpoints or open the single-view history.</p></noscript>
+</body>
+</html>

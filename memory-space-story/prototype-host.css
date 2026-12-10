@@ -1,0 +1,113 @@
+.workspace-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:1.1rem}
+.workspace-actions :is(a,button) {color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;text-decoration:underline;text-underline-offset:.25em;font:550 14px/1.35 var(--sans);cursor:pointer}
+.workspace-actions .live-tools:not([hidden]) {display:inline-flex;margin:0}
+.workspace-guide {display:block;width:100%;height:100%;border:0;background:transparent}
+.act-sticky:has(> .workspace-guide) > :is(.act-screen,.clip-toggle) {display:none!important}
+.act-sticky > .workspace-guide {position:absolute;inset:0}
+.is-presenting .scene[data-inline-workspace] .workspace-actions {margin:.65em 0;gap:6px 12px}
+.is-presenting .scene[data-inline-workspace] .workspace-actions :is(a,button) {font-size:clamp(12px,1.18vw,18px)}
+.is-presenting #columbia-1918 .comparison:has(.workspace-guide) {width:100%;height:min(calc(var(--s)*36.5),65vh)}
+.is-presenting #doorway .house-frame:has(.workspace-guide) {height:min(calc(var(--s)*43),77vh);width:100%}
+.is-presenting :is(.comparison,.house-frame):has(> .workspace-guide) > :not(.workspace-guide) {display:none}
+#tour-dialog {width:min(98vw,1500px);max-width:none;height:min(94dvh,1100px);max-height:94dvh;padding:0;border:0;background:var(--recollection);color:var(--ink)}
+#tour-dialog[data-project="columbia-1918"] {background:var(--night);color:#f6f2ff}
+#tour-dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#tour-dialog::backdrop {background:#13101bc9}
+.tour-dialog-head {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.tour-dialog-head h2 {font:600 17px/1.25 var(--sans);margin:0}
+.tour-dialog-head button {border:1px solid currentColor;color:inherit;background:transparent;border-radius:30px;padding:5px 13px}
+.prototype-return[hidden] {display:none}
+@media(max-width:800px) and (orientation:portrait){
+ .is-presenting #columbia-1918 .comparison:has(.workspace-guide), .is-presenting #doorway .house-frame:has(.workspace-guide) {height:clamp(260px,43svh,490px)}
+ .is-presenting #doorway:has(.workspace-guide) .pull {font-size:clamp(18px,5.5vw,27px);margin:.35em 0}
+ .is-presenting .workspace-actions {margin:4px 0}
+}
+#demo-dialog[open] {max-width:98vw}
+.workspace-guide.live-album {transform-origin:top left;border:0;max-width:none;max-height:none}
+.act-sticky:has(> .live-album),.comparison:has(> .live-album) {overflow:hidden}
+.is-presenting .comparison:has(> .live-album) {position:relative}
+.is-presenting .comparison > .live-album {position:absolute;top:0;left:0}
+#tour-dialog > .live-album {position:static;min-height:0}
+.site-header .present-btn {
+  position:relative;min-height:0;min-width:0;padding:4px 6px;gap:5px;
+  font-size:12px;font-weight:550;line-height:1.35;color:var(--muted);
+  background:transparent;border:0;border-radius:5px;
+}
+.site-header .present-btn::before {content:"";position:absolute;inset:-11px -3px}
+.site-header .present-btn:hover,.site-header .present-btn:focus-visible {color:var(--ink);background:rgba(255,255,255,.35)}
+.site-header .present-btn .play-icon {border-top-width:3px;border-bottom-width:3px;border-left-width:5px}
+/* The live album supplies its own photograph selector and camera controls. */
+[data-act="columbia"]:has(.workspace-guide) #columbia-1918 .compare-side > :is(img,.object-caption,.switch) {display:none}
+.is-presenting #columbia-1918:has(.workspace-guide) .compare-layout {
+  grid-template-columns:minmax(0,1fr);gap:0;
+}
+.is-presenting #columbia-1918:has(.workspace-guide) .compare-side {justify-self:end}
+.is-presenting #columbia-1918:has(.workspace-guide) .workspace-actions {margin:.3em 0 0}
+
+/* The picture owns its controls, including in the stacked phone layout. */
+.reader-gallery-display,.media-pagination {display:none}
+@media screen {
+  html[data-act-reader] body:not(.is-presenting) .act-sticky[data-gallery-panel] {
+    --gallery-bar:46px;
+    overflow:visible;
+  }
+  .act-sticky[data-gallery-panel] > .act-screen {height:calc(100% - var(--gallery-bar))}
+  .act-sticky[data-gallery-panel]:has(.reader-gallery-display:not([hidden])) > :is(.act-screen,.clip-toggle) {display:none}
+  .reader-gallery-display:not([hidden]) {
+    position:absolute;inset:0 0 var(--gallery-bar);display:grid;grid-template-rows:minmax(0,1fr) auto;
+  }
+  .reader-gallery-surface {position:relative;min-height:0;overflow:hidden}
+  .reader-gallery-surface > :is(img,video) {
+    display:block;width:100%;height:100%;object-fit:contain;background:transparent;
+  }
+  .reader-gallery-surface > .workspace-guide {position:absolute;inset:0}
+  .reader-gallery-caption {
+    padding:8px 10px 2px;margin:0;text-align:center;
+    font:500 clamp(12px,.98vw,16px)/1.32 var(--sans);color:var(--muted);
+  }
+  [data-act="columbia"] .reader-gallery-caption {color:#e1ddec}
+  .act-sticky[data-gallery-panel] .act-stage-caption {padding-bottom:2px}
+  .media-pagination {
+    position:absolute;inset:auto 0 0;height:var(--gallery-bar);display:flex;
+    align-items:center;justify-content:center;gap:clamp(9px,1.3vw,22px);color:inherit;
+  }
+  .media-page-buttons {display:flex;align-items:center;gap:5px}
+  .media-pagination button {
+    display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;
+    font:550 12px/1.2 var(--sans);cursor:pointer;
+  }
+  .media-pagination button[hidden] {display:none}
+  .media-pagination .gallery-arrow {width:44px;height:44px;position:relative}
+  .gallery-arrow::before {
+    content:"";position:absolute;width:28px;height:28px;background:currentColor;
+    opacity:.085;border-radius:50%;transition:opacity .15s ease,transform .15s ease;
+  }
+  .gallery-arrow:disabled {opacity:.34;cursor:default}
+  .gallery-arrow:enabled:active::before {transform:scale(.92)}
+  @media(hover:hover){.gallery-arrow:enabled:hover::before {opacity:.17}}
+  .gallery-arrow span {width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0}
+  .gallery-arrow .back {transform:translateX(1px) rotate(135deg)}
+  .gallery-arrow .forward {transform:translateX(-1px) rotate(-45deg)}
+  .media-page-buttons output {min-width:33px;text-align:center;font:540 12px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+  .media-pagination .gallery-detail {min-height:44px;border-radius:4px;text-underline-offset:3px}
+  .media-pagination .gallery-detail:hover {text-decoration:underline}
+  .reader-gallery-surface > .workspace-guide.live-album {transform-origin:top left}
+  html[data-act-reader] body:not(.is-presenting) #turn-left > .act-watch,
+  html[data-act-reader] body:not(.is-presenting) [data-act="apartment"]:has([data-gallery-panel="cover"]) #play-original,
+  html[data-act-reader] body:not(.is-presenting) #turn-left .turn-grid aside,
+  html[data-act-reader] body:not(.is-presenting) #columbia-1918 .compare-side {display:none}
+}
+.is-presenting #turn-left .turn-grid aside > :is(.switch,.inspection-toggle) {display:none}
+.is-presenting #turn-left .turn-grid aside {text-align:center}
+.is-presenting #doorway .house-frame .workspace-actions {justify-content:center}
+.is-presenting #doorway .house-frame :is([data-show-tour],[data-entrance-proof],[data-revised-proof]) {display:none}
+.is-presenting #doorway .house-frame > img[hidden] {display:none}
+@media(prefers-reduced-motion:reduce) {.gallery-arrow::before {transition:none}}
+.is-presenting #doorway .house-frame:not(:has(> .workspace-guide)) .workspace-actions {display:none}
+.is-presenting #doorway .house-frame:has(> .workspace-guide) {
+  display:grid;grid-template: minmax(0,1fr) auto / minmax(0,1fr);
+}
+.is-presenting #doorway .house-frame > .workspace-guide {grid-area:1 / 1;min-height:0}
+.is-presenting #doorway .house-frame:has(> .workspace-guide) > .workspace-actions {
+  display:flex;grid-area:2 / 1;justify-content:center;margin:4px 0;
+}

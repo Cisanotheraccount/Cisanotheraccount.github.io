@@ -1,0 +1,23 @@
+@font-face{font-family:DM Sans;src:url("assets/fonts/dm-sans.woff2");font-weight:400 800;font-display:swap}
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+html,body {margin:0;width:100%;height:100%}
+body {background:#e4dff1;color:#29253b;font:450 15px/1.35 "DM Sans",sans-serif}
+body:has(img[src*="columbia-ui-"]) {color:#f6f2ff;background:#231f34;color-scheme:dark}
+html.embedded body {background:transparent}
+button {font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,video:focus-visible {outline:3px solid #a480ce;outline-offset:2px}
+.tour {height:100%;margin:0 auto;max-width:1600px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:clamp(5px,1.25vmin,16px);gap:clamp(5px,1.15vmin,15px)}
+.tour-head {grid-row:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.tour-head h1,.tour-head p {margin:0}
+.tour-head h1 {font-size:clamp(16px,2.5vmin,28px);line-height:1.05;font-weight:650}
+.tour-head p {font-size:clamp(11px,1.8vmin,15px)}
+.tour figure[data-tour-step] {grid-row:2;margin:0;min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:4px}
+.tour figure img,.tour figure video {display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;min-height:0}
+.tour figure figcaption {font-size:clamp(12px,1.9vmin,16px);text-align:center;line-height:1.32}
+.tour-steps {grid-row:3;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.tour-steps button {border:0;border-bottom:2px solid transparent;background:transparent;font-size:clamp(12px,1.9vmin,16px);min-height:28px;padding:3px 0}
+.tour-steps button[aria-pressed="true"] {border-color:currentColor;font-weight:700}
+.tour a {color:inherit;text-underline-offset:.14em}
+@media(max-height:360px) {.embedded .tour-head h1{font-size:13px}.embedded .tour-head p{font-size:11px}.tour{gap:4px}.tour-steps{gap:2px 11px}.tour-steps button{min-height:24px}.tour figure figcaption{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.tour figure:not([hidden]){animation:tour-in .18s ease-out}@keyframes tour-in{from{opacity:.55}to{opacity:1}}}

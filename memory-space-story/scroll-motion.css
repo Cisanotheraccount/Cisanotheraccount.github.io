@@ -1,0 +1,154 @@
+/* The scrolling reader has its own camera cues. The live deck keeps its speaker timing. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:not(.is-presenting) {
+    --arrive: cubic-bezier(.22, .61, .36, 1);
+  }
+
+  .cover-film { view-timeline-name: --window; }
+  .image-stack { view-timeline-name: --columns; }
+  .date-pair { view-timeline-name: --dates; }
+  .route-reveal { view-timeline-name: --route; }
+  .album { view-timeline-name: --album; }
+
+  /* Let the night field develop before the white captions reach the viewport. */
+  body:not(.is-presenting) :is(.media-chapter, .museum) {
+    isolation: isolate;
+    background: transparent;
+    border-top-color: transparent;
+  }
+  body:not(.is-presenting) :is(.media-chapter, .museum)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--night);
+    mask-image: linear-gradient(to bottom, transparent, black min(4vw, 48px),
+                                black calc(100% - min(4vw, 48px)), transparent);
+  }
+  body:not(.is-presenting) :is(.media-chapter, .museum) + .chapter { border-top-color: transparent; }
+
+  /* Native timelines run in either direction with the reader's own scroll. */
+  html[data-reader-motion="scroll"] body:not(.is-presenting) [data-motion] {
+    animation-name: var(--shot, settle-print);
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timing-function: var(--ease, var(--arrive));
+    animation-timeline: var(--track, view(block));
+    animation-range: var(--start, entry 0%) var(--end, cover 38%);
+  }
+
+  /* On older engines each shot settles once, as it first enters the viewport. */
+  html[data-reader-motion="entry"] body:not(.is-presenting) [data-arriving] {
+    animation: var(--shot, settle-print) var(--time, 690ms) var(--arrive) var(--delay, 0s) backwards;
+  }
+
+  /* The apartment photograph holds the blue monitor in view as the page leaves. */
+  [data-motion="window"] {
+    --shot: approach-window;
+    --track: --window;
+    --start: exit 0%;
+    --end: exit 80%;
+    --ease: linear;
+    transform-origin: 53% 48%;
+  }
+  @keyframes approach-window { from { transform: scale(1); } to { transform: scale(1.085); } }
+
+  /* Open the sides of the frame, then let the recorded application take over. */
+  [data-motion="surroundings"] { --shot: open-room; --end: cover 34%; }
+  @keyframes open-room {
+    from { clip-path: inset(0 15% 0 15%); }
+    to { clip-path: inset(0); }
+  }
+
+  [data-motion="plaza"] {
+    --pose: translateY(36px) rotate(-1.1deg);
+    transform-origin: 40% 90%;
+  }
+  @keyframes settle-print {
+    from { transform: var(--pose, translateY(22px)); }
+    to { transform: none; }
+  }
+
+  /* Reveal the archive layer across the stationary model. Both layers share a camera. */
+  [data-motion="register"] {
+    --shot: register-print;
+    --track: --columns;
+    --start: cover 14%;
+    --end: cover 60%;
+    --ease: cubic-bezier(.33, .08, .52, 1);
+    --time: 950ms;
+  }
+  @keyframes register-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  [data-motion="old-print"], [data-motion="new-print"] { --track: --dates; }
+  [data-motion="old-print"] {
+    --pose: translateY(19px) rotate(-1.5deg);
+    --end: cover 25%;
+    transform-origin: 80% 90%;
+  }
+  [data-motion="new-print"] {
+    --pose: translateY(44px) rotate(1.6deg);
+    --start: cover 7%;
+    --end: cover 43%;
+    --delay: 80ms;
+    transform-origin: 20% 90%;
+  }
+
+  /* SVG lengths are normalized so straight-ahead finishes before the left turn. */
+  [data-motion="straight"], [data-motion="left"] {
+    --track: --route;
+    --shot: draw-route;
+    --ease: linear;
+    stroke-dasharray: 1;
+  }
+  [data-motion="straight"] { --start: cover 4%; --end: cover 22%; }
+  [data-motion="left"] { --start: cover 22%; --end: cover 40%; --delay: 330ms; }
+  [data-motion="dining-label"], [data-motion="living-label"] {
+    --shot: reveal-place;
+    --track: --route;
+    --time: 280ms;
+  }
+  [data-motion="dining-label"] { --start: cover 13%; --end: cover 22%; --delay: 220ms; }
+  [data-motion="living-label"] { --start: cover 30%; --end: cover 40%; --delay: 480ms; }
+  @keyframes draw-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes reveal-place { from { opacity: .12; } to { opacity: 1; } }
+
+  [data-motion="doorway"] {
+    --shot: entrance-view;
+    transform-origin: 52% 48%;
+  }
+  @keyframes entrance-view {
+    from { transform: scale(.935); clip-path: inset(4% 8%); }
+    to { transform: none; clip-path: inset(0); }
+  }
+
+  [data-motion="turn-diagram"] {
+    --pose: translateX(min(3vw, 34px));
+    --end: cover 31%;
+  }
+  body:not(.is-presenting) .angle-left {
+    transition: transform .48s var(--arrive), opacity .36s ease-out;
+  }
+  body:not(.is-presenting) [data-state="entry"] .angle-left { transform: translateX(-4%); }
+
+  [data-motion^="album-"] { --track: --album; transform-origin: 50% 95%; }
+  [data-motion="album-apartment"] {
+    --pose: translateY(26px) rotate(-2deg);
+    --end: cover 30%;
+  }
+  [data-motion="album-campus"] {
+    --pose: translateY(32px) rotate(.8deg);
+    --start: cover 5%; --end: cover 36%; --delay: 65ms;
+  }
+  [data-motion="album-home"] {
+    --pose: translateY(40px) rotate(2deg);
+    --start: cover 10%; --end: cover 42%; --delay: 130ms;
+  }
+
+  /* Controls always win over the editorial reveal. */
+  html[data-reader-motion] body:not(.is-presenting) [data-motion][data-settled],
+  html[data-reader-motion] body:not(.is-presenting) [data-motion]:focus-within {
+    animation: none;
+  }
+}

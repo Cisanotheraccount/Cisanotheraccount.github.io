@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uncaptured · Childhood home</title>
+  <link rel="stylesheet" href="prototype-tour.css">
+  <script defer src="prototype-tour.js"></script>
+  <style>
+    .view-pair,.view-set {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;height:100%;gap:clamp(4px,1vw,12px);min-height:0;align-items:center}
+    .view-set {grid-template-rows:repeat(2,minmax(0,1fr));max-height:min(100%,calc(56.25vw + 40px))}
+    .view-pair {max-height:min(100%,calc(33vw + 28px))}
+    .view-pair>div,.view-set>div {display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:end;height:100%;min-height:0;gap:2px}
+    .tour .view-pair img,.tour .view-set img {object-fit:contain;object-position:bottom;width:100%;height:100%}
+    .view-pair small,.view-set small {font-size:clamp(10px,1.8vmin,14px);line-height:1.25;text-align:center}
+  </style>
+</head>
+<body>
+<main class="tour">
+  <header class="tour-head"><a href="index.html#doorway" data-standalone-return hidden>Memory Space</a><h1>Uncaptured</h1><p>Childhood home · from one remembered view to a model</p></header>
+  <figure data-tour-step>
+    <img src="assets/uncaptured-ui-account-portfolio.webp" alt="The original Chinese account describes the dining room, kitchen and living room in the Memory tab.">
+    <figcaption>I remember the dining room straight ahead and the living room on the left. Even the shape of the table is uncertain.</figcaption>
+  </figure>
+  <figure data-tour-step hidden>
+    <img src="assets/uncaptured-ui-image-portfolio.webp" alt="The saved V4 Image tab in the original Uncaptured interface, with five workflow tabs above the generated entrance view.">
+    <figcaption>The tabs track the account from Memory to Space. In the V4 Image tab, a solid wall replaces the misplaced bathroom door after the floor-plan correction.</figcaption>
+  </figure>
+  <figure data-tour-step hidden>
+    <div class="view-set">
+      <div><img src="assets/atlas-input-entry.webp" alt="Generated entrance view aimed at the dining table."><small>Entrance</small></div>
+      <div><img src="assets/atlas-input-dining.webp" alt="Generated reverse view looking across the dining table."><small>Dining room</small></div>
+      <div><img src="assets/atlas-input-partition.webp" alt="Generated living room view looking at the bedroom partition."><small>Sliding door</small></div>
+      <div><img src="assets/atlas-input-tub.webp" alt="Generated view of the bright turquoise bathtub against the wall."><small>Wall-side tub</small></div>
+    </div>
+    <figcaption>Four of the 18 generated images used for the Atlas model. Each had a camera position tied to the same layout.</figcaption>
+  </figure>
+  <figure data-tour-step hidden>
+    <div class="view-set">
+      <div><img src="assets/atlas-refined-entry.webp" alt="Actual model render from the entrance."><small>Entrance</small></div>
+      <div><img src="assets/atlas-refined-living.webp" alt="Refined living-room render with a floor-height balcony doorway."><small>Living room</small></div>
+      <div><img src="assets/atlas-refined-partition.webp" alt="The actual model rendered beside the frosted partition."><small>Sliding door</small></div>
+      <div><img src="assets/atlas-refined-tub.webp" alt="Actual model render of the bathtub with a dark green viewer adjustment."><small>Tub · display adjusted</small></div>
+    </div>
+    <figcaption>Four views from the refined model. A display adjustment darkens the tub to the green I remember. The sliding-door hardware is still blurred.</figcaption>
+  </figure>
+  <figure data-tour-step hidden>
+    <video controls muted playsinline preload="none" poster="assets/atlas-refined-entry.webp" src="assets/atlas-refined-walk.mp4" aria-label="Complete 33-second automated camera inspection of the refined Atlas model, with the bathtub display color adjusted"></video>
+    <figcaption>Refined model · 33-second automated camera inspection, with the tub color adjusted. The sofa and bedding blend together. The route has no collision check.</figcaption>
+  </figure>
+  <figure data-tour-step hidden>
+    <div class="view-pair">
+      <div><img src="assets/atlas-render-living.webp" alt="Previous Atlas draft from the living room. A pale patch interrupts the wall past the sofa."><small>Earlier draft · living room</small></div>
+      <div><img src="assets/atlas-refined-living.webp" alt="Refined Atlas render at the same living-room camera position. A balcony doorway now extends to the floor."><small>Refined model · same camera</small></div>
+    </div>
+    <figcaption>Look past the sofa. In the draft, the balcony opening fades into the wall. In the refined model, a doorway reaches the floor. I have yet to confirm the route.</figcaption>
+  </figure>
+  <nav class="tour-steps" aria-label="Explore the saved housing studies">
+    <button type="button" data-tour-select="0">Memory</button>
+    <button type="button" data-tour-select="1">Single view</button>
+    <button type="button" data-tour-select="2">18 inputs</button>
+    <button type="button" data-tour-select="3">Model views</button>
+    <button type="button" data-tour-select="4">Inspect model</button>
+    <button type="button" data-tour-select="5">Compare doorway</button>
+  </nav>
+</main>
+</body>
+</html>

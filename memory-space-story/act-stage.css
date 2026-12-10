@@ -1,0 +1,100 @@
+/* The sticky container belongs to the reader. Each image plane is one evidence source. */
+.act-tableau {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.act-picture {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+}
+.act-plane {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  user-select: none;
+}
+.act-plane.act-print { padding: 2.25%; box-sizing: border-box; }
+.home-plan {position: relative;width: 100%;aspect-ratio: 552 / 370}
+.home-plan > img, .home-plan > .home-plan-trace {
+  position: absolute;inset: 0;display: block;width: 100%;height: 100%;
+  max-height: none;object-fit: contain;
+}
+.home-plan .home-plan-trace path {
+  fill: none;stroke: #82446a;stroke-width: 2.8;stroke-linecap: round;
+  stroke-linejoin: round;stroke-dasharray: 1;
+}
+.home-plan.act-route-art {position: absolute;inset: 0;aspect-ratio: auto;height: 100%}
+.is-presenting #remember {
+  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);column-gap: 2.6%;
+}
+.is-presenting #remember blockquote {font-size: calc(var(--s) * 5.25);margin-block: .27em .36em}
+.is-presenting #remember .route-reveal {width: 100%;max-width: none;margin: 0}
+.is-presenting #remember .home-plan-trace {max-height: none}
+[data-turn][data-state="left"] .angle-entry {opacity: 0}
+@media (prefers-reduced-motion: no-preference) {
+  .is-presenting #remember.is-active [data-plan-trace] {
+    animation: trace-home-path 1s cubic-bezier(.27,.58,.37,1) .7s both;
+  }
+  .is-presenting #remember.is-active [data-plan-trace="left"] {animation-delay: 1.75s}
+  @keyframes trace-home-path {from {stroke-dashoffset: 1} to {stroke-dashoffset: 0}}
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .is-presenting #remember {grid-template-columns: 1fr;row-gap: 1.4dvh}
+  .is-presenting #remember blockquote {font-size: clamp(28px, 8.15vw, 49px)}
+  .is-presenting #remember .route-reveal {width: min(100%, 62dvh);justify-self: center}
+}
+.act-stage-caption {
+  position: relative;
+  margin: 0;
+  padding: 11px 15px 12px;
+  color: var(--muted);
+  font: 500 clamp(12px, .98vw, 16px)/1.32 var(--sans, sans-serif);
+  letter-spacing: .005em;
+  text-align: center;
+}
+[data-act="columbia"] .act-stage-caption {color: #e1ddec}
+@media (max-width: 720px) {
+  .act-stage-caption { padding: 7px 10px; font-size: 12px; }
+  .act-plane.act-print { padding: 1.5%; }
+}
+
+.act-plane.act-recorded {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.act-recorded > img, .act-recorded > video {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  background: transparent;
+}
+.act-recorded > video {opacity: 0;transition: opacity .2s ease-out}
+.act-recorded.has-film-frame > video {opacity: 1}
+@media (prefers-reduced-motion: reduce) {
+  .act-recorded > video {display: none}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .act-tableau.is-choosing :is(.act-plane,.act-route-art) {
+    transition: clip-path .48s cubic-bezier(.22,.73,.21,1), opacity .33s ease,
+      transform .43s cubic-bezier(.22,.73,.21,1), visibility .36s;
+  }
+}

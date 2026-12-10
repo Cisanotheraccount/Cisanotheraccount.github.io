@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#deddf3">
+<meta name="description" content="Three ways to revisit a place through recordings, archival photographs and recollection.">
+<title>Memory Space</title>
+<link rel="icon" href="assets/entry-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story-detail.css">
+<link rel="stylesheet" href="scroll-motion.css">
+<link rel="stylesheet" href="act-reader.css">
+<link rel="stylesheet" href="act-stage.css">
+<link rel="stylesheet" href="deck-flow.css">
+<link rel="stylesheet" href="prototype-host.css">
+<link rel="stylesheet" href="present-media.css">
+<script defer src="act-stage.js"></script><script defer src="act-reader.js"></script>
+<script defer src="app.js"></script><script defer src="deck-flow.js"></script><script defer src="scroll-motion.js"></script><script defer src="integration.js"></script>
+<script defer src="prototype-host.js"></script>
+<script defer src="present-media.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#first-apartment" data-jump="first-apartment">Skip to story</a>
+<header class="site-header">
+<a class="wordmark" href="#first-apartment" data-jump="first-apartment">Memory Space<span class="logo-dot"></span></a>
+<nav class="act-nav" aria-label="Story chapters"><a href="#first-apartment" data-jump="first-apartment" data-chapter-link="apartment">New York apartment</a><a href="#while-here" data-jump="while-here" data-chapter-link="columbia">Columbia</a><a href="#remember" data-jump="remember" data-chapter-link="home">Childhood home</a></nav>
+<div class="header-right"><details id="contents"><summary>Chapters</summary><nav aria-label="Chapters"><a href="#first-apartment" data-jump="first-apartment">The apartment</a><a href="#while-here" data-jump="while-here">Columbia</a><a href="#remember" data-jump="remember">The childhood home</a></nav></details><button class="present-btn" id="present" type="button"><span class="play-icon" aria-hidden="true"></span>Present</button></div>
+</header>
+<main id="story">
+<article class="story-act" data-act="apartment" aria-label="My first New York apartment">
+ <div class="act-sticky"><div class="act-screen"></div></div>
+ <div class="act-pages">
+<section id="first-apartment" tabindex="-1" data-reading-gallery="cover" class="scene hero is-active" aria-labelledby="cover-title">
+  <div class="cover-copy">
+    <h1 id="cover-title">Memory<br><span>Space</span></h1>
+    <p class="tagline">Step back into a memory.</p>
+    <p class="standfirst">Replay a video in its room, revisit a photograph’s viewpoint, or rebuild a home from remembered directions.</p>
+    <p class="act-hook">After I moved out, I wanted to stand at this window again.</p>
+  </div>
+  <figure class="cover-picture"><div class="cover-film"><img data-motion="window" fetchpriority="high" src="assets/apt-original.webp" alt="The desk, blue monitor and night windows in the New York apartment."><video id="original-film" data-recording="assets/apt-original.mp4" controls playsinline muted preload="none" poster="assets/apt-original.webp" hidden><source src="assets/apt-original.mp4" type="video/mp4"></video><button id="play-original" class="film-btn" type="button"><span class="play-icon" aria-hidden="true"></span>Play original film</button></div><figcaption><span>My first apartment</span><span>New York</span></figcaption></figure>
+  <template class="cue">0:00–0:24 · 从窗前蓝色显示器开始，讲离开后为什么还想站回那里。播放六秒原视频。</template>
+</section>
+<section id="beyond" data-reading-gallery="beyond" class="scene chapter media-chapter" aria-labelledby="beyond-title">
+ <div class="section-head"><div><p class="eyebrow">The apartment <span>/</span> Vision Pro</p><h2 id="beyond-title">Beyond the frame</h2></div><p class="reading">The blue monitor grows as the camera moves forward in the original video. The floor lamp stays put in the room I generated from a separate photograph.</p></div>
+ <figure class="wide-film" data-motion="surroundings"><video id="beyond-simulator" controls muted playsinline data-autoplay preload="none" poster="assets/apt-build28-poster.webp" data-recording="assets/apt-build28.mp4" aria-label="Vision Pro prototype showing the original footage and generated room"><source src="assets/apt-build28.mp4" type="video/mp4"></video><figcaption><span>Original recording inside generated surroundings</span><span>Build 28 simulator · 12 sec</span></figcaption></figure>
+ <figure class="wide-film"><video id="beyond-headset" controls muted playsinline preload="none" poster="assets/vision-pro-headset-launch.webp" data-recording="assets/vision-pro-headset-full.mp4" aria-label="Complete Vision Pro headset capture from opening Memory Space to visiting the glacier, rooftop, and apartment"><source src="assets/vision-pro-headset-full.mp4" type="video/mp4"></video><figcaption><span>Opening Memory Space on Vision Pro</span><span>Headset recording · 59 sec</span></figcaption></figure>
+ <template class="cue">0:24–1:02 · 在模拟器片段里指蓝色显示器和落地灯，再按 → 看头显实录怎样从应用网格打开 Memory Space。完整录像约 59 秒，1:02 即可翻到校园。</template>
+</section>
+</div></article>
+<article class="story-act" data-act="columbia" aria-label="Columbia, then and now">
+ <div class="act-sticky"><div class="act-screen"></div></div>
+ <div class="act-pages">
+<section id="while-here" class="scene chapter editorial" aria-labelledby="here-title">
+ <div class="prose"><p class="eyebrow">Columbia <span>/</span> The present</p><h2 id="here-title">While I’m<br><i>still here.</i></h2><p class="pull">I built the apartment after I moved out. At Columbia, I can still choose what to keep.</p><p class="reading">I can still walk to Low Library and photograph it. I reconstructed this part of campus so I could place my view alongside the views other people had already recorded.</p></div>
+ <figure class="editorial-photo" data-motion="plaza"><img class="modern" src="assets/campus-2026.webp" loading="lazy" alt="Low Memorial Library seen from the plaza in the campus panorama."><figcaption><span>Low Memorial Library</span><span>Campus panorama</span></figcaption></figure>
+ <template class="cue">1:02–1:25 · 从离开后才重建的公寓切到仍能记录的校园。引出同学拍同一处广场的 desk crit 问题。</template>
+</section>
+<section id="columbia-1918" data-inline-workspace="Columbia spatial album" data-reading-gallery="campus" class="scene chapter museum" aria-labelledby="archive-title">
+ <div class="section-head"><div><p class="eyebrow">Columbia <span>/</span> The spatial album</p><h2 id="archive-title">Columbia, <i>then.</i></h2></div><p class="reading">In the album, open the Student Army Training Corps photograph and choose <i>Look through</i>. The columns of Low Library help estimate where the photographer stood.</p></div>
+ <div class="compare-layout" data-compare data-state="archive">
+  <figure class="comparison"><div class="image-stack"><img class="compare-model" src="assets/campus-1918-model.webp" loading="lazy" alt="The model of Low Library from the saved approximate camera position."><img class="compare-archive" data-motion="register" src="assets/campus-1918-overlay.webp" loading="lazy" alt="The archival group photograph overlaid on the same view of Low Library."></div><figcaption><span>Same camera position in both views</span><span>Estimate</span></figcaption></figure>
+  <aside class="compare-side"><img src="assets/archive-1918.webp" loading="lazy" alt="Original archival group photograph of the Student Army Training Corps."><p class="object-caption">Student Army Training Corps</p><div class="switch" aria-label="Switch the campus view"><button type="button" data-view="archive" aria-pressed="true">Photograph</button><button type="button" data-view="model" aria-pressed="false">Look through</button></div><div class="workspace-actions"><a href="columbia-demo.html" data-enlarge-tour>Expand the album</a><button type="button" data-show-tour hidden>Return to the album</button></div></aside>
+ </div>
+ <details class="research read-only"><summary>What the alignment shows</summary><p>The columns and windows suggest an approximate camera position. In another archive photograph, the statue and its base did not line up with the model, so I left that camera unplaced. The first version of the album tested this interaction on a New York street.</p></details>
+ <template class="cue">1:25–2:01 · 在相册的 Ceremony &amp; training 系列选择合影，点 Look through，再看 Show 3D only。请观众盯住一根柱子。这个机位是估计值。</template>
+</section>
+<section id="for-later" data-reading-gallery="later" class="scene chapter future" aria-labelledby="later-title">
+ <div class="future-title"><p class="eyebrow">Columbia <span>/</span> A future memory</p><h2 id="later-title">A photograph<br><i>for later.</i></h2><p class="reading">The old photograph gives me someone else’s view of these steps. Mine could bring me back to where I stood, years from now. I have no photograph like this of my childhood home.</p></div>
+ <div class="date-pair"><figure data-motion="old-print"><img src="assets/archive-1918.webp" alt="Low Library in the archival photograph." loading="lazy"><figcaption>Then <span>Library of Congress</span></figcaption></figure><figure data-motion="new-print"><img src="assets/campus-2026.webp" alt="The same building from a more distant position, from the campus panorama." loading="lazy"><figcaption>Now <span>Campus panorama</span></figcaption></figure></div>
+ <template class="cue">2:01–2:37 · 今天的图来自校园实拍。两张照片同一栋楼、不同机位。转场：三岁时，我没有想到将来想回去看什么。</template>
+</section>
+</div></article>
+<article class="story-act" data-act="home" aria-label="The home I remember">
+ <div class="act-sticky"><div class="act-screen"></div></div>
+ <div class="act-pages">
+<section id="remember" class="scene chapter quote-scene" aria-labelledby="remember-title">
+ <div class="quote-top"><p class="eyebrow">The childhood home <span>/</span> Recollection</p><h2 id="remember-title">A home without a photograph.</h2></div>
+ <blockquote>“I don’t remember what the dining table looked like. <i>But I remember where it was.</i>”</blockquote>
+ <figure class="route-reveal"><div class="home-plan">
+  <img src="assets/childhood-floor-plan.svg" alt="Remembered floor plan. From the short entrance hall, the kitchen is directly right and the dining room ahead. The living room and parents’ bedroom share a balcony to the left. The dashed bathroom route turns left twice. The rear room and terrace are approximate.">
+  <svg class="home-plan-trace" viewBox="0 0 552 370" aria-hidden="true"><path data-plan-trace="ahead" pathLength="1" d="M387 329V180l-4.5 5 4.5-5 4.5 5"/><path data-plan-trace="left" pathLength="1" d="M387 241H178l6-4.5-6 4.5 6 4.5"/></svg>
+ </div></figure>
+ <div class="quote-base"><span>And I remember which way to turn.</span><p class="reading">From the door of our fifth-floor apartment in China, the dining room was straight ahead and the living room to the left. Those directions became the floor plan.</p></div>
+ <template class="cue">2:37–3:04 · 先让观众听到描述：有餐桌，外观想不起来；方向与空间关系记得很清楚。</template>
+</section>
+<section id="doorway" data-inline-workspace="Uncaptured · childhood home" data-reading-gallery="entrance" class="scene chapter editorial childhood" aria-labelledby="door-title">
+ <div class="prose"><p class="eyebrow">The childhood home <span>/</span> Uncaptured</p><h2 id="door-title">Through the<br><i>front door.</i></h2><p class="pull">The table was in the right place. The living room was too small.</p><p class="reading">I used Uncaptured to generate an entrance view from my description. When the room sizes looked wrong, I corrected the plan and generated views from several positions inside the apartment.</p>
+ </div>
+ <figure class="editorial-photo house-frame" data-motion="doorway"><img data-house-image="entry" src="assets/home-entry-draft.webp" alt="First generated entrance draft. The apartment looked too large and the living room too small."><img class="revised-entrance" src="assets/home-v4-entrance.webp" alt="Revised entrance image with a solid wall where the first image misplaced the bathroom door." hidden><figcaption><span data-house-caption="entry">First entrance candidate · living room too small</span></figcaption>
+ <div class="workspace-actions"><a href="uncaptured-case.html#image" data-enlarge-tour>Expand workspace</a><button type="button" data-entrance-proof hidden>First entrance</button><button type="button" data-revised-proof hidden>Revised entrance</button><button type="button" data-show-tour hidden>Open workspace</button></div></figure>
+ <details class="research read-only house-method"><summary>How the first entrance changed</summary><p>I remember the living room and my parents’ bedroom being the same size. To reach the bathroom I passed through the entry hall, turned left, took two steps and turned left again.</p><p>I corrected the plan and the misplaced bathroom door. A model generated from the single entrance view still added doors and stretched the hall. That led me to test the rooms from several viewpoints.</p><div class="housing-evidence"><figure><img src="assets/home-v4-entrance.webp" loading="lazy" alt="Revised generated entrance view. A solid wall replaces the former doorway immediately on the left."><figcaption>Earlier V4 · generated entrance candidate</figcaption></figure><figure><video controls playsinline muted preload="none" poster="assets/home-v4-origin.webp" src="assets/home-v4-inspection.mp4" aria-label="Twenty-second automated camera inspection of the version 4 draft"></video><figcaption>Earlier Marble V4 · 20-second camera inspection</figcaption></figure></div><p><a href="uncaptured-demo.html" data-open-case>View the prototype walkthrough</a></p></details>
+ <template class="cue">3:04–3:42 · 先指第一张入口图里过小的客厅。按 → 看修正图里封住的错门，再按 → 到 Uncaptured 工作区展示多视角输入。</template>
+</section>
+<section id="turn-left" data-reading-gallery="model" data-layout-validated="false" data-personal-memory-confirmed="false" class="scene chapter turn-chapter" aria-labelledby="turn-title">
+ <div class="section-head"><div><p class="eyebrow">The childhood home <span>/</span> Refined Atlas model</p><h2 id="turn-title">Turn <i>left.</i></h2></div><p class="reading">Eighteen generated views and their camera positions became a model I could move through. Turning from the sofa, I can see the doorway to the shared balcony again.</p></div>
+ <p class="act-hook">The model still blends the sofa with bedding from the next room. I’m still checking the layout against my memory.</p>
+ <div class="turn-grid" data-turn data-state="entry">
+  <figure class="house-switch" data-motion="turn-diagram">
+   <img class="angle-entry" data-house-image="entry" src="assets/atlas-refined-entry.webp" alt="Refined Atlas model seen from the entrance, looking toward the dining table.">
+   <img class="angle-left" data-house-image="left" src="assets/atlas-refined-partition.webp" alt="The frosted-glass partition divides the living room from the bedroom in the refined model.">
+   <img class="angle-living" src="assets/atlas-refined-living.webp" alt="From the living room, the opening to the shared balcony extends to the floor behind the sofa.">
+   <img class="angle-tub" src="assets/atlas-refined-tub.webp" alt="Actual model render of a wall-fitted tub. The viewer adjusts the tub color toward the remembered dark green.">
+   <video id="home-inspection" hidden controls muted playsinline preload="none" poster="assets/atlas-refined-entry.webp" data-recording="assets/atlas-refined-walk.mp4" aria-label="33-second automatic camera inspection of the refined Atlas model. Tub color adjusted in the viewer."></video>
+  </figure>
+  <aside>
+   <div class="switch" role="group" aria-label="Choose a recorded model viewpoint"><button type="button" data-angle="entry" aria-pressed="true">Entrance</button><button type="button" data-angle="left" aria-pressed="false">Partition</button><button type="button" data-angle="living" aria-pressed="false">Balcony</button><button type="button" data-angle="tub" aria-pressed="false">Bathtub</button></div>
+   <p class="object-caption" data-house-caption="left" aria-live="polite"><span class="schematic-caption">Actual 3D render · refined Atlas candidate</span><span class="inspection-caption">Refined model · 33-second camera recording</span><br>Tub color adjusted in the viewer. Layout unconfirmed.</p>
+   <button class="text-button inspection-toggle" type="button" aria-controls="home-inspection" aria-expanded="false">Inspect model</button>
+
+  
+  </aside>
+ </div>
+ <button class="act-watch" type="button" data-act-film="inspection"><span class="play-icon" aria-hidden="true"></span>Play the 33-second model inspection</button>
+
+ <details class="research read-only atlas-evidence"><summary>From generated views to a model</summary>
+  <p><a href="uncaptured-case.html#process" data-open-case>Explore the model history</a></p>
+  <p>The corrected plan fixed the camera positions. I kept fourteen views and regenerated four that showed the tub, which I remember being fitted against the wall. Here is the balcony doorway in two models seen from the same position.</p>
+  <figure><img loading="lazy" src="assets/atlas-input-dining.webp" alt="One of the generated input views looking along the dining table."><figcaption>Generated input view · dining room</figcaption></figure>
+  <div class="balcony-pair"><figure><img loading="lazy" src="assets/atlas-render-living.webp" alt="In the earlier draft the bottom of the balcony doorway breaks up into the wall."><figcaption>Earlier draft · broken doorway</figcaption></figure><figure><img loading="lazy" src="assets/atlas-refined-living.webp" alt="The same view in the refined model shows the balcony doorway continuing to the floor."><figcaption>Refined model · doorway reaches the floor</figcaption></figure></div>
+  <p>I checked the model from 22 viewpoints and seven stops on a camera route. The kitchen and exterior still blur in places. The viewer darkens the tub to the green I remember. The dimensions and routes are still unconfirmed.</p>
+ </details>
+ <template class="cue">3:42–4:25 · 用 → 从入口依次看磨砂隔断、阳台门洞和贴墙浴缸。再往后一张是 33 秒的模型路线实录。浴缸做过显示调色，沙发仍混入床品。4:25 进入相册。</template>
+</section>
+</div></article>
+<section id="again" class="scene chapter closing" aria-labelledby="again-title">
+ <p class="eyebrow">An open question</p><h2 id="again-title">Would I open it <i>again?</i></h2>
+ <div class="album"><figure data-motion="album-apartment"><img src="assets/apt-original.webp" loading="lazy" alt="New York apartment"><figcaption>A video I kept</figcaption></figure><figure data-motion="album-campus"><img src="assets/campus-2026.webp" loading="lazy" alt="Low Library today"><figcaption>A photograph for later</figcaption></figure><figure data-motion="album-home"><img data-house-image="entry" src="assets/atlas-refined-partition.webp" loading="lazy" alt="The remembered frosted partition as it appears in the refined Atlas candidate"><figcaption>A home I’m still revising</figcaption></figure></div>
+ <p class="closing-line">Would I make room in that same album for an image of the home I remember?</p><p class="reading">Next I want to ask someone to build a view of a place they remember, choose what to save, and come back later to see what they open.</p>
+ <template class="cue">4:25–5:00 · 三个条目合成相册。保留原视频、为以后留校园照片；会不会也愿意留下一张与 AI 一起生成的童年住房图？这是下一学期的问题。</template>
+</section>
+</main>
+<footer class="site-footer"><div><b>Memory Space</b></div><details><summary>Sources and credits</summary><p>The apartment photograph, videos and campus panorama are personal recordings. The archival photograph is <a href="https://www.loc.gov/pictures/item/2014707782/" target="_blank" rel="noopener">Student Army Training Corps, Bain News Service, Library of Congress</a>. The campus model and childhood floor plan were made for this project. The home imagery was generated in Uncaptured. The model footage uses an automated camera path and a display adjustment to the bathtub color. Typefaces are DM Sans and Instrument Serif, both under the SIL Open Font License.</p></details><a href="#first-apartment" data-jump="first-apartment">Back to the beginning</a></footer>
+<div class="present-controls" aria-label="Presentation controls"><button id="prev" type="button" aria-label="Previous scene">Previous</button><output class="indicator" aria-label="Scene">01 / 09</output><button id="next" type="button" aria-label="Next scene">Next</button><span></span><button id="notesToggle" type="button" aria-pressed="false">Notes</button><button id="exit" type="button">Exit</button></div>
+<div id="presentNotes" hidden></div>
+<dialog id="tour-dialog" aria-label="Expanded prototype walkthrough"><div class="tour-dialog-head"><h2>Prototype walkthrough</h2><button type="button">Return to presentation</button></div></dialog>
+
+</body></html>

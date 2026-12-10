@@ -114,7 +114,7 @@
         ], 710, 40);
         break;
       case 'turn-left':
-        // Return from the generated picture to the drawing, from the remembered left-hand side.
+        // Reveal the recorded route from the remembered left-hand side.
         animate(later.querySelector('.house-switch'), [
           { clipPath: 'inset(0 65% 0 0)', transform: 'translateX(-4%)' },
           { clipPath: 'inset(0)', transform: 'none' }

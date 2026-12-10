@@ -55,9 +55,7 @@
   .reader-gallery-surface > :is(img,video) {
     display:block;width:100%;height:100%;object-fit:contain;background:transparent;
   }
-  [data-gallery-panel="model"] .reader-gallery-surface > :is(img,video) {
-    position:absolute;inset:0;
-  }
+  .act-sticky[data-gallery-panel]:not(:has(.media-pagination)) > .reader-gallery-display {bottom:0}
   .reader-gallery-surface > .workspace-guide {position:absolute;inset:0}
   .reader-gallery-caption {
     padding:8px 10px 2px;margin:0;text-align:center;
@@ -89,12 +87,10 @@
   .media-page-buttons output {min-width:33px;text-align:center;font:540 12px/1.2 var(--sans);font-variant-numeric:tabular-nums}
   .media-pagination .gallery-detail {min-height:44px;border-radius:4px;text-underline-offset:3px}
   .media-pagination .gallery-detail:hover {text-decoration:underline}
-  html[data-act-reader] body:not(.is-presenting) #turn-left > .act-watch,
   html[data-act-reader] body:not(.is-presenting) [data-act="apartment"]:has([data-gallery-panel="cover"]) #play-original,
   html[data-act-reader] body:not(.is-presenting) #turn-left .turn-grid aside,
   html[data-act-reader] body:not(.is-presenting) #columbia-1918 .compare-side {display:none}
 }
-.is-presenting #turn-left .turn-grid aside > :is(.switch,.inspection-toggle) {display:none}
 .is-presenting #turn-left .turn-grid aside {text-align:center}
 .is-presenting #doorway .house-frame .workspace-actions {justify-content:center}
 .is-presenting #doorway .house-frame :is([data-show-tour],[data-entrance-proof],[data-revised-proof]) {display:none}

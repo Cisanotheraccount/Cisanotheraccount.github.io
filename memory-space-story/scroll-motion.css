@@ -162,10 +162,7 @@
   #again[data-album-state] .album figcaption {
     animation: read-album 320ms ease-out calc(var(--release) + 510ms) backwards;
   }
-  #again[data-album-state] .closing-line {
-    animation: read-album 440ms ease-out 690ms backwards;
-  }
-  #again[data-album-state="stacked"] :is(.album figure,.album figcaption,.closing-line) {
+  #again[data-album-state="stacked"] :is(.album figure,.album figcaption) {
     animation-play-state: paused;
   }
   @keyframes unfold-album {

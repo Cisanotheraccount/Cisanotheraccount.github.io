@@ -36,17 +36,6 @@
 body:not(.is-presenting) .route-reveal {width: min(78%, 340px);margin: 1rem 0}
 #demo-status {padding: 2px 18px 8px;color: var(--muted);font-size: 14px}
 
-.inspection-toggle, .inspection-caption {display: none}
-.is-presenting .inspection-toggle {display: inline-block}
-[data-inspecting] .inspection-caption {display: inline}
-[data-inspecting] .schematic-caption,
-[data-inspecting] .house-switch > img {display: none}
-.house-switch > video {object-fit: contain}
-@media (prefers-reduced-motion: no-preference) {
-  .is-presenting .house-switch > img {transition: transform .48s cubic-bezier(.22,1,.36,1), opacity .32s ease-out}
-  .is-presenting [data-state="entry"] .house-switch .angle-left {transform: translateX(-5%)}
-  .is-presenting [data-state="left"] .house-switch .angle-entry {transform: translateX(4%)}
-}
 .housing-evidence {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -57,15 +46,26 @@ body:not(.is-presenting) .route-reveal {width: min(78%, 340px);margin: 1rem 0}
 .housing-evidence figure {margin: 0}
 .housing-evidence video {width: 100%;height: auto}
 
-/* These positions refer to saved cameras in the same candidate. */
-.turn-grid[data-turn] .house-switch {aspect-ratio:16/9}
-.turn-grid[data-turn] .house-switch > img {opacity:0}
-.turn-grid[data-state="entry"] .house-switch .angle-entry,
-.turn-grid[data-state="left"] .house-switch .angle-left,
-.turn-grid[data-state="living"] .house-switch .angle-living,
-.turn-grid[data-state="tub"] .house-switch .angle-tub {opacity:1;transform:none}
-.turn-grid[data-turn] .house-switch > video {aspect-ratio:16/9;inset:0;width:100%;height:100%}
-.is-presenting .turn-grid[data-turn] .house-switch {width:min(100%,calc(var(--s)*63))}
+.turn-grid[data-turn] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: .5rem;
+}
+.turn-grid[data-turn] .house-switch {
+  width: 100%;
+  aspect-ratio: auto;
+}
+.turn-grid[data-turn] .house-switch > video {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.turn-grid[data-turn] figcaption {justify-content: center;text-align: center}
+.is-presenting .turn-grid[data-turn] .house-switch {width:min(100%,calc(var(--s)*61))}
+.turn-grid[data-turn] .live-tools:not([hidden]) {margin-top:0}
 .atlas-evidence figure {margin:1.1rem 0}
 .atlas-evidence img {display:block;width:100%;height:auto}
 @media (max-width:800px) and (orientation:portrait) {
@@ -77,6 +77,3 @@ body:not(.is-presenting) .route-reveal {width: min(78%, 340px);margin: 1rem 0}
   gap: 1rem;
 }
 .balcony-pair figure {margin: 0}
-
-.turn-grid .switch {max-width:100%;box-sizing:border-box}
-.turn-grid .switch button {padding-inline:clamp(6px,.6vw,11px)}

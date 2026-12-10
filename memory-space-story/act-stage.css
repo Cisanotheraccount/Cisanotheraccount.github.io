@@ -44,7 +44,6 @@
 .is-presenting #remember blockquote {font-size: calc(var(--s) * 5.25);margin-block: .27em .36em}
 .is-presenting #remember .route-reveal {width: 100%;max-width: none;margin: 0}
 .is-presenting #remember .home-plan-trace {max-height: none}
-[data-turn][data-state="left"] .angle-entry {opacity: 0}
 @media (prefers-reduced-motion: no-preference) {
   .is-presenting #remember.is-active [data-plan-trace] {
     animation: trace-home-path 1s cubic-bezier(.27,.58,.37,1) .7s both;

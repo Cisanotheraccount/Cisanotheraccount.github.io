@@ -37,56 +37,6 @@
     inspection.src = url;
     inspection.load();
   });
-  const turn = document.querySelector('[data-turn]');
-  const modelFilm = turn.querySelector('#home-inspection');
-  const inspectButton = turn.querySelector('.inspection-toggle');
-  let request = 0;
-
-  function showViews() {
-    ++request;
-    modelFilm.pause();
-    modelFilm.hidden = true;
-    turn.removeAttribute('data-inspecting');
-    inspectButton.textContent = inspectionLabel;
-    inspectButton.setAttribute('aria-expanded', 'false');
-  }
-
-  const inspectionLabel = inspectButton.textContent;
-  inspectButton.addEventListener('click', async () => {
-    if (!modelFilm.hidden) {
-      showViews();
-      return;
-    }
-    const pending = ++request;
-    turn.setAttribute('data-inspecting', '');
-    modelFilm.hidden = false;
-    inspectButton.textContent = 'Return to views';
-    inspectButton.setAttribute('aria-expanded', 'true');
-    const url = await seekableRecording(modelFilm.dataset.recording);
-    if (pending !== request || document.hidden) return;
-    if (modelFilm.getAttribute('src') !== url) modelFilm.src = url;
-    modelFilm.currentTime = 0;
-    modelFilm.play().catch(() => {}); // Native controls also support manual playback.
-  });
-
-  for (const button of turn.querySelectorAll('[data-angle]')) {
-    button.addEventListener('click', showViews);
-  }
-  turn.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !modelFilm.hidden && document.fullscreenElement !== modelFilm) {
-      event.preventDefault();
-      event.stopPropagation();
-      showViews();
-      inspectButton.focus({ preventScroll: true });
-    }
-  });
-  document.addEventListener('memoryscene', event => {
-    if (event.detail.id !== 'turn-left' || !event.detail.presenting) showViews();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) showViews();
-  });
-  window.addEventListener('pagehide', showViews);
   const chapters = document.getElementById('contents');
   chapters.addEventListener('click', event => {
     if (event.target.closest('a')) chapters.open = false;

@@ -8,20 +8,20 @@
 <title>Memory Space</title>
 <link rel="icon" href="assets/entry-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=85bb4284d4ef">
-<link rel="stylesheet" href="story-detail.css?v=0cc2b66f6e7b">
-<link rel="stylesheet" href="scroll-motion.css?v=2587f9d87cac">
-<link rel="stylesheet" href="act-reader.css?v=8e194af4e9e0">
-<link rel="stylesheet" href="act-stage.css?v=4c0a79a5910e">
+<link rel="stylesheet" href="story-detail.css?v=87a704dc51d0">
+<link rel="stylesheet" href="scroll-motion.css?v=a1d0a0ab59e6">
+<link rel="stylesheet" href="act-reader.css?v=360ee7822fcd">
+<link rel="stylesheet" href="act-stage.css?v=848b07ea333b">
 <link rel="stylesheet" href="deck-flow.css?v=fd8725c3ca43">
-<link rel="stylesheet" href="prototype-host.css?v=94e126699236">
+<link rel="stylesheet" href="prototype-host.css?v=b3ecaf19ba01">
 <link rel="stylesheet" href="present-media.css?v=f3cd9166c78a">
 <link rel="stylesheet" href="photo-wipe.css?v=8edc2af974ff">
 <script defer src="video-preload.js?v=cb2c1b9a6673"></script>
-<script defer src="act-stage.js?v=97ceadfa86ee"></script><script defer src="act-reader.js?v=a14a3175496c"></script>
-<script defer src="app.js?v=5420b6f00132"></script><script defer src="deck-flow.js?v=6cd65f1d846f"></script><script defer src="scroll-motion.js?v=644d9c4b79a1"></script><script defer src="integration.js?v=d10f2061aed6"></script>
+<script defer src="act-stage.js?v=00fe703ff399"></script><script defer src="act-reader.js?v=3a8ab1dc0630"></script>
+<script defer src="app.js?v=d5c719636a6d"></script><script defer src="deck-flow.js?v=522681b2f084"></script><script defer src="scroll-motion.js?v=644d9c4b79a1"></script><script defer src="integration.js?v=a2f5e2512aa8"></script>
 <script defer src="photo-wipe.js?v=680b1f4bc58f"></script>
-<script defer src="prototype-host.js?v=5b8bb5330429"></script>
-<script defer src="present-media.js?v=f864b03c4913"></script>
+<script defer src="prototype-host.js?v=64e41aaf2c0f"></script>
+<script defer src="present-media.js?v=51bedf335a07"></script>
 
 </head>
 <body>
@@ -116,25 +116,15 @@
   <p>I checked the model from 22 viewpoints and seven stops on a camera route. The kitchen and exterior still blur in places. The viewer darkens the tub to the green I remember. The dimensions and routes are still unconfirmed.</p>
  </details>
  </div>
- <div class="turn-grid" data-turn data-state="entry">
+ <div class="turn-grid" data-turn>
   <figure class="house-switch" data-motion="turn-diagram">
-   <img class="angle-entry" data-house-image="entry" src="assets/atlas-refined-entry.webp" alt="Refined Atlas model seen from the entrance, looking toward the dining table.">
-   <img class="angle-left" data-house-image="left" src="assets/atlas-refined-partition.webp" alt="The frosted-glass partition divides the living room from the bedroom in the refined model.">
-   <img class="angle-living" src="assets/atlas-refined-living.webp" alt="From the living room, the opening to the shared balcony extends to the floor behind the sofa.">
-   <img class="angle-tub" src="assets/atlas-refined-tub.webp" alt="Actual model render of a wall-fitted tub. The viewer adjusts the tub color toward the remembered dark green.">
-   <video id="home-inspection" hidden controls muted playsinline preload="none" poster="assets/atlas-refined-entry.webp" data-recording="assets/atlas-refined-walk.mp4" aria-label="33-second automatic camera inspection of the refined Atlas model. Tub color adjusted in the viewer."></video>
+   <video id="home-inspection" controls muted playsinline preload="none" poster="assets/atlas-refined-entry.webp" src="assets/atlas-refined-walk.mp4" data-recording="assets/atlas-refined-walk.mp4" data-autoplay aria-label="33-second automatic camera inspection of the refined Atlas model"></video>
+   <figcaption>Refined model · 33-second camera inspection · Tub color adjusted in the viewer. Layout unconfirmed.</figcaption>
   </figure>
-  <aside>
-   <div class="switch" role="group" aria-label="Choose a recorded model viewpoint"><button type="button" data-angle="entry" aria-pressed="true">Entrance</button><button type="button" data-angle="left" aria-pressed="false">Partition</button><button type="button" data-angle="living" aria-pressed="false">Balcony</button><button type="button" data-angle="tub" aria-pressed="false">Bathtub</button></div>
-   <p class="object-caption" data-house-caption="left" aria-live="polite"><span class="schematic-caption">Actual 3D render · refined Atlas candidate</span><span class="inspection-caption">Refined model · 33-second camera recording</span><br>Tub color adjusted in the viewer. Layout unconfirmed.</p>
-   <button class="text-button inspection-toggle" type="button" aria-controls="home-inspection" aria-expanded="false">Inspect model</button>
 
-  
-  </aside>
  </div>
- <button class="act-watch" type="button" data-act-film="inspection"><span class="play-icon" aria-hidden="true"></span>Play the 33-second model inspection</button>
 
- <template class="cue">3:42–4:25 · 用 → 从入口依次看磨砂隔断、阳台门洞和贴墙浴缸。再往后一张是 33 秒的模型路线实录。浴缸做过显示调色，沙发仍混入床品。4:25 进入相册。</template>
+ <template class="cue">3:42–4:25 · 随 33 秒模型实录看入口、浴缸、客厅和隔断。浴缸做过显示调色，沙发仍混入床品。按 → 进入相册。</template>
 </section>
 </div></article>
 <section id="again" class="scene chapter closing" aria-labelledby="again-title">
@@ -144,7 +134,6 @@
   <figure><img src="assets/campus-2026.webp" loading="lazy" alt="Low Library today"><figcaption>A photograph for later</figcaption></figure>
   <figure><img data-house-image="entry" src="assets/atlas-refined-partition.webp" loading="lazy" alt="The remembered frosted partition as it appears in the refined Atlas candidate"><figcaption>A home I’m still revising</figcaption></figure>
  </div>
- <p class="closing-line">Would I make room in that same album for an image of the home I remember?</p><p class="reading">Next I want to ask someone to build a view of a place they remember, choose what to save, and come back later to see what they open.</p>
  <template class="cue">4:25–5:00 · 三个条目合成相册。保留原视频、为以后留校园照片；会不会也愿意留下一张与 AI 一起生成的童年住房图？这是下一学期的问题。</template>
 </section>
 </main>

@@ -183,58 +183,37 @@
     return {plan, ahead: plan.querySelector('[data-plan-trace="ahead"]'), left: plan.querySelector('[data-plan-trace="left"]')};
   }
 
-  function childhood(picture, caption, clips) {
-    const observed = recordedPlane(picture, clips, 'atlas-refined-walk.mp4', 'atlas-refined-entry.webp');
+  function childhood(picture, caption) {
     const revised = imagePlane(picture, 'atlas-input-entry.webp');
     const draft = imagePlane(picture, 'home-entry-draft.webp');
     // Load the first entrance image as soon as the chapter itself enters the viewport.
     draft.loading = 'eager';
     const drawing = routeDrawing(picture);
-    const viewpoints = [
-      {key: 'entry', node: imagePlane(picture, 'atlas-refined-entry.webp'), caption: 'Refined Atlas model · front entrance'},
-      {key: 'living', node: imagePlane(picture, 'atlas-refined-living.webp'), caption: 'Refined Atlas model · balcony opening from the living room'},
-      {key: 'left', node: imagePlane(picture, 'atlas-refined-partition.webp'), caption: 'Refined Atlas model · frosted-glass partition'},
-      {key: 'tub', node: imagePlane(picture, 'atlas-refined-tub.webp'), caption: 'Refined Atlas model · wall-fitted tub · dark green adjusted in the viewer'}
-    ];
     const shots = [
       {until: .315, rest: .18, caption: 'Floor plan from memory · approximate dimensions'},
       {until: .665, rest: .5, caption: 'First entrance candidate · room proportions under review'},
-      {until: .79, rest: .735, caption: 'One of 18 generated views used in the Atlas model'},
-      {until: .915, rest: .845, caption: 'Refined Atlas model · balcony opening from the living room'},
-      {until: Infinity, rest: 1, caption: 'Refined Atlas model · camera inspection · tub color adjusted · layout unverified'}
+      {until: Infinity, rest: .735, caption: 'One of 18 generated views used in the Atlas model'}
     ];
-    return (progress, manual, weight) => {
+    return progress => {
       const shot = shots.find(frame => progress < frame.until);
       const p = reducedMotion.matches ? shot.rest : progress;
       // Finish the route on a stationary plan. Leave the full entrance photograph
       // at rest on both sides of its text anchor, halfway through the chapter.
       const enter = ease(.25, .38, p);
       const correction = ease(.62, .71, p);
-      const livingAppears = ease(.76, .82, p);
-      const inspection = ease(.87, .96, p);
       pose(drawing.plan, {
         x: -65 * enter, scale: 1 - .16 * enter,
-        alpha: (1 - enter) * (1 - weight)
+        alpha: 1 - enter
       });
       drawing.ahead.style.strokeDashoffset = reducedMotion.matches ? 0 : (1 - mix(.15, 1, ease(0, .065, p))).toFixed(3);
       drawing.left.style.strokeDashoffset = reducedMotion.matches ? 0 : (1 - ease(.065, .14, p)).toFixed(3);
       pose(draft, {
         x: 33 * (1 - enter), scale: mix(.68, 1, enter), angle: 3 * (1 - enter),
-        alpha: enter * (1 - correction) * (1 - weight)
+        alpha: enter * (1 - correction)
       });
       inset(draft, 0, 100 * correction);
-      pose(revised, {x: -31 * livingAppears, scale: 1 - .28 * livingAppears,
-        alpha: ease(.62, .67, p) * (1 - livingAppears) * (1 - weight)});
-      observed.playWhen(p >= .87 && !manual);
-      pose(observed.node, {x: 29 * (1 - inspection), scale: mix(.76, 1, inspection),
-        alpha: inspection * (1 - weight)});
-      for (const view of viewpoints) {
-        const onScroll = view.key === 'living' ? livingAppears * (1 - inspection) : 0;
-        pose(view.node, {x: view.key === 'living' ? 21 * (1 - livingAppears - inspection) * (1 - weight) : 0,
-          alpha: onScroll * (1 - weight) + (manual === view.key ? weight : 0)});
-      }
-      const selected = viewpoints.find(view => view.key === manual);
-      label(caption, selected && weight > .5 ? selected.caption : shot.caption);
+      pose(revised, {alpha: ease(.62, .67, p)});
+      label(caption, shot.caption);
     };
   }
 
@@ -255,16 +234,16 @@
     tableau.append(picture, caption);
     screen.append(tableau);
     const clips = [];
-    const controls = [...act.querySelectorAll('[data-view], [data-angle]')];
+    const controls = [...act.querySelectorAll('[data-view]')];
     const state = {tableau, clips, controls, render: makeScene(picture, caption, clips), p: 0, manual: null, anchor: 0};
     state.choose = event => {
       if (document.hidden || document.body.classList.contains('is-presenting')) return;
-      const control = event.target.closest('[data-view], [data-angle]');
+      const control = event.target.closest('[data-view]');
       if (!control) return;
       clearTimeout(state.choiceTimer);
       tableau.classList.add('is-choosing');
       state.choiceTimer = setTimeout(() => tableau.classList.remove('is-choosing'), 520);
-      state.manual = control.dataset.view || control.dataset.angle;
+      state.manual = control.dataset.view;
       state.anchor = state.p;
       render(act, state.p);
     };
@@ -281,7 +260,7 @@
     if (!weight) state.manual = null;
     state.render(state.p, state.manual, weight);
     for (const control of state.controls) {
-      const pressed = String((control.dataset.view || control.dataset.angle) === state.manual);
+      const pressed = String((control.dataset.view) === state.manual);
       if (control.getAttribute('aria-pressed') !== pressed) control.setAttribute('aria-pressed', pressed);
     }
   }

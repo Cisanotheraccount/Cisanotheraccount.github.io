@@ -10,13 +10,10 @@
     beyond: ['Apartment walkthrough', 'Headset recording'],
     'for-later': ['Archival photograph', 'Current photograph'],
     remember: ['Spoken memory', 'Remembered plan'],
-    doorway: ['First entrance', 'Revised entrance', 'Workspace'],
-    'turn-left': ['Entrance', 'Partition', 'Balcony', 'Bathtub', 'Camera recording']
+    doorway: ['First entrance', 'Revised entrance', 'Workspace']
   };
-  const angles = ['entry', 'left', 'living', 'tub'];
   const coverFilm = document.getElementById('original-film');
   const playCover = document.getElementById('play-original');
-  const turn = document.querySelector('[data-turn]');
   const beyondFilms = [...document.querySelectorAll('#beyond > .wide-film video')];
   let filmSelection = 0;
   let scene = null;
@@ -111,10 +108,6 @@
         ? 'Revised entrance candidate · solid wall beside the front door' : 'First entrance candidate · living room too small';
       scene.querySelector(choices[view])?.click();
     }
-    if (scene.id === 'turn-left') {
-      if (view < angles.length) turn.querySelector('[data-angle="' + angles[view] + '"]')?.click();
-      else if (!turn.hasAttribute('data-inspecting')) turn.querySelector('.inspection-toggle')?.click();
-    }
     updateControls();
   }
 
@@ -166,12 +159,6 @@
     else return;
     updateControls();
   });
-  if (turn) new MutationObserver(() => {
-    if (scene?.id !== 'turn-left') return;
-    const at = turn.hasAttribute('data-inspecting') ? angles.length : angles.indexOf(turn.dataset.state);
-    if (at >= 0 && view !== at) { view = at; updateControls(); }
-  }).observe(turn, {attributes: true, attributeFilter: ['data-state', 'data-inspecting']});
-
   // Hold the natural last frame until the speaker advances. Replay remains a native control.
   coverFilm?.addEventListener('ended', () => {
     if (scene?.id !== 'first-apartment' || view !== 1) return;

@@ -31,7 +31,7 @@
     return parseFloat(getComputedStyle(scene).scrollMarginTop) || headerHeight + 8;
   }
   function readingSpan(scene) {
-    const pinnedTitle = scene.querySelector('.future-title, .model-reading');
+    const pinnedTitle = scene.querySelector('.future-title');
     return Math.max(1, scene.offsetHeight - (pinnedTitle?.offsetHeight || 0));
   }
   function readingStart(scene) {
@@ -110,7 +110,7 @@
     if (chapter.mounted) return;
     stage.mount(chapter.act);
     chapter.mounted = true;
-    if (chapter.act.dataset.act === 'columbia') return;
+    if (chapter.act.dataset.act !== 'apartment') return;
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'clip-toggle';
@@ -166,10 +166,6 @@
         const fraction = (scrollY - readingStart(readingScene)) / readingSpan(readingScene);
         window.MemoryReadingGallery?.photoProgress(Math.max(0, Math.min(1, fraction)));
       }
-      if (visible && chapter === home && readingScene?.dataset.readingGallery === 'model') {
-        const progress = (scrollY - readingStart(readingScene)) / readingSpan(readingScene);
-        window.MemoryReadingGallery?.modelProgress(Math.max(0, Math.min(1, progress)));
-      }
       updateToggle(chapter);
     }
   }
@@ -179,8 +175,7 @@
 
   const films = {
     original: ['assets/apt-original.mp4', 'assets/apt-original-frame.webp', 'Six-second apartment recording'],
-    vision: ['assets/apartment-process.mp4', 'assets/apartment-process-poster.webp', 'Nighttime Workspace · apartment walkthrough'],
-    inspection: ['assets/atlas-refined-walk.mp4', 'assets/atlas-refined-entry.webp', 'Refined Atlas model · camera inspection · tub color adjusted · layout unverified']
+    vision: ['assets/apartment-process.mp4', 'assets/apartment-process-poster.webp', 'Nighttime Workspace · apartment walkthrough']
   };
   function closeFilm(restoreFocus = false) {
     if (!activeFilm) return;
@@ -254,13 +249,7 @@
     window.scrollTo({top, behavior: instant || reduced.matches ? 'instant' : 'smooth'});
     schedule();
   }
-  function scrollToModelView(fraction) {
-    const scene = home.beats.at(-1);
-    const top = readingStart(scene) + fraction * readingSpan(scene);
-    window.scrollTo({top, behavior: reduced.matches ? 'instant' : 'smooth'});
-    schedule();
-  }
-  window.MemoryActReader = {index, scrollTo: scrollToBeat, scrollToPhoto, scrollToModelView};
+  window.MemoryActReader = {index, scrollTo: scrollToBeat, scrollToPhoto};
   root.dataset.actReader = 'ready';
   measureHeader();
   window.addEventListener('scroll', schedule, {passive: true});

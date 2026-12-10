@@ -98,7 +98,7 @@
           continue;
         }
         if (!presenting && window.MemoryActReader) {
-          if (video.closest('.wide-film')) video.pause();
+          if (video.closest('.wide-film, .house-switch')) video.pause();
           continue;
         }
         // The presenter selects and prepares only the active Beyond the frame clip.
@@ -108,13 +108,21 @@
           video.pause();
           continue;
         }
-        video.muted = true;
-        video.play().then(() => {
-          if (revision !== mediaRevision && (!presenting || !scenes[index].contains(video))) video.pause();
-        }).catch(() => {
-          // The poster and native play button remain available when autoplay is blocked.
-        });
+        void playSceneFilm(video, revision);
       }
+    }
+
+    async function playSceneFilm(video, revision) {
+      const recording = video.dataset.recording;
+      if (recording) {
+        const url = await window.MemoryVideoPreload.forPlayback(recording);
+        if (revision !== mediaRevision || !presenting) return;
+        if (url !== recording && video.getAttribute('src') !== url) video.src = url;
+      }
+      if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      video.muted = true;
+      video.currentTime = 0;
+      video.play().catch(() => {}); // Native controls also allow manual playback.
     }
 
     function preloadNearbyFilms() {
@@ -173,9 +181,9 @@
       const target = index < 0 ? 0 : index;
       presenting = true;
       body.classList.add('is-presenting');
-      for (const control of document.querySelectorAll('[data-view], [data-angle]')) {
+      for (const control of document.querySelectorAll('[data-view]')) {
         const choice = control.closest('[data-state]');
-        control.setAttribute('aria-pressed', String(choice?.dataset.state === (control.dataset.view || control.dataset.angle)));
+        control.setAttribute('aria-pressed', String(choice?.dataset.state === control.dataset.view));
       }
       selectScene(target, true);
       if (requestFullscreen) {
@@ -241,24 +249,21 @@
       });
     }
 
-    function bindChoice(container, key, fallback) {
-      const buttons = [...container.querySelectorAll('button[data-' + key + ']')];
-      if (!buttons.length) return;
+    for (const container of document.querySelectorAll('[data-compare]')) {
+      const buttons = [...container.querySelectorAll('button[data-view]')];
+      if (!buttons.length) continue;
       function choose(value) {
         container.dataset.state = value;
         for (const button of buttons) {
-          const option = button.dataset[key];
-          button.setAttribute('aria-pressed', String(option === value));
-          const image = container.querySelector((key === 'view' ? '.compare-' : '.angle-') + option);
-          image?.setAttribute('aria-hidden', String(option !== value));
+          const selected = button.dataset.view === value;
+          button.setAttribute('aria-pressed', String(selected));
+          container.querySelector('.compare-' + button.dataset.view)?.setAttribute('aria-hidden', String(!selected));
         }
       }
-      const initial = container.dataset.state || buttons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset[key];
-      choose(buttons.some(b => b.dataset[key] === initial) ? initial : fallback);
-      for (const button of buttons) button.addEventListener('click', () => choose(button.dataset[key]));
+      const initial = container.dataset.state || buttons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.view;
+      choose(buttons.some(b => b.dataset.view === initial) ? initial : 'archive');
+      for (const button of buttons) button.addEventListener('click', () => choose(button.dataset.view));
     }
-    document.querySelectorAll('[data-compare]').forEach(el => bindChoice(el, 'view', 'archive'));
-    document.querySelectorAll('[data-turn]').forEach(el => bindChoice(el, 'angle', 'entry'));
 
     window.addEventListener('hashchange', () => {
       const target = location.hash ? indexOfHash(location.hash) : 0;

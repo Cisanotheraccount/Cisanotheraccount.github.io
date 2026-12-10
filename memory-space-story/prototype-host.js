@@ -13,7 +13,7 @@
   let current, frame, openedCase, returnFocus, expanded = false;
   const galleries = {
     beyond: [
-      ['#beyond-simulator', 'Apartment playback · Build 28 simulator · 12 sec'],
+      ['#beyond-apartment', 'Nighttime Workspace · apartment walkthrough · 10 sec'],
       ['#beyond-headset', 'Opening Memory Space on Vision Pro · headset recording · 59 sec']
     ],
     cover: [

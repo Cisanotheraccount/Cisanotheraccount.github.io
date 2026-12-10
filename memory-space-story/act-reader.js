@@ -176,7 +176,7 @@
 
   const films = {
     original: ['assets/apt-original.mp4', 'assets/apt-original-frame.webp', 'Six-second apartment recording'],
-    vision: ['assets/apt-build28.mp4', 'assets/apt-build28-poster.webp', 'Vision Pro · Build 28 simulator recording'],
+    vision: ['assets/apartment-process.mp4', 'assets/apartment-process-poster.webp', 'Nighttime Workspace · apartment walkthrough'],
     inspection: ['assets/atlas-refined-walk.mp4', 'assets/atlas-refined-entry.webp', 'Refined Atlas model · camera inspection · tub color adjusted · layout unverified']
   };
   function closeFilm(restoreFocus = false) {

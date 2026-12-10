@@ -114,7 +114,7 @@
   }
 
   function apartment(picture, caption, clips) {
-    const room = recordedPlane(picture, clips, 'apt-build28.mp4', 'apt-build28-poster.webp');
+    const room = recordedPlane(picture, clips, 'apartment-process.mp4', 'apartment-process-poster.webp');
     const photo = imagePlane(picture, 'apt-original.webp', true);
     const frame = recordedPlane(picture, clips, 'apt-original.mp4', 'apt-original-frame.webp', true);
     return progress => {
@@ -138,7 +138,7 @@
       });
       label(caption, progress < .20 ? 'Original photograph · New York apartment'
         : progress < .53 ? 'Original photograph / six-second recording'
-        : 'Film inside the generated room · Vision Pro, Build 28 Simulator');
+        : 'Inside Nighttime Workspace · apartment walkthrough');
     };
   }
 

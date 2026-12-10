@@ -7,7 +7,7 @@
 
   const views = {
     'first-apartment': ['Photograph', 'Original film'],
-    beyond: ['Simulator clip', 'Headset recording'],
+    beyond: ['Apartment walkthrough', 'Headset recording'],
     'for-later': ['Archival photograph', 'Current photograph'],
     remember: ['Spoken memory', 'Remembered plan'],
     doorway: ['First entrance', 'Revised entrance', 'Workspace'],
@@ -18,6 +18,7 @@
   const playCover = document.getElementById('play-original');
   const turn = document.querySelector('[data-turn]');
   const beyondFilms = [...document.querySelectorAll('#beyond > .wide-film video')];
+  let filmSelection = 0;
   let scene = null;
   let view = 0;
   let steppingBack = false;
@@ -58,22 +59,31 @@
     }
   }
 
+  async function selectBeyondFilm(index, withinScene) {
+    const selection = ++filmSelection;
+    const film = beyondFilms[index];
+    beyondFilms.forEach(other => {
+      other.closest('figure').hidden = other !== film;
+      other.pause();
+    });
+    const recording = film.dataset.recording;
+    const url = await (window.MemoryRecordingURL?.(recording) || recording);
+    if (selection !== filmSelection || scene?.id !== 'beyond' || view !== index) return;
+    // A range-capable host streams the existing source. A full-file response
+    // needs the same seekable blob used by the reading gallery.
+    if (url !== recording && film.getAttribute('src') !== url) film.src = url;
+    film.currentTime = 0;
+    if (!document.hidden && (withinScene || !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      film.play().catch(() => {});
+    }
+  }
+
   function showView(target, withinScene = false) {
     if (!scene) return;
     view = target;
     if (scene.id === 'for-later') scene.toggleAttribute('data-slide-photos', withinScene);
     if (scene.id === 'first-apartment') showCoverFilm(view === 1);
-    if (scene.id === 'beyond') {
-      beyondFilms.forEach((film, i) => {
-        film.closest('figure').hidden = i !== view;
-        if (i !== view || document.hidden || (!withinScene && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-          film.pause();
-          return;
-        }
-        film.currentTime = 0;
-        film.play().catch(() => {});
-      });
-    }
+    if (scene.id === 'beyond') void selectBeyondFilm(view, withinScene);
     if (scene.id === 'doorway') {
       const choices = ['[data-entrance-proof]', '[data-revised-proof]', '[data-show-tour]'];
       const revised = scene.querySelector('.revised-entrance');

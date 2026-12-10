@@ -101,6 +101,8 @@
           if (video.closest('.wide-film')) video.pause();
           continue;
         }
+        // The presenter selects and prepares only the active Beyond the frame clip.
+        if (presenting && scene.id === 'beyond' && window.MemoryPresentMedia) continue;
         prepareVideo(video);
         if (!presenting || !video.hasAttribute('data-autoplay')) {
           video.pause();

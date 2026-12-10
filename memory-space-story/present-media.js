@@ -181,7 +181,7 @@
     }
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && scene?.id === 'beyond') beyondFilms.forEach(film => film.pause());
+    if (document.hidden) scene?.querySelectorAll('video').forEach(film => film.pause());
   });
   if (document.body.classList.contains('is-presenting')) select(document.querySelector('.scene.is-active'));
 })();

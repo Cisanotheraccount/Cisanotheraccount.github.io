@@ -8,7 +8,6 @@
   .image-stack { view-timeline-name: --columns; }
   .date-pair { view-timeline-name: --dates; }
   .route-reveal { view-timeline-name: --route; }
-  .album { view-timeline-name: --album; }
 
   /* Let the night field develop before the white captions reach the viewport. */
   body:not(.is-presenting) :is(.media-chapter, .museum) {
@@ -132,18 +131,50 @@
   }
   body:not(.is-presenting) [data-state="entry"] .angle-left { transform: translateX(-4%); }
 
-  [data-motion^="album-"] { --track: --album; transform-origin: 50% 95%; }
-  [data-motion="album-apartment"] {
-    --pose: translateY(26px) rotate(-2deg);
-    --end: cover 30%;
+  /* Start as one stack of prints. Keep the campus view in the middle while
+     the apartment and childhood home slide out to their own columns. */
+  #again .album {
+    --album-gap: clamp(9px, 1.8vw, 32px);
+    gap: var(--album-gap);
+    isolation: isolate;
   }
-  [data-motion="album-campus"] {
-    --pose: translateY(32px) rotate(.8deg);
-    --start: cover 5%; --end: cover 36%; --delay: 65ms;
+  #again .album figure {
+    position: relative;
+    --stack-x: 0px;
+    --stack-angle: -3deg;
+    --release: 170ms;
   }
-  [data-motion="album-home"] {
-    --pose: translateY(40px) rotate(2deg);
-    --start: cover 10%; --end: cover 42%; --delay: 130ms;
+  #again .album figure:first-child {
+    --stack-x: calc(100% + var(--album-gap));
+    --stack-angle: -5deg;
+    --release: 60ms;
+    z-index: 2;
+  }
+  #again .album figure:last-child {
+    --stack-x: calc(-100% - var(--album-gap));
+    --stack-angle: 4deg;
+    --release: 180ms;
+  }
+  #again .album figure:nth-child(2) {z-index: 1}
+  #again[data-album-state] .album figure {
+    animation: unfold-album 860ms cubic-bezier(.30,.02,.16,1) var(--release) backwards;
+  }
+  #again[data-album-state] .album figcaption {
+    animation: read-album 320ms ease-out calc(var(--release) + 510ms) backwards;
+  }
+  #again[data-album-state] .closing-line {
+    animation: read-album 440ms ease-out 690ms backwards;
+  }
+  #again[data-album-state="stacked"] :is(.album figure,.album figcaption,.closing-line) {
+    animation-play-state: paused;
+  }
+  @keyframes unfold-album {
+    from {transform: translate(var(--stack-x), 9%) rotate(var(--stack-angle)) scale(.84)}
+    to {transform: none}
+  }
+  @keyframes read-album {
+    from {opacity: 0;transform: translateY(.4em)}
+    to {opacity: 1;transform: none}
   }
 
   /* Controls always win over the editorial reveal. */

@@ -124,15 +124,6 @@
           { clipPath: 'inset(0)', transform: 'none' }
         ], 640);
         break;
-      case 'again':
-        // The three places gather into one album. The research question gets the final beat.
-        const cards = later.querySelectorAll('.album figure');
-        const poses = ['translate(-6%,12%) rotate(-2deg)', 'translateY(16%)', 'translate(6%,12%) rotate(2deg)'];
-        cards.forEach((card, i) => animate(card, [
-          { opacity: 0, transform: poses[i] }, { opacity: 1, transform: 'none' }
-        ], 585, 65 + i * 85));
-        arrive('.closing-line', 'translateY(13%)', 490, 260);
-        break;
     }
 
     // Only the heading's glyphs move; controls, evidence labels and projector notes stay anchored.

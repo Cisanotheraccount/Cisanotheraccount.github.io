@@ -32,6 +32,7 @@
     let requestedFullscreen = false;
     let scrollFrame = 0;
     let mediaRevision = 0;
+    let openingFragment = false;
 
     function indexOfHash(hash) {
       try {
@@ -241,7 +242,7 @@
       if (presenting || scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        if (!presenting) selectScene(readingIndex());
+        if (!presenting && !openingFragment) selectScene(readingIndex());
       });
     }
     window.addEventListener('scroll', followScroll, { passive: true });
@@ -270,12 +271,33 @@
       move(direction);
     });
 
+    function openReadingFragment(target) {
+      // Native anchor scrolling and font layout can both finish after the first jump.
+      // Keep the requested chapter until that first layout settles or the reader acts.
+      const controller = new AbortController();
+      function release() {
+        openingFragment = false;
+        controller.abort();
+      }
+      openingFragment = true;
+      for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click', 'hashchange', 'popstate', 'pagehide']) {
+        window.addEventListener(event, release, {capture: true, passive: true, signal: controller.signal});
+      }
+      jumpTo(target);
+      const shown = document.readyState === 'complete' ? Promise.resolve() :
+        new Promise(resolve => window.addEventListener('pageshow', resolve, {once: true}));
+      Promise.all([shown, document.fonts?.ready]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (controller.signal.aborted) return;
+        scrollToScene(target);
+        release();
+      })));
+    }
     const deepLink = indexOfHash(location.hash);
     if (params.get('present') === '1') {
       index = deepLink < 0 ? 0 : deepLink;
       enter(false);
     } else {
-      if (deepLink >= 0) jumpTo(deepLink);
+      if (deepLink >= 0) openReadingFragment(deepLink);
       else selectScene(readingIndex());
     }
   }

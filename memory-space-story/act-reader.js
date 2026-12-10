@@ -13,11 +13,12 @@
   if (!stage || chapters.length !== 3 || chapters.some(c => !c.link || !c.panel || !c.beats.length)) return;
   const home = chapters.find(chapter => chapter.act.dataset.act === 'home');
   const scenes = [...story.querySelectorAll('.scene[id]')];
-  const narrow = matchMedia('(max-width: 820px) and (min-height: 551px), (max-width: 550px) and (orientation: portrait)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let headerHeight = 0;
   let activeFilm = null;
   let scheduled = 0;
+  let readingWidth = innerWidth;
+  let readingPosition;
 
   function measureHeader() {
     const height = header.offsetHeight;
@@ -27,10 +28,42 @@
     }
   }
   function inset(scene) {
-    const chapter = chapters.find(c => c.act.contains(scene));
-    return headerHeight + (narrow.matches && chapter ? chapter.panel.offsetHeight : 0) + 8;
+    return parseFloat(getComputedStyle(scene).scrollMarginTop) || headerHeight + 8;
+  }
+  function readingSpan(scene) {
+    const pinnedTitle = scene.querySelector('.future-title');
+    return Math.max(1, scene.offsetHeight - (pinnedTitle?.offsetHeight || 0));
+  }
+  function readingStart(scene) {
+    return scene === scenes[0] ? 0 : scrollY + scene.getBoundingClientRect().top - inset(scene);
+  }
+  function selectionStart(scene) {
+    const offset = inset(scene);
+    return scrollY + scene.getBoundingClientRect().top - offset - (innerHeight - offset) * .34;
+  }
+  function rememberPosition(scene) {
+    readingPosition = {
+      scene,
+      fraction: (scrollY - readingStart(scene)) / readingSpan(scene),
+      atEnd: Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 1
+    };
+  }
+  function restoreAfterReflow() {
+    if (readingWidth === innerWidth) return;
+    readingWidth = innerWidth;
+    if (!readingPosition || document.body.classList.contains('is-presenting')) return;
+    measureHeader();
+    const {scene, fraction, atEnd} = readingPosition;
+    const pos = scenes.indexOf(scene);
+    let top = readingStart(scene) + fraction * readingSpan(scene);
+    // The phone and wide layouts use different text heights and reading markers.
+    // Stay within the same beat so its existing gallery or iframe remains mounted.
+    if (pos > 0) top = Math.max(top, selectionStart(scene) + 1);
+    if (pos < scenes.length - 1) top = Math.min(top, selectionStart(scenes[pos + 1]) - 1);
+    window.scrollTo({top: atEnd ? root.scrollHeight : Math.max(0, top), behavior: 'instant'});
   }
   function index() {
+    restoreAfterReflow();
     if (Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 1) return scenes.length - 1;
     let current = 0;
     for (let n = 1; n < scenes.length; n++) {
@@ -41,9 +74,10 @@
     return current;
   }
   function scrollToBeat(scene) {
+    readingWidth = innerWidth;
     measureHeader();
-    const top = scene === scenes[0] ? 0 : scrollY + scene.getBoundingClientRect().top - inset(scene);
-    window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
+    window.scrollTo({top: Math.max(0, readingStart(scene)), behavior: 'instant'});
+    rememberPosition(scene);
     schedule();
   }
   function chapterProgress({beats, laterCopy}) {
@@ -95,11 +129,13 @@
     scheduled = 0;
     const presenting = document.body.classList.contains('is-presenting');
     if (!presenting) measureHeader();
-    const active = scenes[index()]?.closest('.story-act');
+    const readingScene = presenting ? null : scenes[index()];
+    if (readingScene) rememberPosition(readingScene);
+    const active = readingScene?.closest('.story-act');
     const updates = chapters.map(chapter => {
       const bounds = chapter.act.getBoundingClientRect();
       const visible = !presenting && !document.hidden && bounds.bottom > headerHeight && bounds.top < innerHeight;
-      const covered = visible && narrow.matches
+      const covered = visible && getComputedStyle(chapter.act).display === 'block'
         ? Math.max(0, chapter.panel.getBoundingClientRect().bottom - chapter.pages.getBoundingClientRect().top) : 0;
       return {chapter, visible, covered, progress: visible ? chapterProgress(chapter) : 0};
     });

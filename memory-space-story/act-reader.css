@@ -5,6 +5,9 @@
 @media screen {
   html[data-act-reader] {
     --reader-header: 83px;
+    --reader-media-gap: 16px;
+    --reader-media-top: max(calc(var(--reader-header) + var(--reader-media-gap)), calc((100svh + var(--reader-header) - var(--act-panel)) / 2));
+    --reader-copy-top: calc(var(--reader-header) + 8px);
     --act-edge: clamp(26px, 4.8vw, 92px);
     --act-panel: clamp(300px, min(68svh, 43vw), 720px);
     --act-gap: clamp(24px, 4vw, 84px);
@@ -32,7 +35,7 @@
   }
   html[data-act-reader] body:not(.is-presenting) .act-sticky {
     display: block;grid-area: 1 / 2;position: sticky;align-self: start;
-    top: max(calc(var(--reader-header) + 14px), calc((100svh + var(--reader-header) - var(--act-panel)) / 2));
+    top: var(--reader-media-top);
     height: var(--act-panel);min-width: 0;
   }
   .act-screen {position: relative;width: 100%;height: 100%;overflow: hidden;isolation: isolate}
@@ -50,7 +53,6 @@
   }
   html[data-act-reader] body:not(.is-presenting) .act-pages > .scene::before {content: none}
   html[data-act-reader] body:not(.is-presenting) #for-later {
-    --later-top: calc(var(--reader-header) + 8px);
     --photo-travel: clamp(240px, 48svh, 540px);
     justify-content: flex-start;
     padding: 0;
@@ -58,12 +60,12 @@
   }
   html[data-act-reader] body:not(.is-presenting) #for-later .future-title {
     position: sticky;
-    top: var(--later-top);
+    top: var(--reader-copy-top);
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 100%;
-    min-height: calc(100svh - var(--later-top));
+    min-height: calc(100svh - var(--reader-copy-top));
     padding-block: 1rem;
   }
   html[data-act-reader] body:not(.is-presenting) #for-later::after {
@@ -147,15 +149,22 @@
   .is-presenting .act-sticky, .is-presenting .act-watch, .is-presenting .act-hook {display: none}
   html[data-act-reader] body:not(.is-presenting) .act-pages [data-motion] {animation: none}
 
-  @media (max-width: 820px) {
-    html[data-act-reader] {--act-edge: clamp(20px, 5vw, 36px);--act-panel: min(41svh, 340px)}
-    html[data-act-reader] #contents {display: block}
-    html[data-act-reader] .act-nav {display: none}
+  @media (max-width: 820px) and (min-height: 551px), (max-width: 1024px) and (orientation: portrait) {
+    html[data-act-reader] {
+      --act-edge: clamp(20px, 5vw, 44px);
+      --act-panel: min(37svh, 440px);
+      --reader-media-gap: clamp(14px, 2.4svh, 26px);
+      --reader-media-top: calc(var(--reader-header) + var(--reader-media-gap));
+      --reader-copy-top: calc(var(--reader-media-top) + var(--act-panel) + 8px);
+    }
     html[data-act-reader] body:not(.is-presenting) .story-act {display:block;padding: 0}
     html[data-act-reader] body:not(.is-presenting) .act-sticky {
-      top: var(--reader-header);z-index: 3;width: 100%;height: var(--act-panel);
+      z-index: 3;width: calc(100% - 2 * var(--reader-media-gap));margin-inline: auto;
     }
-    html[data-act-reader] body:not(.is-presenting) .act-pages {padding: 0 var(--act-edge)}
+    html[data-act-reader] body:not(.is-presenting) .act-pages {
+      padding: 0 var(--act-edge);
+      clip-path: inset(var(--covered-copy, 0px) 0 0);
+    }
     html[data-act-reader] body:not(.is-presenting) .act-pages > .scene {
       min-height: max(345px, calc(95svh - var(--act-panel) - var(--reader-header)));
       padding: clamp(28px, 5svh, 48px) 0;
@@ -171,8 +180,17 @@
     .reading-film footer {font-size: 12px}
   }
   @media (max-height: 550px) and (orientation: landscape) {
-    html[data-act-reader] {--act-panel: min(66svh, 320px)}
-    html[data-act-reader] body:not(.is-presenting) .act-sticky {top: var(--reader-header)}
+    html[data-act-reader] {
+      --act-panel: min(72svh, calc(100svh - var(--reader-header) - 2 * var(--reader-media-gap)), 360px);
+    }
+    html[data-act-reader] body:not(.is-presenting) .act-pages > .scene {
+      min-height: calc(100svh - var(--reader-header));
+      padding-block: clamp(20px, 6svh, 30px);
+    }
+    html[data-act-reader] body:not(.is-presenting) .act-pages .hero h1 {
+      font-size: clamp(48px, 13svh, 68px);
+    }
+    html[data-act-reader] body:not(.is-presenting) .act-pages h2 {font-size: clamp(35px, 10svh, 50px)}
   }
 }
 
@@ -181,8 +199,9 @@
 }
 
 @media screen {
-  html[data-act-reader] {scroll-padding-top: 0}
+  html[data-act-reader] {scroll-padding-top: 0;scroll-behavior: auto}
   html[data-act-reader] .scene {scroll-margin-top: calc(var(--reader-header) + 8px)}
+  html[data-act-reader] .act-pages .scene {scroll-margin-top: var(--reader-copy-top)}
   .clip-toggle {
     position: absolute;top: 12px;right: 12px;z-index: 2;
     border: 1px solid #ffffff75;border-radius: 20px;padding: 7px 12px;
@@ -198,24 +217,34 @@
   html[data-act-reader] .act-nav {display:flex;order:3;flex: 1 1 100%;justify-content: space-between;gap: 8px}
   html[data-act-reader] .act-nav a {font-size:clamp(12px,3.05vw,15px);padding-block:4px}
   html[data-act-reader] #contents {display: none}
-  html[data-act-reader] {--act-panel: min(37svh, 340px)}
-  html[data-act-reader] .act-pages .scene {scroll-margin-top: calc(var(--reader-header) + var(--act-panel) + 8px)}
+}
+@media screen and (max-width: 1024px) and (orientation: portrait), screen and (max-height: 550px) and (orientation: landscape) {
+  html[data-act-reader] .site-header {background: #e0dff4}
 }
 @media screen and (max-width: 820px) and (max-height: 550px) and (orientation: landscape) {
-  html[data-act-reader] {--act-panel: min(62svh, 280px)}
   html[data-act-reader] body:not(.is-presenting) .story-act {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:0 16px;gap:18px}
   html[data-act-reader] body:not(.is-presenting) .story-act[data-act="columbia"] {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   html[data-act-reader] body:not(.is-presenting) .act-pages {padding:0}
-  html[data-act-reader] body:not(.is-presenting) .act-pages .scene {min-height: min(110svh,450px);scroll-margin-top:calc(var(--reader-header) + 8px)}
+  html[data-act-reader] body:not(.is-presenting) .act-pages .scene {min-height: min(110svh,450px)}
 }
 
-/* The chapter itself supplies the background behind the sticky art.
-   On stacked layouts, reveal the copy only below the art and its caption. */
-@media screen and (max-width: 820px) and (min-height: 551px), screen and (max-width: 550px) and (orientation: portrait) {
-  html[data-act-reader] body:not(.is-presenting) #for-later {
-    --later-top: calc(var(--reader-header) + var(--act-panel) + 8px);
+/* On a rotated phone the chapter links fit on one row. Give its height back to the picture. */
+@media screen and (min-width: 550px) and (max-height: 550px) and (orientation: landscape) {
+  html[data-act-reader] .site-header {
+    --nav-gutter: clamp(16px, 3vw, 40px);
+    display: flex;flex-wrap: nowrap;gap: 12px;padding-block: 2px;
   }
-  html[data-act-reader] body:not(.is-presenting) .act-pages {
-    clip-path: inset(var(--covered-copy, 0px) 0 0);
+  html[data-act-reader] .wordmark {font-size: 20px;white-space: nowrap}
+  html[data-act-reader] .act-nav {
+    order: 0;flex: 0 1 auto;gap: clamp(12px, 2.7vw, 30px);
   }
+  html[data-act-reader] .act-nav a {display: flex;align-items: center;min-height: 44px;padding: 0;font-size: 13px}
+  html[data-act-reader] .act-nav a::after {bottom: 6px}
+  html[data-act-reader] .header-right {margin-left: 0;min-height: 44px}
+}
+@media screen and (min-width: 550px) and (max-width: 650px) and (max-height: 550px) and (orientation: landscape) {
+  html[data-act-reader] .wordmark {font-size: 18px}
+  html[data-act-reader] .wordmark .logo-dot {display: none}
+  html[data-act-reader] .act-nav {gap: 10px}
+  html[data-act-reader] .act-nav a {font-size: 12px;white-space: nowrap}
 }

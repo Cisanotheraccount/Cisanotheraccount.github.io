@@ -115,3 +115,12 @@
   .is-presenting #remember[data-present-view="1"] .route-reveal,
   .is-presenting #for-later[data-present-view] .date-pair figure {animation: none;transition: none}
 }
+
+@media (max-width:800px) and (max-height:540px) and (orientation:portrait) {
+  .is-presenting #doorway .house-frame:has(> .workspace-guide) {
+    flex:1 1 0;min-height:0;height:auto;max-height:260px;
+  }
+}
+@media (max-height:320px) and (orientation:landscape) {
+  .is-presenting #again .closing-line {margin-top:calc(var(--s) * 2)}
+}

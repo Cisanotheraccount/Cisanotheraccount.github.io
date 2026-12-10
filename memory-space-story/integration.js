@@ -12,6 +12,8 @@
     original.hidden = false;
     still.hidden = true;
     playOriginal.hidden = true;
+    const url = window.MemoryVideoPreload.forNativePlayback(original.dataset.recording);
+    if (url.startsWith('blob:') && original.getAttribute('src') !== url) original.src = url;
     original.currentTime = 0;
     original.play().catch(() => { original.controls = true; });
   });

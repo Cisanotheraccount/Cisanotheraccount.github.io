@@ -1,19 +1,5 @@
 (() => {
-  // Some static hosts return the entire movie for a byte range. A local media URL
-  // keeps the native scrubber usable on those hosts.
-  const recordingURLs = new Map();
-  function seekableRecording(source) {
-    if (!['http:', 'https:'].includes(location.protocol)) return Promise.resolve(source);
-    if (!recordingURLs.has(source)) {
-      const result = fetch(source, { headers: { Range: 'bytes=0-0' } }).then(async response => {
-        if (response.status === 200) return URL.createObjectURL(await response.blob());
-        await response.body?.cancel();
-        return source;
-      }).catch(() => source);
-      recordingURLs.set(source, result);
-    }
-    return recordingURLs.get(source);
-  }
+  const seekableRecording = source => window.MemoryVideoPreload.forPlayback(source);
   window.MemoryRecordingURL = seekableRecording;
 
   const mounted = new WeakMap();

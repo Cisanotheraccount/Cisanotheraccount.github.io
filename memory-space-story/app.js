@@ -117,6 +117,18 @@
       }
     }
 
+    function preloadNearbyFilms() {
+      const recordings = [];
+      for (const scene of scenes.slice(index, index + 3)) {
+        if (scene.dataset.tourRecording) recordings.push(scene.dataset.tourRecording);
+        for (const video of scene.querySelectorAll('video')) {
+          const src = video.dataset.recording || video.getAttribute('src');
+          if (src && !src.startsWith('blob:')) recordings.push(src);
+        }
+      }
+      window.MemoryVideoPreload.schedule(recordings);
+    }
+
     function selectScene(target, force = false) {
       if (target < 0 || target >= scenes.length || (!force && target === index)) return;
       index = target;
@@ -133,6 +145,7 @@
       syncNotes();
       recordLocation();
       syncMedia();
+      preloadNearbyFilms();
       document.dispatchEvent(new CustomEvent('memoryscene', {
         bubbles: true, detail: { id: active.id, index, presenting }
       }));
@@ -325,6 +338,7 @@
         release();
       })));
     }
+    window.addEventListener('pageshow', () => { if (index >= 0) preloadNearbyFilms(); });
     const deepLink = indexOfHash(location.hash);
     if (params.get('present') === '1') {
       index = deepLink < 0 ? 0 : deepLink;

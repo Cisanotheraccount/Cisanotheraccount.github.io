@@ -3,6 +3,7 @@
   function localOrigin(origin) {
     return origin === location.origin || (location.protocol === 'file:' && origin === 'null');
   }
+  const films = window.MemorySubpageVideo;
   const root = document.documentElement;
   const embedded = window.parent !== window;
   root.classList.toggle('embedded', embedded);
@@ -21,6 +22,17 @@
       slide.hidden = i !== index;
       if (slide.hidden) slide.querySelectorAll('video').forEach(video => video.pause());
     });
+    const nearby = [];
+    const order = [index + 1, index + 2, index - 1];
+    for (const step of order) {
+      for (const video of slides[step]?.querySelectorAll('video') || []) nearby.push(films.source(video));
+    }
+    for (const video of slides[index].querySelectorAll('video')) {
+      films.prepare(video);
+      // The visible film waits for the visitor to press its native Play button.
+      nearby.unshift(films.source(video));
+    }
+    window.MemoryVideoPreload?.schedule(nearby);
     buttons.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.tourSelect) === index)));
     notify('step', index);
   }

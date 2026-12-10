@@ -123,5 +123,9 @@
   });
   phase('recording', recordingText);
   if (video.error) endWalkthrough();
-  else if (!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+  else {
+    const autoplay = !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.MemorySubpageVideo.prepare(video, autoplay);
+    if (autoplay) video.play().catch(() => {});
+  }
 })();

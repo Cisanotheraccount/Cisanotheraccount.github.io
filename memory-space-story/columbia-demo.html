@@ -21,12 +21,14 @@ figcaption :is(a,button) {color:inherit;font:inherit}
 figcaption button {padding:3px 5px;border:0;background:transparent;text-decoration:underline;text-underline-offset:.2em}
 @media (prefers-reduced-motion:reduce) {.live-album-frame {transition:none}}
 </style>
-<script defer src="columbia-handoff.js?v=6e9399e80c05"></script>
+<script defer src="video-preload.js?v=cb2c1b9a6673"></script>
+  <script defer src="subpage-video.js?v=84cc22c406fa"></script>
+  <script defer src="columbia-handoff.js?v=8ebb645d7422"></script>
 </head>
 <body data-phase="recording">
 <figure>
   <div class="screen"><div class="picture">
-    <video controls muted playsinline preload="metadata" src="assets/columbia-portfolio-walk.mp4" poster="assets/columbia-portfolio-poster.webp" aria-label="Recorded demonstration of the Columbia spatial album"></video>
+    <video controls muted playsinline preload="none" src="assets/columbia-portfolio-walk.mp4" poster="assets/columbia-portfolio-poster.webp" aria-label="Recorded demonstration of the Columbia spatial album"></video>
     <img class="last-frame" src="assets/columbia-portfolio-last.jpg" alt="">
   </div></div>
   <figcaption>

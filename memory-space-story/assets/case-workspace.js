@@ -53,6 +53,37 @@
   const processRecord = find('#process');
   const draftEvidence = find('#draft-evidence');
   const draftFilm = find('#draft-film');
+  const media = window.MemorySubpageVideo;
+  const warmTargets = new Map([
+    [find('.atlas-evidence'), atlasFilm],
+    [draftEvidence, draftFilm],
+    [find('.step-nav'), film]
+  ]);
+  const nearby = new Set();
+  function warmUpcoming() {
+    const sources = [];
+    for (const [target, video] of warmTargets) {
+      if (!nearby.has(target) || target.closest('[hidden]')) continue;
+      if (video === draftFilm && !processRecord.open) continue;
+      if (video === film && (version !== 4 || !['scene', 'image', 'space'].includes(currentStep))) continue;
+      sources.push(media.source(video));
+    }
+    window.MemoryVideoPreload?.schedule(sources);
+  }
+  let viewportObserver;
+  function observeCase() {
+    if (!window.IntersectionObserver) return;
+    viewportObserver?.disconnect();
+    nearby.clear();
+    // IntersectionObserver percentage margins use width; use actual screen heights.
+    viewportObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) nearby.add(entry.target); else nearby.delete(entry.target);
+      }
+      warmUpcoming();
+    }, {rootMargin: innerHeight * 1.5 + 'px 0px'});
+    for (const target of warmTargets.keys()) viewportObserver.observe(target);
+  }
   const pause = () => {film.pause();atlasFilm.pause();draftFilm.pause()};
   let mode = 'input';
   let angle = 'entry';
@@ -89,6 +120,7 @@
     atlasFilm.hidden = !isFilm;
     if (isFilm) {
       caption.textContent = 'Refined model · Automated camera inspection, 33 seconds. The viewer darkens the tub. The kitchen remains blurred. The route has no collision check and I have yet to confirm the layout.';
+      media.prepare(atlasFilm, startPlayback);
       if (startPlayback) atlasFilm.play().catch(() => {});
       return;
     }
@@ -139,6 +171,8 @@
     if (step !== 'space') film.pause();
     currentStep = step;
     for (const pane of panels) pane.hidden = pane.dataset.view !== step;
+    if (step === 'space' && version === 4) media.prepare(film);
+    warmUpcoming();
     for (const tab of tabs) {
       const current = tab.dataset.step === step;
       tab.classList.toggle('active', current);
@@ -167,6 +201,8 @@
     find('#v4-space').hidden = version !== 4;
     find('#v2-space').hidden = version !== 2;
     if (version !== 4) film.pause();
+    else if (currentStep === 'space') media.prepare(film);
+    warmUpcoming();
   }
 
   function comparisonColumn(label, initial) {
@@ -223,6 +259,7 @@
   }
 
   document.addEventListener('click', event => {
+    if (event.target.closest('#draft-evidence > summary') && !draftEvidence.open) media.prepare(draftFilm);
     const link = event.target.closest('[data-study-link]');
     if (link && !event.shiftKey && !event.altKey && !event.metaKey && !event.ctrlKey) {
       event.preventDefault();
@@ -261,12 +298,17 @@
     parent.postMessage({channel: 'memory-space-tour', action: 'leave'}, target);
   });
   processRecord.addEventListener('toggle', () => {
+    warmUpcoming();
     if (!processRecord.open) {
       draftFilm.pause();
       if (location.hash === '#process') storeAtlasLocation();
     }
   });
-  draftEvidence.addEventListener('toggle', () => {if (!draftEvidence.open) draftFilm.pause()});
+  draftEvidence.addEventListener('toggle', () => {
+    if (draftEvidence.open) media.prepare(draftFilm);
+    else draftFilm.pause();
+    warmUpcoming();
+  });
   document.addEventListener('play', event => {
     if (!(event.target instanceof HTMLVideoElement)) return;
     for (const video of [film, atlasFilm, draftFilm]) {
@@ -282,4 +324,6 @@
   });
   renderVersion(version);
   locationView();
+  observeCase();
+  window.addEventListener('resize', observeCase);
 })();

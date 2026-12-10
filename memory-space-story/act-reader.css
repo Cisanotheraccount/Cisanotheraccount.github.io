@@ -1,5 +1,6 @@
 /* Each place owns one picture surface and a sequence of reading positions. */
 .story-act, .act-pages {display: contents}
+.model-reading {display: contents}
 .act-sticky, .act-nav, .act-watch, .act-hook {display: none}
 
 @media screen {
@@ -72,6 +73,27 @@
     content: "";
     flex: 0 0 var(--photo-travel);
   }
+  html[data-act-reader] body:not(.is-presenting) #turn-left {
+    padding: 0;
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  html[data-act-reader] body:not(.is-presenting) #turn-left > .model-reading {
+    position: sticky;
+    top: var(--reader-copy-top);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-height: calc(100svh - var(--reader-copy-top));
+    padding-block: 1rem;
+  }
+  /* Four scroll intervals connect the four saved views and the inspection film. */
+  html[data-act-reader] body:not(.is-presenting) #turn-left::after {
+    content: "";
+    flex: 0 0 clamp(760px, 152svh, 1760px);
+  }
+  html[data-act-reader] body:not(.is-presenting) #turn-left > .turn-grid {display: none}
   html[data-act-reader] body:not(.is-presenting) .act-pages .section-head {display: block;margin: 0}
   html[data-act-reader] body:not(.is-presenting) .act-pages h2 {
     font: 400 clamp(51px, 5vw, 85px)/.95 var(--serif);letter-spacing: -.045em;

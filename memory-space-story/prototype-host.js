@@ -43,6 +43,7 @@
     ]
   };
   let gallery = null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function updateGalleryControls() {
     const {items, index, counter, previous, next} = gallery;
     counter.value = (index + 1) + ' / ' + items.length;
@@ -104,7 +105,14 @@
     const icon = document.createElement('span');
     icon.setAttribute('aria-hidden', 'true');icon.className = direction < 0 ? 'back' : 'forward';
     button.append(icon);
-    button.addEventListener('click', () => setGalleryView(gallery.index + direction, true));
+    button.addEventListener('click', () => {
+      if (gallery.kind === 'model') {
+        const last = gallery.items.length - 1;
+        const target = Math.max(0, Math.min(last, (gallery.target ?? gallery.index) + direction));
+        gallery.target = target;
+        window.MemoryActReader.scrollToModelView(target / last);
+      } else setGalleryView(gallery.index + direction, true);
+    });
     return button;
   }
   function selectGallery(scene) {
@@ -131,9 +139,11 @@
     const pages = document.createElement('div');pages.className = 'media-page-buttons';
     pages.append(previous, counter, next);nav.append(pages);
     let action, trigger;
-    if (kind === 'entrance' || kind === 'campus') {
+    if (kind === 'campus') {
+      nav.append(scene.querySelector('.album-launch').cloneNode(true));
+    } else if (kind === 'entrance') {
       trigger = scene.querySelector('[data-enlarge-tour]');
-      action = kind === 'campus' ? 'Expand album' : 'Expand workspace';
+      action = 'Expand workspace';
     } else if (kind === 'model') {
       const local = document.body.classList.contains('is-classroom') && scene.querySelector('[data-prototype="housing-atlas"]');
       trigger = local;
@@ -152,9 +162,74 @@
     }
     panel.append(display,nav);panel.dataset.galleryPanel = kind;
     gallery = {kind, scene, items, panel, display, surface, caption, nav, counter, previous, next, index:0};
-    setGalleryView(0, false);
+    if (kind === 'model') {
+      // Keep the five media in place so the reader can reverse a transition mid-scroll.
+      for (const [selector] of items) {
+        const original = scene.querySelector(selector);
+        const media = original.cloneNode(false);
+        media.removeAttribute('id');
+        media.removeAttribute('class');
+        media.hidden = false;
+        if (media.tagName === 'VIDEO') {
+          media.removeAttribute('src');
+          media.preload = 'none';
+          media.muted = true;
+        }
+        surface.append(media);
+      }
+      display.hidden = false;
+      gallery.index = -1;
+      renderModelProgress(0);
+    } else setGalleryView(0, false);
+  }
+  function clearModelTarget() {
+    if (gallery?.kind === 'model') gallery.target = null;
+  }
+  for (const event of ['wheel', 'touchmove', 'scrollend']) {
+    document.addEventListener(event, clearModelTarget, {passive:true});
+  }
+  function renderModelProgress(progress) {
+    const g = gallery;
+    if (g?.kind !== 'model') return;
+    const last = g.items.length - 1;
+    const position = progress * last;
+    const index = Math.round(position);
+    const reduced = reducedMotion.matches;
+    if (g.target != null && Math.abs(position - g.target) < .01) g.target = null;
+    if (position === g.position && reduced === g.reduced) return;
+    g.position = position;
+    g.reduced = reduced;
+    const film = g.surface.lastElementChild;
+    if (index !== g.index) {
+      g.index = index;
+      updateGalleryControls();
+      g.caption.textContent = g.items[index][1];
+      if (index === last) {
+        const recording = film.dataset.recording;
+        Promise.resolve(window.MemoryRecordingURL?.(recording) || recording).then(url => {
+          if (gallery !== g || g.index !== last) return;
+          if (film.getAttribute('src') !== url) film.src = url;
+          if (!document.hidden && !reducedMotion.matches) film.play().catch(() => {});
+        });
+      } else film.pause();
+    }
+    // Hold each camera at rest, then glide across the middle of the interval.
+    const whole = Math.floor(position);
+    const t = Math.min(1, Math.max(0, (position - whole - .18) / .64));
+    const blend = reduced ? index : whole + t * t * (3 - 2 * t);
+    for (let i = 0; i <= last; i++) {
+      const media = g.surface.children[i];
+      const offset = i - blend;
+      const visible = Math.abs(offset) < 1;
+      media.style.visibility = visible ? 'visible' : 'hidden';
+      media.style.opacity = String(visible ? 1 - Math.abs(offset) : 0);
+      media.style.transform = visible && !reduced ? 'translateX(' + (offset * 9) + '%)' : 'none';
+      media.inert = i !== index;
+      media.setAttribute('aria-hidden', String(i !== index));
+    }
   }
   window.MemoryReadingGallery = {
+    modelProgress: renderModelProgress,
     photoProgress(p) {
       if (gallery?.kind !== 'later') return;
       const index = p >= .835 ? 1 : 0;
@@ -215,10 +290,9 @@
       current.scene.querySelector('[data-inline-album]')?.dataset.classroomUrl;
     if (!openedCase && current.scene.dataset.readingGallery === 'campus') {
       // The saved walkthrough already has native fullscreen and playback controls.
-      current.link.hidden = !albumUrl;
+      current.link.hidden = true;
       if (gallery?.kind === 'campus') {
         const workspace = gallery.items[gallery.index][0] === 'workspace';
-        gallery.nav.querySelector('.gallery-detail').hidden = !albumUrl || !workspace;
         if (workspace) gallery.caption.textContent = albumUrl ? 'Columbia · spatial album' : 'Columbia · recorded album walkthrough';
       }
       if (expanded && !albumUrl) dialog.querySelector('h2').textContent = 'Columbia · recorded album walkthrough';
@@ -273,6 +347,13 @@
     returnFocus?.focus({preventScroll:true});
   });
   for (const project of projects) {
+    const launch = project.scene.querySelector('.album-launch');
+    const classroomUrl = project.scene.querySelector('[data-inline-album]')?.dataset.classroomUrl;
+    if (launch && classroomUrl && document.body.classList.contains('is-classroom')) {
+      const standalone = new URL(classroomUrl);
+      standalone.searchParams.delete('classroom');
+      launch.href = standalone.href;
+    }
     project.link.addEventListener('click',e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();openGuide(project);

@@ -7,18 +7,18 @@
 <meta name="description" content="Three ways to revisit a place through recordings, archival photographs and recollection.">
 <title>Memory Space</title>
 <link rel="icon" href="assets/entry-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="story-detail.css">
-<link rel="stylesheet" href="scroll-motion.css">
-<link rel="stylesheet" href="act-reader.css">
-<link rel="stylesheet" href="act-stage.css">
-<link rel="stylesheet" href="deck-flow.css">
-<link rel="stylesheet" href="prototype-host.css">
-<link rel="stylesheet" href="present-media.css">
-<script defer src="act-stage.js"></script><script defer src="act-reader.js"></script>
-<script defer src="app.js"></script><script defer src="deck-flow.js"></script><script defer src="scroll-motion.js"></script><script defer src="integration.js"></script>
-<script defer src="prototype-host.js"></script>
-<script defer src="present-media.js"></script>
+<link rel="stylesheet" href="style.css?v=85bb4284d4ef">
+<link rel="stylesheet" href="story-detail.css?v=0cc2b66f6e7b">
+<link rel="stylesheet" href="scroll-motion.css?v=2587f9d87cac">
+<link rel="stylesheet" href="act-reader.css?v=8e194af4e9e0">
+<link rel="stylesheet" href="act-stage.css?v=4c0a79a5910e">
+<link rel="stylesheet" href="deck-flow.css?v=fd8725c3ca43">
+<link rel="stylesheet" href="prototype-host.css?v=a3b6d9c135be">
+<link rel="stylesheet" href="present-media.css?v=5a4d82ed0e4d">
+<script defer src="act-stage.js?v=5e5dab0cdc72"></script><script defer src="act-reader.js?v=edbab70bbe6d"></script>
+<script defer src="app.js?v=14dfa0807aba"></script><script defer src="deck-flow.js?v=68042e697df5"></script><script defer src="scroll-motion.js?v=644d9c4b79a1"></script><script defer src="integration.js?v=6944e282cd58"></script>
+<script defer src="prototype-host.js?v=2af5fec46f4a"></script>
+<script defer src="present-media.js?v=5f270bee9a6d"></script>
 
 </head>
 <body>
@@ -61,7 +61,7 @@
  <div class="section-head"><div><p class="eyebrow">Columbia <span>/</span> The spatial album</p><h2 id="archive-title">Columbia, <i>then.</i></h2></div><p class="reading">In the album, open the Student Army Training Corps photograph and choose <i>Look through</i>. The columns of Low Library help estimate where the photographer stood.</p></div>
  <div class="compare-layout" data-compare data-state="archive">
   <figure class="comparison"><div class="image-stack"><img class="compare-model" src="assets/campus-1918-model.webp" loading="lazy" alt="The model of Low Library from the saved approximate camera position."><img class="compare-archive" data-motion="register" src="assets/campus-1918-overlay.webp" loading="lazy" alt="The archival group photograph overlaid on the same view of Low Library."></div><figcaption><span>Same camera position in both views</span><span>Estimate</span></figcaption></figure>
-  <aside class="compare-side"><img src="assets/archive-1918.webp" loading="lazy" alt="Original archival group photograph of the Student Army Training Corps."><p class="object-caption">Student Army Training Corps</p><div class="switch" aria-label="Switch the campus view"><button type="button" data-view="archive" aria-pressed="true">Photograph</button><button type="button" data-view="model" aria-pressed="false">Look through</button></div><div class="workspace-actions"><a href="columbia-demo.html" data-enlarge-tour>Expand the album</a><button type="button" data-show-tour hidden>Return to the album</button></div></aside>
+  <aside class="compare-side"><img src="assets/archive-1918.webp" loading="lazy" alt="Original archival group photograph of the Student Army Training Corps."><p class="object-caption">Student Army Training Corps</p><div class="switch" aria-label="Switch the campus view"><button type="button" data-view="archive" aria-pressed="true">Photograph</button><button type="button" data-view="model" aria-pressed="false">Look through</button></div><div class="workspace-actions"><a class="album-launch" href="https://galaxci.com/memory-space-story/columbia-album/" target="_blank" rel="noopener" aria-label="Open spatial album in a new tab">Open spatial album <span aria-hidden="true">↗</span></a><a href="columbia-demo.html" data-enlarge-tour>Expand the album</a><button type="button" data-show-tour hidden>Return to the album</button></div></aside>
  </div>
  <details class="research read-only"><summary>What the alignment shows</summary><p>The columns and windows suggest an approximate camera position. In another archive photograph, the statue and its base did not line up with the model, so I left that camera unplaced. The first version of the album tested this interaction on a New York street.</p></details>
  <template class="cue">1:25–2:01 · 在相册的 Ceremony &amp; training 系列选择合影，点 Look through，再看 Show 3D only。请观众盯住一根柱子。这个机位是估计值。</template>
@@ -94,8 +94,17 @@
  <template class="cue">3:04–3:42 · 先指第一张入口图里过小的客厅。按 → 看修正图里封住的错门，再按 → 到 Uncaptured 工作区展示多视角输入。</template>
 </section>
 <section id="turn-left" data-reading-gallery="model" data-layout-validated="false" data-personal-memory-confirmed="false" class="scene chapter turn-chapter" aria-labelledby="turn-title">
+ <div class="model-reading">
  <div class="section-head"><div><p class="eyebrow">The childhood home <span>/</span> Refined Atlas model</p><h2 id="turn-title">Turn <i>left.</i></h2></div><p class="reading">Eighteen generated views and their camera positions became a model I could move through. Turning from the sofa, I can see the doorway to the shared balcony again.</p></div>
  <p class="act-hook">The model still blends the sofa with bedding from the next room. I’m still checking the layout against my memory.</p>
+ <details class="research read-only atlas-evidence"><summary>From generated views to a model</summary>
+  <p><a href="uncaptured-case.html#process" data-open-case>Explore the model history</a></p>
+  <p>The corrected plan fixed the camera positions. I kept fourteen views and regenerated four that showed the tub, which I remember being fitted against the wall. Here is the balcony doorway in two models seen from the same position.</p>
+  <figure><img loading="lazy" src="assets/atlas-input-dining.webp" alt="One of the generated input views looking along the dining table."><figcaption>Generated input view · dining room</figcaption></figure>
+  <div class="balcony-pair"><figure><img loading="lazy" src="assets/atlas-render-living.webp" alt="In the earlier draft the bottom of the balcony doorway breaks up into the wall."><figcaption>Earlier draft · broken doorway</figcaption></figure><figure><img loading="lazy" src="assets/atlas-refined-living.webp" alt="The same view in the refined model shows the balcony doorway continuing to the floor."><figcaption>Refined model · doorway reaches the floor</figcaption></figure></div>
+  <p>I checked the model from 22 viewpoints and seven stops on a camera route. The kitchen and exterior still blur in places. The viewer darkens the tub to the green I remember. The dimensions and routes are still unconfirmed.</p>
+ </details>
+ </div>
  <div class="turn-grid" data-turn data-state="entry">
   <figure class="house-switch" data-motion="turn-diagram">
    <img class="angle-entry" data-house-image="entry" src="assets/atlas-refined-entry.webp" alt="Refined Atlas model seen from the entrance, looking toward the dining table.">
@@ -114,13 +123,6 @@
  </div>
  <button class="act-watch" type="button" data-act-film="inspection"><span class="play-icon" aria-hidden="true"></span>Play the 33-second model inspection</button>
 
- <details class="research read-only atlas-evidence"><summary>From generated views to a model</summary>
-  <p><a href="uncaptured-case.html#process" data-open-case>Explore the model history</a></p>
-  <p>The corrected plan fixed the camera positions. I kept fourteen views and regenerated four that showed the tub, which I remember being fitted against the wall. Here is the balcony doorway in two models seen from the same position.</p>
-  <figure><img loading="lazy" src="assets/atlas-input-dining.webp" alt="One of the generated input views looking along the dining table."><figcaption>Generated input view · dining room</figcaption></figure>
-  <div class="balcony-pair"><figure><img loading="lazy" src="assets/atlas-render-living.webp" alt="In the earlier draft the bottom of the balcony doorway breaks up into the wall."><figcaption>Earlier draft · broken doorway</figcaption></figure><figure><img loading="lazy" src="assets/atlas-refined-living.webp" alt="The same view in the refined model shows the balcony doorway continuing to the floor."><figcaption>Refined model · doorway reaches the floor</figcaption></figure></div>
-  <p>I checked the model from 22 viewpoints and seven stops on a camera route. The kitchen and exterior still blur in places. The viewer darkens the tub to the green I remember. The dimensions and routes are still unconfirmed.</p>
- </details>
  <template class="cue">3:42–4:25 · 用 → 从入口依次看磨砂隔断、阳台门洞和贴墙浴缸。再往后一张是 33 秒的模型路线实录。浴缸做过显示调色，沙发仍混入床品。4:25 进入相册。</template>
 </section>
 </div></article>

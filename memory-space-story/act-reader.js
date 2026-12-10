@@ -31,7 +31,7 @@
     return parseFloat(getComputedStyle(scene).scrollMarginTop) || headerHeight + 8;
   }
   function readingSpan(scene) {
-    const pinnedTitle = scene.querySelector('.future-title');
+    const pinnedTitle = scene.querySelector('.future-title, .model-reading');
     return Math.max(1, scene.offsetHeight - (pinnedTitle?.offsetHeight || 0));
   }
   function readingStart(scene) {
@@ -163,6 +163,10 @@
         stage.render(chapter.act, pose);
       }
       if (visible && chapter.laterCopy) window.MemoryReadingGallery?.photoProgress(progress);
+      if (visible && chapter === home && readingScene?.dataset.readingGallery === 'model') {
+        const progress = (scrollY - readingStart(readingScene)) / readingSpan(readingScene);
+        window.MemoryReadingGallery?.modelProgress(Math.max(0, Math.min(1, progress)));
+      }
       updateToggle(chapter);
     }
   }
@@ -249,7 +253,13 @@
     window.scrollTo({top, behavior: reduced.matches ? 'instant' : 'smooth'});
     schedule();
   }
-  window.MemoryActReader = {index, scrollTo: scrollToBeat, scrollToPhoto};
+  function scrollToModelView(fraction) {
+    const scene = home.beats.at(-1);
+    const top = readingStart(scene) + fraction * readingSpan(scene);
+    window.scrollTo({top, behavior: reduced.matches ? 'instant' : 'smooth'});
+    schedule();
+  }
+  window.MemoryActReader = {index, scrollTo: scrollToBeat, scrollToPhoto, scrollToModelView};
   root.dataset.actReader = 'ready';
   measureHeader();
   window.addEventListener('scroll', schedule, {passive: true});

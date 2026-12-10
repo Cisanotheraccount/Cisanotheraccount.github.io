@@ -60,6 +60,9 @@
   .reader-gallery-surface > :is(img,video) {
     display:block;width:100%;height:100%;object-fit:contain;background:transparent;
   }
+  [data-gallery-panel="model"] .reader-gallery-surface > :is(img,video) {
+    position:absolute;inset:0;
+  }
   .reader-gallery-surface > .workspace-guide {position:absolute;inset:0}
   .reader-gallery-caption {
     padding:8px 10px 2px;margin:0;text-align:center;
@@ -110,4 +113,24 @@
 .is-presenting #doorway .house-frame > .workspace-guide {grid-area:1 / 1;min-height:0}
 .is-presenting #doorway .house-frame:has(> .workspace-guide) > .workspace-actions {
   display:flex;grid-area:2 / 1;justify-content:center;margin:4px 0;
+}
+
+/* Keep the live album beside the media controls, outside the video player. */
+.media-pagination .album-launch, .workspace-actions .album-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: 0 1em;
+  border-radius: 99px;
+  background: #f1ecff;
+  color: #262136;
+  font: 600 13px/1.25 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.album-launch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+@media (hover: hover) {
+  .media-pagination .album-launch:hover, .workspace-actions .album-launch:hover { background: #fff }
 }

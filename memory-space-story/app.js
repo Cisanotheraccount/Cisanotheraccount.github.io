@@ -189,6 +189,15 @@
       present?.focus({ preventScroll: true });
     }
 
+    // Opening the album can end native fullscreen in Safari. Keep the current slide
+    // available when the presenter returns from the new tab.
+    document.addEventListener('click', event => {
+      if (presenting && ownsFullscreen && event.target.closest?.('a.album-launch')) {
+        ownsFullscreen = false;
+        if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+      }
+    });
+
     document.addEventListener('fullscreenchange', () => {
       if (document.fullscreenElement === root && requestedFullscreen && presenting) ownsFullscreen = true;
       if (!document.fullscreenElement && ownsFullscreen) leave();

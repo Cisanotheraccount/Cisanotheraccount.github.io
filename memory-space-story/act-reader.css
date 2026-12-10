@@ -133,7 +133,12 @@
   html[data-act-reader] body:not(.is-presenting) .cover-index {display: none}
   html[data-act-reader] body:not(.is-presenting) .act-pages .housing-evidence,
   html[data-act-reader] body:not(.is-presenting) .act-pages .test-images {display: grid;grid-template-columns: 1fr}
-  html[data-act-reader] body:not(.is-presenting) #again {padding-top: clamp(64px, 11vw, 160px)}
+  html[data-act-reader] body:not(.is-presenting) #again {
+    min-height: calc(100svh - var(--reader-header));
+    scroll-margin-top: var(--reader-header);
+    align-content: center;
+    padding-block: clamp(40px, 8svh, 100px);
+  }
 
   .reading-film {
     position: absolute;inset: 0;z-index: 4;display: grid;

@@ -265,9 +265,10 @@
     document.addEventListener('keydown', startFromShortcut);
     // Key events stay inside the document that has focus, including an inline gallery.
     document.addEventListener('load', event => {
-      if (event.target.matches?.('iframe.workspace-guide')) {
-        event.target.contentDocument?.addEventListener('keydown', startFromShortcut);
-      }
+      const frame = event.target;
+      if (!frame.matches?.('iframe.workspace-guide') || location.protocol === 'file:' ||
+          new URL(frame.src, location.href).origin !== location.origin) return;
+      frame.contentDocument?.addEventListener('keydown', startFromShortcut);
     }, true);
     document.addEventListener('keydown', event => {
       if (!presenting || event.defaultPrevented || event.isComposing ||

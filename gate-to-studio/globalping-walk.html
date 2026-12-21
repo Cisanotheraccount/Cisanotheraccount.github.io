@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1723">
+  <link rel="icon" href="data:,">
+  <title>Walk the campus · Gate to Studio</title>
+  <style>:root {
+  --columbia-blue: #b9d9eb;
+  --glass-rim: rgb(231 248 255 / 56%);
+  --glass-light: linear-gradient(152deg, rgb(185 217 235 / 22%), rgb(185 217 235 / 14%)), linear-gradient(145deg, rgb(241 248 251 / 57%), rgb(220 237 245 / 45%));
+  --glass-ink: linear-gradient(152deg, rgb(185 217 235 / 17%), rgb(185 217 235 / 10%)), linear-gradient(148deg, rgb(20 40 56 / 65%), rgb(13 23 35 / 70%));
+  --glass-blur: blur(5px) saturate(1.13);
+  --atlas-night: #0d1723;
+  --atlas-text: #f1f5f9;
+  --atlas-secondary: #b3c2d1;
+  --atlas-separator: rgb(185 217 235 / 19%);
+}
+@media screen {
+  .atlas-glass {
+    color: var(--atlas-text);
+    border: 1px solid var(--glass-rim);
+    background: var(--glass-ink);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px .5px rgb(255 255 255 / 20%), inset 0 -1px .5px rgb(185 217 235 / 9%), 0 4px 18px rgb(3 12 22 / 17%);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .atlas-glass { background: #182939 !important; border-color: #73889b; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+  @media (forced-colors: active) {
+    .atlas-glass { background: Canvas !important; color: CanvasText; border: 1px solid CanvasText; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+}
+</style>
+  
+  
+  
+<style>:root{color-scheme:light dark;font:400 clamp(16px,calc(12px + .37vw),24px)/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172027;background:#0d1723;--edge: clamp(12px, 1.5vw, 42px);--left: max(var(--edge), env(safe-area-inset-left));--right: max(var(--edge), env(safe-area-inset-right));--top: max(var(--edge), env(safe-area-inset-top));--bottom: max(var(--edge), env(safe-area-inset-bottom));--fly-height: clamp(58px, 3.35rem, 84px)}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;-webkit-font-smoothing:antialiased}#world{position:relative;height:100vh;height:100dvh;overflow:hidden}#scene{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}#scene:active{cursor:grabbing}button,a,select,summary{-webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button:disabled,select:disabled{cursor:default;opacity:.65}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #11649b;outline-offset:3px}svg{display:block}.glass{color-scheme:light;color:#111a21;border:1px solid rgb(255 255 255 / 58%);background:var(--glass-light);background-clip:padding-box;box-shadow:inset 0 1px 1px #ffffffc7,inset 0 -1px 1px #ffffff3d,0 1px 3px #0a131929,0 6px 23px -9px #0c151c57;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.nav-card{position:absolute;top:var(--top);left:var(--left);width:clamp(18.75rem,20.4vw,22rem);padding:.65rem 1rem .64rem .56rem;border-radius:1.48rem}.place-row{display:flex;align-items:center;gap:.26rem}.back{flex:none;width:2.35rem;min-height:2.45rem;display:grid;place-items:center;border-radius:50%}.back svg{width:1.16rem;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.back:hover{background:#ffffff52}.nav-card h1{margin:0;font-size:1.19rem;font-weight:620;letter-spacing:-.035em;line-height:1.15;text-wrap:balance}.destination-row{display:grid;grid-template-columns:auto minmax(0,1fr) .8rem;align-items:center;gap:.55rem;position:relative;min-height:2.3rem;margin:.23rem .08rem 0 2.6rem;padding-top:.24rem;border-top:1px solid rgb(31 43 49 / 17%)}#destination-prefix{font-size:.8rem;color:#35434d}.destination-row select{width:100%;min-width:0;height:100%;appearance:none;background:transparent;border:0;padding:0;outline-offset:1px;font-size:.91rem;font-weight:530;letter-spacing:-.018em;text-overflow:ellipsis}.change-destination{display:none}.destination-row[data-arrived] .change-destination{display:block;grid-column:1 / 3;grid-row:1;font-size:.91rem;font-weight:530;color:#283b4a}.destination-row[data-arrived] #destination-prefix{display:none}.destination-row[data-arrived] select{grid-column:1 / -1;opacity:0}.destination-row[data-arrived]:has(select:focus-visible){outline:3px solid #11649b;outline-offset:2px;border-radius:.25rem}.destination-row select option,#photo-choice option{background:#f4f6f7;color:#13212b}.destination-row svg{width:.8rem;fill:none;stroke:#344754;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.destination-row select{grid-column:2 / 4;grid-row:1;padding-right:1.15rem}.destination-row svg{grid-column:3;grid-row:1}#help-toggle{position:absolute;top:var(--top);right:var(--right);display:flex;align-items:center;gap:.48rem;width:max(44px,2.55rem);justify-content:center;padding:0;min-height:max(44px,2.55rem);border-radius:4rem;font-size:.87rem;font-weight:560}#help-toggle svg{width:1.23rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#help{position:absolute;top:calc(var(--top) + max(44px,2.55rem) + 10px);right:var(--right);z-index:5;width:min(20rem,calc(100vw - 2 * var(--edge)));max-height:calc(100dvh - 7rem);overflow:auto;padding:1rem 1.12rem;border-radius:1.25rem;background-color:#e4f1f961;font-size:.88rem}#help header,.option-row,.photo-tools{display:flex;align-items:center;justify-content:space-between;gap:.65rem}#help h2{margin:0;font-size:1.14rem;letter-spacing:-.025em}#help-close{border:none;border-radius:50%;background:#16273414;width:2.15rem;height:2.15rem;font-size:1.28rem}.option-row{margin-top:.7rem}#route-toggle,#photo-open,.photo-tools button{border:1px solid rgb(28 43 51 / 19%);border-radius:.65rem;padding:.38rem .75rem;min-height:2.25rem;background:#ffffff5c;font-weight:550}#route-toggle[aria-pressed=true]{background:#204451;color:#fff}#help p{margin:.72rem 0}#help #guidance{color:#3b4c57}#photo-open{width:100%;display:flex;justify-content:space-between;align-items:center}#help details{padding-top:.63rem;margin-top:.65rem;border-top:1px solid rgb(31 43 49 / 17%)}#help summary{font-weight:560}kbd{font:inherit;font-size:.86em;border:1px solid #83919a;border-radius:.2em;padding:0 .22em}.key-guide{margin:.85rem 0}.key-guide div{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin:.45rem 0}.key-guide dd{margin:0}.keys-touch{display:none}#fly-dock{position:absolute;inset-inline:0;bottom:var(--bottom);margin-inline:auto;z-index:2;width:max-content;max-width:calc(100% - 2 * var(--edge))}#fly-route{display:flex;align-items:center;justify-content:center;gap:.66rem;width:100%;min-height:var(--fly-height);border-radius:99px;padding:.5rem 1.45rem .5rem 1.18rem;color:#f9fcff;border-color:#eef8ff7d;background:var(--glass-ink);font-size:1.08rem;font-weight:590;line-height:1.15;letter-spacing:-.027em;text-shadow:0 1px 2px rgb(7 13 17 / 28%)}.hd-feedback{position:relative;height:20px;margin-inline:1.5rem;text-align:center;pointer-events:none}#hd-progress{position:absolute;top:2px;left:0;width:100%;height:3px;border:0;border-radius:3px;overflow:hidden;appearance:none;background:#264052;color:#b9d9eb}#hd-progress::-webkit-progress-bar{background:#264052}#hd-progress::-webkit-progress-value{background:#b9d9eb;transition:width .15s linear}#hd-progress::-moz-progress-bar{background:#b9d9eb}#hd-progress:indeterminate{background:linear-gradient(95deg,#355263 20%,#b9d9eb,#355263 80%) 0 0/220% 100%;animation:hd-wait 1.3s linear infinite}#hd-progress:indeterminate::-webkit-progress-bar{background:transparent}@keyframes hd-wait{to{background-position:-180% 0}}#hd-status{position:relative;top:4px;display:inline-block;padding:0 .48em;border-radius:1em;color:#f4fbff;background:#142638bf;font-size:clamp(11px,.63rem,15px);line-height:1.3;font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){#hd-progress:indeterminate{animation:none}}#fly-route:hover{border-color:#ffffffdb}#fly-route:active{scale:.986}.fly-icon{flex:none;width:1.45rem;height:1.45rem;fill:currentColor}.fly-icon .stop,.fly-icon .progress-ring,#fly-route[data-active] .play{display:none}#fly-route[data-active] .stop,#fly-route[data-active] .progress-ring{display:block}.progress-ring{fill:none;stroke:#c5e7f8;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--remaining,100);transform-origin:center;transform:rotate(-90deg)}#fly-clock{color:#d3e4ee;font-size:.86rem;font-weight:490;font-variant-numeric:tabular-nums}#fly-clock:empty{display:none}.map-card,#touch-pad{position:absolute;border-radius:19px}.map-card{right:var(--right);bottom:var(--bottom);overflow:hidden;background:var(--glass-ink)}.map-card button{width:max(170px,10.25rem);height:max(142px,8.55rem);padding:0;display:block;color:#fff;background:none;border:none;position:relative}.map-card canvas{display:block;width:100%;height:100%}.map-card.expanded button{width:min(450px,calc(100vw - 2 * var(--edge)));height:min(420px,55dvh)}#map-caption{position:absolute;left:10px;bottom:6px;font-size:.69rem;color:#ebf4fa;text-shadow:0 1px 4px #000}#touch-pad{display:none;touch-action:none}#notice{position:absolute;bottom:calc(var(--bottom) + var(--fly-height) + 12px);left:50%;transform:translate(-50%);background:#182834ef;color:#fff;padding:.6rem .85rem;max-width:85vw;border-radius:.7rem;font-size:.85rem}#photo{border:1px solid #8397a5;border-radius:16px;background:#152331;color:#fff;max-width:min(91vw,1000px);padding:.8rem}#photo::backdrop{background:#07101acc}#photo figure{margin:.7rem 0 0}#field-photo{display:block;object-fit:contain;max-height:73dvh;width:100%}#photo-caption{margin-top:.45rem;font-size:.87rem;color:#e3edf3}.photo-tools select{min-width:0;max-width:75%;color:#fff;background:#253a48;border:1px solid #657e8c;border-radius:.5rem;padding:.35rem}.photo-tools button{color:#fff;background:#314653}@media(pointer:coarse){.keys-touch{display:block}.keys-desktop{display:none}#touch-pad{display:grid;place-items:center;width:106px;height:106px;left:var(--left);bottom:var(--bottom);border-radius:50%;user-select:none}#thumb{border-radius:50%;width:40px;height:40px;background:#b9d9eb85;border:1px solid #ecf7ff9e}.map-card button{width:120px;height:105px}}@media(max-width:640px){.nav-card{width:min(19rem,calc(100% - 2 * var(--edge) - 56px));padding:.44rem .78rem .42rem .32rem}.nav-card h1{font-size:1.07rem}#help-toggle{width:44px;justify-content:center;padding:0;font-size:0;gap:0}#help-toggle svg{width:20px}.map-card,#touch-pad{bottom:calc(var(--bottom) + var(--fly-height) + 34px)}.map-card.expanded{z-index:3}.map-card.expanded button{height:min(52dvh,calc(100dvh - 12rem))}#fly-route{font-size:1.04rem}}@media(max-width:380px){.destination-row{margin-left:.55rem}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass,#help{background:#eef2f5!important;color:#13232d;box-shadow:none;border-color:#67747d;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#fly-route{background:#1d3444!important;color:#fff}}@media(forced-colors:active){.glass,#help,#fly-route{background:Canvas!important;color:CanvasText;border:1px solid ButtonText;box-shadow:none;backdrop-filter:none!important}.fly-icon{fill:ButtonText}}button.route-planner-trigger{width:calc(100% - 2.68rem);padding-inline:0;border:0;border-top:1px solid rgb(35 69 89 / 20%);border-radius:0;background:transparent;text-align:left}#route-summary{grid-column:2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.91rem;font-weight:530}#destination-row[data-arrived] #route-summary{display:none}#trip-planner{color-scheme:light;width:min(31rem,calc(100vw - 2rem));max-width:100vw;max-height:min(85dvh,42rem);padding:1rem 1.15rem;color:#13242d;overflow:auto;scrollbar-width:thin;border-radius:1.3rem;background:linear-gradient(148deg,#e2f1f9c4,#c8e1f0bd)}#trip-planner::backdrop{background:#0d172342}.trip-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 .76rem}.trip-heading h2{font-size:1.27rem;letter-spacing:-.035em;font-weight:580;margin:0}.trip-heading button,.trip-substitute{background:#264a6117;border:1px solid rgb(50 84 103 / 22%);border-radius:1em;min-height:40px;padding:.32em .9em;font-size:.91rem}.trip-fields{padding:.15rem .65rem;background:#f8fcff61;border:1px solid rgb(55 83 102 / 20%);border-radius:.82rem}.trip-fields label{display:grid;grid-template-columns:2.85rem 1fr;align-items:center}.trip-fields label+label{border-top:1px solid rgb(55 83 102 / 17%)}.trip-fields label span{color:#3e5360;font-size:.8rem}.trip-fields input{font:inherit;font-size:max(16px,.96rem);color:inherit;background:none;border:0;min-width:0;min-height:46px;width:100%;padding:.35em 0;border-radius:.35em}.trip-fields input:focus-visible{outline-offset:1px;outline:2px solid #306482}#trip-results{margin:.55rem 0 0;padding:0;max-height:min(44dvh,19rem);overscroll-behavior:contain;overflow:auto;list-style:none}.trip-result,.trip-preset{border:0;border-bottom:1px solid rgb(55 83 102 / 15%);background:transparent;text-align:left;width:100%;padding:.58rem .24rem;display:flex;align-items:center;gap:.48rem;min-height:44px;cursor:pointer;font-size:.92rem;color:inherit}.trip-result.is-active,.trip-result:hover,.trip-preset:hover{background:#f2faff8f}.trip-result small,.trip-preset small{font-size:.71rem;color:#3e5360;margin-left:auto}#trip-presets h3{margin:1rem .2rem .15rem;font-weight:520;font-size:.8rem;color:#354c58}#trip-status,#trip-directory p{font-size:.87rem;margin:.7rem .2rem}#trip-directory{margin:1rem 0 .2rem}#trip-directory h3{font-size:1rem;margin:0}#trip-directory a{display:inline-flex;align-items:center;text-decoration:underline;padding:.45rem;font-size:.83rem}.trip-arrow{color:#415863}.trip-preset span:first-child{font-weight:550}@media(max-width:520px){#world:has(#trip-planner[open])>:is(.nav-card,#help-toggle){visibility:hidden}#trip-planner{width:calc(100vw - 1.3rem);max-height:88dvh;padding:.85rem}.trip-preset{display:grid;grid-template-columns:1fr auto 1fr;font-size:.86rem}.trip-preset small{grid-column:1 / 4;margin-left:0}}@media(max-width:380px){button.route-planner-trigger{width:calc(100% - .65rem)}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#trip-planner{background:#e4eff6;backdrop-filter:none!important}}
+
+  #gate-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.85rem;pointer-events:none;background:#0d1723;color:#e4eff5;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;z-index:8}
+  #gate-load progress{width:11rem;height:4px;accent-color:#b9d9eb}
+  #gate-retry{pointer-events:auto;background:white;color:#0d1723;border:0;padding:.55em 1em;border-radius:2em}
+  #gate-load a{pointer-events:auto;color:#c4ddef;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+  </style><script>document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement)||!img.src||img.src.startsWith('data:'))return;
+ const base=new URL('./',document.baseURI);
+ const url=img.src;
+ if(!url.startsWith(base.href))return;
+ if(!img.dataset.retried){
+  img.dataset.retried='1';
+  img.src=url+(url.includes('?')?'&':'?')+'retry=1';
+ }else img.src='https://raw.githubusercontent.com/Cisanotheraccount/Cisanotheraccount.github.io/02ebd6ac21fb72cf8c34515967e4e60e4a5fdbc8/gate-to-studio/'+url.slice(base.href.length).split('?')[0];
+},true);</script></head>
+<body>
+  <main id="world" aria-label="Continuous campus and Avery Hall walking environment">
+    <canvas id="scene" tabindex="0" aria-label="Free walk. Use W A S D or arrow keys to walk. Drag to look around."></canvas>
+
+    <section class="glass nav-card" data-atlas-glass aria-label="Wayfinding">
+      <div class="place-row">
+        <a class="back" href="./atlas.html" aria-label="Back to the Columbia Campus Atlas" title="Back to the Campus Atlas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 5.5-6.5 6.5 6.5 6.5"/></svg>
+        </a>
+        <h1 id="place">Campus Atlas</h1>
+      </div>
+      <button class="destination-row route-planner-trigger" id="destination-row" aria-haspopup="dialog" aria-controls="trip-planner" aria-label="Choose start and destination" disabled>
+        <span id="destination-prefix">To</span>
+        <span id="route-summary">Avery studio · Floor 6</span>
+        <span class="change-destination">Change route</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4"/></svg>
+      </button>
+    </section>
+
+    <dialog id="trip-planner" class="glass" data-atlas-glass aria-labelledby="trip-title">
+      <form method="dialog" class="trip-heading"><h2 id="trip-title">Route</h2><button class="trip-done" type="submit" autofocus>Done</button></form>
+      <div class="trip-fields">
+        <label><span>From</span><input id="trip-from" type="search" placeholder="Starting point" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
+        <label><span>To</span><input id="trip-to" type="search" placeholder="Place or room" role="combobox" aria-controls="trip-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></label>
+      </div>
+      <ul id="trip-results" role="listbox" aria-label="Matching places" hidden></ul>
+      <div id="trip-directory" hidden></div>
+      <p id="trip-status" role="status" aria-live="polite" hidden></p>
+      <section id="trip-presets" aria-label="Suggested routes"><h3>Suggestions</h3><div id="trip-options"></div></section>
+    </dialog>
+
+    <button class="glass" data-atlas-glass id="help-toggle" aria-controls="help" aria-expanded="false" aria-label="Controls" title="Controls">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5m5 0H21M3 17h9.5m5 0H21"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    </button>
+    <section id="help" class="glass" data-atlas-glass aria-label="Walking controls" hidden>
+      <header><h2>Controls</h2><button id="help-close" aria-label="Close controls">×</button></header>
+      <div class="option-row">
+        <span>Route line</span>
+        <button id="route-toggle" aria-pressed="true" aria-label="Show directions" disabled>On</button>
+      </div>
+      <p id="guidance"></p>
+      <button id="photo-open" hidden>Photos <span aria-hidden="true">↗</span></button>
+      <dl class="keys-desktop key-guide">
+        <div><dt>Walk</dt><dd><kbd>WASD</kbd> / <kbd aria-label="Arrow keys">↑←↓→</kbd></dd></div>
+        <div><dt>Look</dt><dd>Drag / <kbd>J</kbd> <kbd>L</kbd></dd></div>
+        <div><dt>Faster</dt><dd><kbd>Shift</kbd></dd></div>
+        <div><dt>Stop flight</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+      <p class="keys-touch">Pad to walk · Drag to look</p>
+      <details><summary>Sources</summary><p id="surface">Loading the campus…</p><p>Scans by Ci Song. Map © OpenStreetMap contributors. Subway entrances: MTA.</p></details>
+    </section>
+
+    <div id="fly-dock">
+    <button id="fly-route" class="glass" data-atlas-glass type="button" disabled>
+      <svg class="fly-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="progress-ring" cx="16" cy="16" r="13" pathLength="100"/>
+        <path class="play" d="M9 6.5c0-1.1 1.15-1.74 2.1-1.18l15 9.5c.93.58.93 1.78 0 2.36l-15 9.5C10.15 27.24 9 26.6 9 25.5z"/>
+        <rect class="stop" x="11.2" y="11.2" width="9.6" height="9.6" rx="2"/>
+      </svg>
+      <span id="fly-label">Fly through</span><span id="fly-clock"></span>
+    </button>
+    <div class="hd-feedback"><progress id="hd-progress" max="1" value="0" aria-label="Preparing the high-definition route" hidden></progress><span id="hd-status" role="status" hidden></span></div>
+    </div>
+
+    <div class="atlas-glass map-card" id="map-box">
+      <button id="map-toggle" aria-label="Enlarge local map" aria-expanded="false"><canvas id="minimap" aria-hidden="true"></canvas><span id="map-caption">Local map ↗</span></button>
+    </div>
+    <div id="touch-pad" class="atlas-glass" aria-label="Touch movement pad"><span id="thumb"></span></div>
+    <dialog id="photo" aria-label="Nearby original photographs"><div class="photo-tools"><select id="photo-choice" aria-label="Nearby field photograph"></select><form method="dialog"><button aria-label="Close photograph">Close</button></form></div><figure><img id="field-photo" alt=""><figcaption id="photo-caption"></figcaption></figure></dialog>
+    <div id="notice" role="status" hidden></div>
+  <div id="gate-load"><span role="status" id="gate-label">Opening campus…</span><progress aria-label="Campus download" value="0" max="1"></progress><button id="gate-retry" hidden>Try again</button><a href="./atlas.html">Back to the atlas</a></div></main>
+<script>/*!
+ * liquid-glass.js — Apple-style liquid glass refraction for any element.
+ *
+ * Usage:
+ *   <script src="liquid-glass.js"><\/script>
+ *   const glass = liquidGlass(document.querySelector('.my-card'), { scale: -112 });
+ *
+ * The module owns the SVG filter, displacement map, backdrop-filter wiring,
+ * resize handling, and the frosted-blur fallback for browsers that can't do
+ * SVG-filtered backdrops (Safari, Firefox). Visual dressing (tint, inner
+ * highlight, glare, shadows) stays in your CSS — see GLASS.md for the recipe.
+ *
+ * Technique per https://aave.com/design/building-glass-for-the-web and
+ * https://github.com/rizroze/liquid-glass
+ */
+(function (global) {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  let uid = 0;
+  let svgDefs = null;
+
+  // Chromium can apply SVG filters via backdrop-filter; Safari and Firefox
+  // silently no-op, so they get the frosted fallback instead.
+  const supported = (() => {
+    const ua = navigator.userAgent;
+    const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
+    const isFirefox = /Firefox/.test(ua);
+    if (isSafari || isFirefox) return false;
+    if (!CSS.supports("backdrop-filter", "url(#lg)")) return false;
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 4;
+      c.getContext("2d").getImageData(0, 0, 1, 1);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  })();
+
+  function ensureDefs() {
+    if (svgDefs) return svgDefs;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    // width/height 0 keeps it renderable (display:none would break feImage)
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.position = "absolute";
+    svgDefs = document.createElementNS(SVG_NS, "defs");
+    svg.appendChild(svgDefs);
+    document.body.appendChild(svg);
+    return svgDefs;
+  }
+
+  // Displacement map, gradient-difference method: a red left->right ramp
+  // encodes X displacement, a blue top->bottom ramp encodes Y ("difference"
+  // keeps both since the channels are disjoint). A blurred, inset 50%-gray
+  // rounded rect neutralizes the interior, confining the refraction bulge to
+  // an edge band whose curvature is set by the blur radius.
+  function makeMap(w, h, radius, border, mapBlur) {
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+
+    const gx = ctx.createLinearGradient(0, 0, w, 0);
+    gx.addColorStop(0, "rgb(0,0,0)");
+    gx.addColorStop(1, "rgb(255,0,0)");
+    ctx.fillStyle = gx;
+    ctx.fillRect(0, 0, w, h);
+
+    const gy = ctx.createLinearGradient(0, 0, 0, h);
+    gy.addColorStop(0, "rgb(0,0,0)");
+    gy.addColorStop(1, "rgb(0,0,255)");
+    ctx.globalCompositeOperation = "difference";
+    ctx.fillStyle = gy;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.globalCompositeOperation = "source-over";
+    const inset = border * Math.min(w, h);
+    ctx.filter = "blur(" + mapBlur + "px)";
+    ctx.fillStyle = "rgba(128,128,128,0.93)";
+    ctx.beginPath();
+    ctx.roundRect(inset, inset, w - inset * 2, h - inset * 2,
+                  Math.max(radius - inset, 2));
+    ctx.fill();
+    ctx.filter = "none";
+    return canvas.toDataURL();
+  }
+
+  // Three displacement passes at staggered scales (R strongest), channels
+  // isolated with feColorMatrix and recombined with screen blends — the
+  // faint prism fringe at the rim.
+  function buildFilter(id, scales) {
+    const filter = document.createElementNS(SVG_NS, "filter");
+    filter.setAttribute("id", id);
+    filter.setAttribute("x", "0");
+    filter.setAttribute("y", "0");
+    filter.setAttribute("width", "100%");
+    filter.setAttribute("height", "100%");
+    // Load-bearing: filters default to linearRGB, which re-maps the map's
+    // neutral gray 128 to ~0.216 and injects a constant phantom displacement.
+    filter.setAttribute("color-interpolation-filters", "sRGB");
+
+    const feImage = document.createElementNS(SVG_NS, "feImage");
+    feImage.setAttribute("x", "0");
+    feImage.setAttribute("y", "0");
+    feImage.setAttribute("result", "map");
+    feImage.setAttribute("preserveAspectRatio", "none");
+    filter.appendChild(feImage);
+
+    const keep = [
+      "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",
+      "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0",
+      "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0",
+    ];
+    const channels = [];
+    for (let i = 0; i < 3; i++) {
+      const disp = document.createElementNS(SVG_NS, "feDisplacementMap");
+      disp.setAttribute("in", "SourceGraphic");
+      disp.setAttribute("in2", "map");
+      disp.setAttribute("scale", scales[i]);
+      disp.setAttribute("xChannelSelector", "R");
+      disp.setAttribute("yChannelSelector", "B");
+      disp.setAttribute("result", "d" + i);
+      filter.appendChild(disp);
+
+      const cm = document.createElementNS(SVG_NS, "feColorMatrix");
+      cm.setAttribute("in", "d" + i);
+      cm.setAttribute("type", "matrix");
+      cm.setAttribute("values", keep[i]);
+      cm.setAttribute("result", "c" + i);
+      filter.appendChild(cm);
+      channels.push("c" + i);
+    }
+
+    const blend1 = document.createElementNS(SVG_NS, "feBlend");
+    blend1.setAttribute("in", channels[0]);
+    blend1.setAttribute("in2", channels[1]);
+    blend1.setAttribute("mode", "screen");
+    blend1.setAttribute("result", "c01");
+    filter.appendChild(blend1);
+
+    const blend2 = document.createElementNS(SVG_NS, "feBlend");
+    blend2.setAttribute("in", "c01");
+    blend2.setAttribute("in2", channels[2]);
+    blend2.setAttribute("mode", "screen");
+    filter.appendChild(blend2);
+
+    ensureDefs().appendChild(filter);
+    return { filter, feImage };
+  }
+
+  function resolveRadius(el, w, h, override) {
+    if (override != null) return override;
+    const raw = getComputedStyle(el).borderTopLeftRadius || "0px";
+    const v = parseFloat(raw) || 0;
+    return raw.trim().endsWith("%") ? (v / 100) * Math.min(w, h) : v;
+  }
+
+  /**
+   * Apply liquid glass to an element.
+   *
+   * @param {Element} el
+   * @param {Object} [opts]
+   * @param {number} [opts.scale=-112]     Displacement strength (negative = magnifying bulge).
+   * @param {number} [opts.chroma=6]       Per-channel scale stagger; 0 disables the prism fringe.
+   * @param {number} [opts.border=0.07]    Neutral inset as a fraction of the smaller side.
+   * @param {number} [opts.mapBlur=12]     Edge-curvature softness (px) of the map's gray inset.
+   * @param {number} [opts.blur=3]         Backdrop blur (px) behind the glass interior.
+   * @param {number} [opts.saturate=1.5]   Backdrop saturation boost.
+   * @param {number} [opts.radius]         Corner radius override (px); default reads border-radius.
+   * @param {number} [opts.fallbackBlur=16] Frosted blur (px) where refraction is unsupported.
+   * @returns {{supported: boolean, refresh: Function, destroy: Function}}
+   */
+  function liquidGlass(el, opts) {
+    const o = Object.assign(
+      { scale: -112, chroma: 6, border: 0.07, mapBlur: 12,
+        blur: 3, saturate: 1.5, radius: null, fallbackBlur: 16 },
+      opts
+    );
+
+    if (!supported) {
+      const frosted = "blur(" + o.fallbackBlur + "px) saturate(" + o.saturate + ")";
+      el.style.backdropFilter = frosted;
+      el.style.webkitBackdropFilter = frosted;
+      el.classList.add("lg-fallback");
+      return { supported: false, refresh: function () {}, destroy: function () {
+        el.style.backdropFilter = "";
+        el.style.webkitBackdropFilter = "";
+        el.classList.remove("lg-fallback");
+      } };
+    }
+
+    const id = "lg-filter-" + (++uid);
+    const scales = [o.scale, o.scale + o.chroma, o.scale + 2 * o.chroma];
+    const parts = buildFilter(id, scales);
+
+    function refresh() {
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      if (!w || !h) return;
+      const radius = resolveRadius(el, w, h, o.radius);
+      parts.feImage.setAttribute("href", makeMap(w, h, radius, o.border, o.mapBlur));
+      parts.feImage.setAttribute("width", w);
+      parts.feImage.setAttribute("height", h);
+    }
+
+    refresh();
+    el.style.backdropFilter =
+      "url(#" + id + ") blur(" + o.blur + "px) saturate(" + o.saturate + ")";
+
+    let timer = null;
+    const ro = new ResizeObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 120);
+    });
+    ro.observe(el);
+
+    return {
+      supported: true,
+      refresh: refresh,
+      destroy: function () {
+        ro.disconnect();
+        clearTimeout(timer);
+        parts.filter.remove();
+        el.style.backdropFilter = "";
+      },
+    };
+  }
+
+  global.liquidGlass = liquidGlass;
+})(window);
+</script>
+<script>(() => {
+  const surfaces = [...document.querySelectorAll('[data-atlas-glass]')];
+  if (typeof window.liquidGlass !== 'function' || !surfaces.length) return;
+
+  const solid = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const effects = new Map();
+  function update(surface) {
+    const {offsetWidth: width, offsetHeight: height} = surface;
+    // Keep the normal CSS material for large panels. Only refract compact controls.
+    const eligible = !solid.matches && width > 0 && height > 0 && width <= 800 && height <= 800;
+    if (eligible && !effects.has(surface)) {
+      effects.set(surface, window.liquidGlass(surface, {
+        scale: -62, chroma: 1.35, mapBlur: 6, blur: 1.5, saturate: 1.12, fallbackBlur: 5,
+      }));
+    } else if (!eligible && effects.has(surface)) {
+      effects.get(surface).destroy();
+      effects.delete(surface);
+    }
+  }
+
+  const sizes = new ResizeObserver(entries => {
+    for (const {target} of entries) update(target);
+  });
+  for (const surface of surfaces) sizes.observe(surface);
+  solid.addEventListener('change', () => surfaces.forEach(update));
+})();
+</script><script type="module">(function(R,g){const{engine:m,route:w,scans:T}=R,k=new URL("./",document.baseURI),B="https://raw.githubusercontent.com/Cisanotheraccount/Cisanotheraccount.github.io/gh-pages/gate-to-studio/",y=[...m,w],A=y.reduce((e,a)=>e+a.length,0),i=document.querySelector("#gate-load progress"),p=document.getElementById("gate-label"),C=document.getElementById("gate-load"),v=new Map,S=(async()=>{try{return await caches.open("gate-studio-start-v1")}catch{return null}})(),l=(e,a)=>{if(!i)return;v.set(e,a);const c=[...v.values()].reduce((d,b)=>d+b,0)/A;i.value=c,p.textContent=c>=1?"Opening campus\u2026":"Loading campus \xB7 "+Math.floor(c*100)+"%"};async function z(e,a){if(a.byteLength!==e.length)return!1;const c=await crypto.subtle.digest("SHA-256",a);return e.sha===Array.from(new Uint8Array(c),d=>d.toString(16).padStart(2,"0")).join("")}async function u(e){const a=new URL(e.file,k).href,c=await S;try{const b=await c?.match(a);if(b){const f=await b.arrayBuffer();if(await z(e,f))return l(e,e.length),f;await c.delete(a)}}catch{}const d=[a,new URL(e.file,B).href,a+"?reload="+Date.now()];for(const b of d){let f;const t=new AbortController,s=()=>{clearTimeout(f),f=setTimeout(()=>t.abort(),1e4)};try{s();const n=await fetch(b,{signal:t.signal,credentials:"omit",priority:g?"high":"low",cache:b===a?"default":"no-store"});if(!n.ok||!n.body)throw Error("Missing file");const h=n.body.getReader(),o=new Uint8Array(e.length);let r=0;for(;;){const{value:E,done:j}=await h.read();if(j)break;s(),o.set(E,r),r+=E.length,l(e,r)}if(r!==e.length||!await z(e,o))throw Error("Incomplete file");try{await c?.put(a,new Response(o))}catch{}return o}catch{t.abort(),l(e,0)}finally{clearTimeout(f)}}throw Error("Failed to load "+e.file)}if(!g){let e=!1;const a=()=>{e||document.hidden||navigator.connection?.saveData||(e=!0,Promise.all(y.map(u)).catch(()=>{}))};for(const c of document.querySelectorAll('a[href*="walk.html"]'))for(const d of["pointerenter","focus","touchstart"])c.addEventListener(d,a,{once:!0,passive:!0});if(!/2g/.test(navigator.connection?.effectiveType||"")){const c=document.querySelector(".hero-image");c&&!c.complete?c.addEventListener("load",a,{once:!0}):a()}return}const L=e=>new Response(new Blob(e).stream().pipeThrough(new DecompressionStream("gzip")));function U(e){console.error("Campus startup",e),i.hidden=!0,p.textContent="The campus could not open.";const a=document.getElementById("gate-retry");a.hidden=!1,a.onclick=()=>location.reload()}window.addEventListener("gate-failed",e=>U(e.detail),{once:!0}),window.addEventListener("gate-ready",()=>{requestAnimationFrame(()=>{C.remove(),delete globalThis.__gateFiles})},{once:!0});async function I(){const[e,a]=await Promise.all([Promise.all(m.map(u)),u(w)]),[c,d]=await Promise.all([L(e).arrayBuffer(),L([a]).arrayBuffer()]),b=new DataView(d).getUint32(0,!0),f=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,b)));let t=4+b;const s=new Map;for(const[h,o]of f)s.set(h,new Uint8Array(d,t,o)),t+=o;if(t!==d.byteLength)throw Error("Incomplete scene data");globalThis.__gateFiles=s,globalThis.__gateParts=T;const n=URL.createObjectURL(new Blob([c],{type:"text/javascript"}));try{await import(n)}finally{URL.revokeObjectURL(n)}}I().catch(U)})({engine:[{length:245760,sha:"a283655b7435b1a0f17d58451f221fd84a1dc4e5fd28aee5d6ec13883b7b3ff2",file:"boot/a283655b7435b1a0f17d58451f221fd84a1dc4e5fd28aee5d6ec13883b7b3ff2.bin"},{length:245760,sha:"c1ff9b7e21383b873ceb28a71a978b64dc671333f1c53ab887328bd69454eb68",file:"boot/c1ff9b7e21383b873ceb28a71a978b64dc671333f1c53ab887328bd69454eb68.bin"},{length:245760,sha:"fdcfec215adb18675ecc22e253cf972c9729a313fe0b3e8c23cc847b50fb0242",file:"boot/fdcfec215adb18675ecc22e253cf972c9729a313fe0b3e8c23cc847b50fb0242.bin"},{length:245760,sha:"566a1bb5845d8942ae138424e0358009deb3873276dfd80ca689fb84a2a31c46",file:"boot/566a1bb5845d8942ae138424e0358009deb3873276dfd80ca689fb84a2a31c46.bin"},{length:122571,sha:"3105ab3972eaeb4b47f70f2eadcf5830913b750a5ac300d7cf04e38fcb9adb36",file:"boot/3105ab3972eaeb4b47f70f2eadcf5830913b750a5ac300d7cf04e38fcb9adb36.bin"}],route:{length:324896,sha:"e1e954efcfba753bae581d11b4a7694d393240f43ddaa38eb9880ee1d50d2320",file:"boot/e1e954efcfba753bae581d11b4a7694d393240f43ddaa38eb9880ee1d50d2320.bin"},scans:{"./models/Columbia-Outdoor-Main-v2.spz":{size:44996330,step:2097152,hashes:["a32e8d8ed9f1cd71f5f88b2526b5071eecb218092799f18e8aa0e9eb9c42a5bd","2985e9dbc8b71e283be027818c3d6bd8784db2c46579cee1349ce34e01d623ec","b0cadf318009007af52b07a99a73f5eacd0cb80c01042b38b7143b48b60f6035","766a7c0cd504ee3c67ac426bf537afb050e6ceb3860efa72e69386b81a84da37","86370c3c893acea85e59a2b11fdc9bc2f99dccd399a82da5b2070d9442d16683","5404156d70d0e373011c423494e45d4769a7b6e8730e67ef8681b8d5acdc5046","9436ebd07bf8bf3fc10659207962882cedc2b83c8d0d298e39805384fe6a6c96","1195bc0db4e608bb44aae82465581208270fd7d1fab05bd955d16fdfd9cb12c0","e386c340cabd50c23afaada547faaba9db8379bb18a20b905cdd2a3a40b8a7a2","304249c2cfbe5aeaf3b03f0f451b16e1beabaf4985b462110e1540a4ac3b33e3","b7914098bee2eb475f9ec24b2bee00900ec4cd33d20e162599f46de06416476c","ad66b5994d0c991dbd6601f441bd5f93b12734b5cae43fdc6873d7630bce2a51","5d31762098b2f5e72f3a968f34c35575a616fd91a244fe2de7e6514ea1f2a09d","605f3ca555474334987addb81c00d10f0504e32f4d1b4745939eacf3fd6d01b3","ad399be631fe5e10aad1b9c9ae597c7711d3cd193cb00703f913ce88fd8ad7a1","077c895c1df5b57066db4a9da48407de2fa02f31710ea834504d77a56130628e","f68e56295e21b88badf7baac455fc99c5134ea39d55c8aa889868b52d2a289b4","51aae519094f6636826a815b5495c62a326abba61a9a989eef528e5e4a80dbfe","d94ea332951803da1631ceed58bfdbf594506f3931f39d2ea4e4959e2ed6ad8a","2d20d5a1de24bfc1e34fe52353320734e72a8312358fa73ad77fdb2940598e24","3abb7b48e8993dca46f188ddf7b102b2c6f9b3a7e84a5665dc60d67995e2fa8c","49b3d7b2f41ac07b9595c054c326d2a3a924bb9ace79da633fb1ec4cf4f3540e"]},"./models/Columbia-Outdoor-Tail-v2.spz":{size:14201722,step:2097152,hashes:["02958a99dfa531eae6f7fb7dcfa720411d9d7e9a2690da975629575ba6b247a8","1ff02f548a834d52cf9fd3f0b29bba48bf1cf4b7e65ea8d942eddb838b3b0b78","a3b6be11f8eff06727e906639d837e2631b4a1ef94f9cfb7953d179b75af8945","3e0145374efc9ae76e9167dd0e39f6bedff173caf1c152ab511830fb57db193b","605124cb5633860237dd72766ada2e77cbb0c6376da3aa9c9277e260b8a4cd47","2479452365ac5a417ac1b06bb258a775e5f7ee099bfaf3b43b1b8e7c098a8c83","28eb0ad10a6fcc4ba77416cdaea0a4c23887fe3e38ca47669ac3737be151275c"]},"./avery/joined.spz":{size:20954219,step:2097152,hashes:["0c80bffa27d326fdd0a83ecdf8eba68ed4c76faae746ff728afe01ce490e0cba","57722ba4530e087ae68003a8b7dc022e108e181360816859ab5f082214e8dd9b","7df972fd304f9b8d732a558080b8bf072c3addfe29cf3e3ea158e86d51df0292","d5e6c6d6f1ecb1a80de4698c1287187e8ff5d07b74a522c707cef2adbc0c4d3f","55c16771bfd1e03d279edf3015c8bb8c24361c79bcb35a8fa323774e92c9366a","77334833c0b18ce67aaa63ab32e624868b0a93dace56f2a7dd18533a1701f666","bf92800227e2725f37fa35131a236c1ec7923ca59904b7b679328744137968bc","e756ffd6bacb18a4b8f2888683f2e58e8eae690aa55bba1b44779beacf5c9a52","3bba58719c90e6df9598d0372b746d35123d0c6a3bff7e4c7cbd454cc93c1392","d6689caefe9a43958e3dc876d42be0cf7b2b628ddbce98830111fff30b2967d4"]},"./studio/scan.spz":{size:63443376,step:2097152,hashes:["f28492496bfb94cc340caaf6d026f84810832bf8a5bd7530faa7227f13dc4af0","c09aebe3218c951ed295aea90159623f3385374ea4c4d79c1d4f8be911e72ece","4c1c351574f35d8c8d87824c90c20fde618e3927292da82da1b4c72b2b555b1b","e80d9c4c41ae484b7a9a1c4ac99dcea96f7627eab7b143e763c0b8bbb3971807","5d228793194c7b4c7c4c9086ec9bef2223dba7b48bcbb0d35381d1dc932cbc82","292d11c104cc046fa840c1cecbda02a082d1e767311fb33725a2251b5e0065a3","848a6a10f4a144c4092143333d7ca9100fc1e617132978af12800f835856c6e1","2406522b681e434bdec13bc376390b636d099e2271b8cdfe9eba62297dace900","1950428e7d762043cf0f1dc9f6d32f2e4c8634887d0982e201d62cc82e119924","d26dc22d9be24342651558fb9c2ede0a5ba6e345a6ab35bf58f02d845924400a","7e7714a278909ff83fb09ab34d584b6ac5a895f533414c5016e94a7b2cf4d3f6","c2ef17ad6146e4cefade027bb88b551a18164d40e4c5c26f7217d42cb59b87da","60513ba3ed65d10c511f21c291ffc29b8ece7814d2dd28f182f43d056d383935","bd32da5bbff3298bf93c535d6a40b267be5712a997f2bc77b4bb272d3f63b93d","c569d5aea04a1f7ddb1bbf107ed039ec7b7e5723cec25d78bd73b6ced18f655e","4cab16684d7164f46a8cd0898438184e341758037a713bee51b722b481d74d7c","c418ec8e359facf5616c3e0022db460558d76607ff1753bc7d17d464d7e7f9ba","82dcd95605d567ff5290a73b86d2f3a006c54f4ff2c19533c521354d2f010ce6","0d06b1ffa09eb01fb2e9a1c0ee18fe960a7a6acbd37d3845ca957a1aae6b9fae","39abb5df175d60f65a8b7b8fe252c46859c4e9c231c9086863896f311f2488e8","2dc3570fc59f1539fd57977f1b01ee6a8753c78d0ce0b0b3a559def48af00171","f5a57f2f3e49b6c2598a870a86a07c2b150d3eb9b73055002c18856006d67c11","a2176811d69da4a1d4fdd72f14accfa6fc882369192009768a5d000bf7dfaedc","358a122446e6376188b9a0d3e08186dfb5fa8653ebf243b0f17e9ce1d6ae7e59","b5b77c32976f1b8dd6a5c9187c1b1b4af967287ad757336851400947ed7a8c14","66615b7157c601f91a2dd7afc17984bf866e9c5246d7e592f896ef29da08bd12","a454aeda085135d200fab659636ecc91c3106322158d5910f18692a315a915e3","3a768890fe81353ecbb57b7ce07db5060210903513b8b54c4392adc9c6416e52","3b4e40d9ed769b8401c07d21dd62f6518c2f6be52d375f5b6089ce21d87e7a37","b70b9f301b647aaa137fe91b0155889c74ef02b2300f8bbdbca9156ffa121756","2534ca5f286dda6de1937522ab552a9bc7323ad27c6fe683d75d1fb2cbb657cf"]},"./models/Columbia-Indoor-v2.spz":{size:3980812,step:2097152,hashes:["50460104373a168812fc346a5a01e8258af7034cc92873a11ddf792f0eb0b5f0","b42e8f13ebaa12206bc650498e4e62fdaa89d2aece88b352154885a79025b93f"]},"./unified-studio027.spz":{size:14135657,step:2097152,hashes:["14a7e4ef0e0f946b2f826dc68e0e151dd0cf38cebf48346c0df4144fd1972628","f1aa28da27c482e02679bc735854f14fe70a2fbca8e14dad4bef282d6a81fde5","07cd335ad7f564f3f8e121e1b96219cbc113a952193252d6fd392892053639c4","4570039f5ef83b2b4819a0a71e885c10d3fb1cf4870a801c880491506d6c79ec","9a5cf5e51e2f6ed8bf5427938b4939605531cfc218cad1348fc2a3e509766142","135b5b99e3a55dfab994e59a4f489de92ac7afe10ac6192847bb76c62a89803c","3ead86ea74a7826318d0421e7c445d1b2d64208080fc4f7ff86db579bd4d5f3e"]}}},!0);
+</script></body>
+</html>

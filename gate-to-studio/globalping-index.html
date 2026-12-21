@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Walk through Columbia University from a subway exit to a sixth-floor studio in Avery Hall. A photographic wayfinding project by Ci Song.">
+  <meta name="color-scheme" content="dark light">
+  <title>Gate to Studio · Columbia Campus Atlas</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #f9f9f5;
+  --ink: #172b38;
+  --blue: #204e65;
+  --muted: #56666c;
+  --line: #cdd4d2;
+  --gutter: clamp(1rem, 4.1vw, 4.25rem);
+  --measure: 92rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; }
+.masthead, .chapter-index, main, .colophon {
+  width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+h1, h2, p, figure, dl, dd { margin: 0; }
+button { font: inherit; }
+a { color: var(--blue); text-underline-offset: .19em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+.masthead { padding: 1.45rem 18rem 1.25rem 0; }
+h1 { font-size: clamp(1.5rem, 2.5vw, 2.35rem); font-weight: 640; line-height: 1.08; letter-spacing: -.052em; }
+.chapter-index {
+  display: flex;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.chapter-index a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: .91rem;
+  font-weight: 520;
+  text-decoration: none;
+}
+.chapter-index a[aria-current] { color: var(--blue); font-weight: 670; }
+.chapter-index a[aria-current]::after {
+  position: absolute;
+  content: "";
+  bottom: -1px;
+  height: 2px;
+  inset-inline: 0;
+  background: currentColor;
+}
+main section { padding-block: clamp(1.4rem, 3vw, 2.75rem) .8rem; }
+.plate-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, .68fr) minmax(0, 1.75fr);
+  grid-template-areas: "heading media" "info media";
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(1.7rem, 3.5vw, 4rem);
+  align-items: start;
+}
+.plate-heading { grid-area: heading; padding-block: .6rem 1.4rem; }
+.eyebrow, .map-count, .room dt { font-size: .81rem; line-height: 1.45; color: var(--muted); font-weight: 570; }
+.eyebrow { margin-bottom: .55rem; }
+h2 { font-size: clamp(2.8rem, 5.2vw, 5.6rem); line-height: 1; letter-spacing: -.065em; font-weight: 570; }
+#campus-name { font-size: clamp(2.4rem, 4.35vw, 4.7rem); }
+#directory[data-campus="map-manhattanville"] #campus-name { font-size: clamp(2.1rem, 3.75vw, 4rem); }
+.campus-switch {
+  display: none;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 1.35rem;
+  padding: 3px;
+  border: 1px solid #c9d1cf;
+  border-radius: 13px;
+  background: #e9ece8;
+}
+.campus-switch button {
+  min-height: 35px;
+  padding: 0 clamp(.45rem, .65vw, .75rem);
+  border: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: .77rem;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.campus-switch button[aria-selected="true"] {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 3px #1d343123;
+}
+.plate-info { grid-area: info; max-width: 27rem; }
+.standfirst { font-size: clamp(1.05rem, 1.47vw, 1.42rem); line-height: 1.4; letter-spacing: -.025em; }
+.note { color: var(--muted); font-size: .93rem; line-height: 1.5; margin: 1.2rem 0 0; }
+.map-count { margin: 1.6rem 0 .6rem; }
+.map-count strong { font: inherit; color: var(--ink); }
+.map-key { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; list-style: none; padding: 0; margin: 0; }
+.map-key li, .distances dt { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); }
+.point, .site { width: .6rem; height: .6rem; flex: none; }
+.point { border-radius: 50%; background: #416d7d; }
+.site { background: white; border: 1.5px solid #315a68; }
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  font-size: .91rem;
+  font-weight: 610;
+  text-decoration-thickness: 1px;
+}
+.evidence-links { display: flex; align-items: flex-start; flex-direction: column; }
+.evidence-links > a + a { display: inline-flex; align-items: center; min-height: 2.4rem; font-size: .85rem; }
+.action-link span { text-decoration: none; font-size: 1.1rem; }
+.campus-media, .route-media, .ground-media, .forecourt-media { grid-area: media; min-width: 0; }
+.campus-media { width: min(100%, max(28rem, calc((100svh - 7.5rem) * 1.2))); justify-self: center; }
+.campus-panel + .campus-panel { margin-top: 1rem; }
+.map-sheet { position: relative; container-type: inline-size; }
+.scan-marker {
+  position: absolute;
+  z-index: 1;
+  left: 59.548%;
+  top: 54.314%;
+  display: grid;
+  place-items: center;
+  width: max(44px, 5cqi);
+  height: max(44px, 5cqi);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.scan-marker::before {
+  content: "";
+  width: max(20px, 4.5cqi);
+  height: max(20px, 4.5cqi);
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #ffffffbb;
+}
+/* Include the printed Avery Hall label in the same link as its mapped point. */
+.scan-marker::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 12.5cqi);
+  top: calc(50% - max(27px, 5.6cqi));
+  width: 25cqi;
+  height: max(44px, 6.5cqi);
+}
+.scan-symbol {
+  position: absolute;
+  top: 55%;
+  left: 59%;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 0 0 1.5px white;
+}
+.scan-symbol svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.scan-tip { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border-radius: 5px; padding: .32rem .5rem; white-space: nowrap; font-size: .74rem; font-weight: 560; color: white; background: var(--ink); }
+.scan-marker:focus-visible .scan-tip, .scan-marker:hover .scan-tip { display: block; }
+.map-sheet img, .route-media img, .ground-media img, .forecourt-media img { display: block; width: 100%; height: auto; }
+.map-sheet::after, .route-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #263f4621;
+}
+.campus-panel figcaption, .ground-media figcaption, .forecourt-media figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  padding-block: .4rem;
+  font-size: .79rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+figcaption span { color: var(--muted); font-weight: 430; }
+.route-media { position: relative; width: min(100%, max(28rem, calc((100svh - 12rem) * 1.36))); justify-self: center; }
+.distances { display: flex; gap: 1.65rem; margin: 1.55rem 0; }
+.distances > div { display: flex; flex-direction: column-reverse; gap: .3rem; }
+.distances dd { font-size: clamp(2.2rem, 3.15vw, 3.4rem); line-height: 1; letter-spacing: -.055em; font-weight: 540; white-space: nowrap; }
+.distances small { font-size: .55em; }
+.line, .dashed { width: 1.05rem; border-top: 3px solid #176682; }
+.dashed { border-top: 2px dashed #555c54; }
+.ground-media {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: .8rem;
+  align-items: start;
+}
+.street-frames { display: grid; gap: .7rem; }
+.ground-media img, .forecourt-media img { border: 1px solid #243b4b21; }
+.room { border-block: 1px solid var(--line); padding: .8rem 0; margin: 1.25rem 0 0; }
+.room dd { font-size: 1.4rem; font-weight: 560; letter-spacing: -.025em; line-height: 1.5; }
+.room dd span { display: block; font-size: .9rem; color: var(--muted); letter-spacing: 0; font-weight: 450; }
+.source-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: 1.35rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.source-line p { max-width: 99ch; }
+.source-line details { flex: 0 0 auto; }
+.source-line details[open] { flex: 1 1 26rem; }
+.source-line summary { cursor: pointer; color: var(--blue); }
+.source-line details p { margin-top: .3rem; }
+.colophon { display: flex; gap: .35rem 1rem; flex-wrap: wrap; padding: 0 0 1.2rem; color: var(--muted); font-size: .76rem; }
+.colophon a { margin-inline-start: auto; }
+#journey .route-cue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45em .65em;
+  max-width: none;
+  font-size: clamp(.86rem, 1.12vw, 1.35rem);
+}
+.route-cue span { display: inline-flex; align-items: center; gap: .35em; }
+.route-cue svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.route-cue-arrow { color: var(--blue); }
+@media screen {
+  .atlas-ready main > section:not([data-active]), .atlas-ready .campus-panel:not([data-current]) { display: none; }
+  .atlas-ready .campus-switch { display: inline-flex; }
+  .atlas-ready .campus-panel figcaption { display: none; }
+  .atlas-ready .campus-panel { margin: 0; }
+}
+@media screen and (min-width: 1050px) {
+  .atlas-bar {
+    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 4.7vw, 5rem);
+    min-height: 4.8rem;
+    padding-right: 15rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead, .chapter-index { width: auto; margin: 0; }
+  .masthead { padding: 0; }
+  .masthead h1 { white-space: nowrap; }
+  .chapter-index { gap: clamp(.85rem, 1.85vw, 2rem); border: 0; }
+  .chapter-index a { min-height: 2.5rem; }
+  .chapter-index a[aria-current]::after { bottom: 0; }
+  main section { padding-top: clamp(1.2rem, 2vw, 1.9rem); }
+  #campus-name { font-size: clamp(2.7rem, 4.45vw, 4.8rem); }
+}
+@media screen and (min-width: 681px) and (max-width: 1049px) {
+  .campus-media { width: min(100%, max(22rem, calc((100svh - 11.5rem) * 1.2))); }
+}
+@media screen and (max-width: 850px) {
+  .plate-layout { grid-template-columns: minmax(14rem, .76fr) minmax(0, 1.2fr); gap: 0 1.5rem; }
+  .campus-switch button { padding-inline: .4rem; }
+  .ground-media { grid-template-columns: 1fr; }
+  .street-frames { grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width: 680px) {
+  .masthead { padding: 4.75rem 0 .65rem; }
+  h1 { font-size: clamp(1.63rem, 6.3vw, 2.15rem); }
+  .chapter-index { justify-content: space-between; gap: .65rem; }
+  .chapter-index a { font-size: .87rem; }
+  main section { padding-top: 1rem; }
+  .plate-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "heading" "media" "info"; gap: 0; }
+  .plate-heading { padding: 0 0 .9rem; }
+  .eyebrow { margin-bottom: .25rem; font-size: .74rem; }
+  h2, #campus-name, #directory[data-campus="map-manhattanville"] #campus-name { font-size: clamp(2.35rem, 8.25vw, 3rem); }
+  h2 br { display: none; }
+  h2 br::after { content: " "; }
+  .campus-switch { margin: .75rem 0 0; }
+  .campus-switch button { min-height: 37px; padding-inline: .75rem; }
+  .campus-media { width: min(100%, max(16rem, calc((100svh - 19.5rem) * 1.2))); }
+  .route-media { width: 100%; }
+  .plate-info { max-width: 39rem; padding-top: .9rem; }
+  .standfirst { font-size: 1.06rem; }
+  .map-count { margin: .85rem 0 .33rem; }
+  .action-link { margin-top: .5rem; }
+  .source-line { flex-wrap: wrap; gap: .35rem; margin-top: .85rem; }
+  .ground-media { grid-template-columns: 1fr; }
+  .street-frames { gap: .6rem; }
+  .colophon { line-height: 1.5; }
+}
+@media (hover: hover) {
+  .chapter-index a:hover, .action-link:hover, .source-line a:hover, .source-line summary:hover { color: #0c344c; }
+  .campus-switch button[aria-selected="false"]:hover { background: #ffffff85; }
+}
+@media (forced-colors: active) {
+  .map-key i { border: 1px solid CanvasText; }
+  .campus-switch button[aria-selected="true"] { outline: 1px solid Highlight; }
+}
+@page { size: letter landscape; margin: .45in .55in; }
+@media print {
+  :root { --paper: white; --ink: #172b38; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body { background: white; }
+  .masthead, main, .colophon { width: 100%; }
+  .masthead { padding: 0 0 .09in; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 22pt; }
+  .chapter-index, .campus-switch, .action-link, .evidence-links, .reader-nav, .colophon, .scan-marker { display: none; }
+  main section { padding: .12in 0 0; break-inside: avoid; }
+  main section + section { break-before: page; }
+  main section + section::before { content: "Columbia Campus Atlas"; display: block; border-bottom: 1px solid var(--line); margin-bottom: .16in; padding-bottom: .06in; font-size: 10pt; font-weight: 620; }
+  .plate-layout { display: grid; grid-template-areas: "heading media" "info media"; grid-template-columns: .7fr 1.2fr; grid-template-rows: auto 1fr; gap: 0 .3in; }
+  .plate-heading { padding: 0 0 .13in; }
+  .eyebrow { font-size: 9pt; }
+  h2 { font-size: 40pt; }
+  .plate-info { max-width: initial; padding: 0; }
+  .standfirst { font-size: 13pt; }
+  .note, .room dd span { font-size: 10pt; margin-top: .13in; }
+  #directory .plate-layout { display: flex; flex-direction: column; gap: .05in; }
+  #directory .plate-heading { padding: 0; }
+  #directory .plate-heading .eyebrow { display: none; }
+  #campus-name { font-size: 0 !important; }
+  #campus-name::after { content: "Upper Manhattan"; font-size: 30pt; }
+  .campus-media { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: .12in; }
+  .campus-panel + .campus-panel { margin: 0; }
+  .campus-panel figcaption { display: block; font-size: 13pt; padding-bottom: .07in; }
+  .campus-panel figcaption span { display: block; font-size: 8pt; }
+  #directory .standfirst, .map-count { display: none; }
+  .map-key { gap: .15in; margin-top: .07in; }
+  .map-key li, .distances dt { font-size: 9pt; }
+  .route-media { width: 100%; }
+  .distances { gap: .22in; margin-block: .2in; }
+  .distances dd { font-size: 27pt; }
+  #ground .plate-layout { grid-template-columns: .64fr 1.42fr; }
+  .ground-media { grid-template-columns: 1.08fr 1fr; gap: .09in; }
+  .street-frames { grid-template-columns: 1fr; gap: .06in; }
+  .ground-media figcaption, .forecourt-media figcaption { font-size: 8pt; }
+  .source-line { display: block; margin-top: .2in; padding-top: .07in; font-size: 8.8pt; }
+  .source-line p { max-width: none; }
+  .source-line details::details-content { display: block; content-visibility: visible; }
+  .source-line summary { display: none; }
+  .source-line details p { margin: .04in 0 0; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+  <style>:root {
+  --columbia-blue: #b9d9eb;
+  --glass-rim: rgb(231 248 255 / 56%);
+  --glass-light: linear-gradient(152deg, rgb(185 217 235 / 22%), rgb(185 217 235 / 14%)), linear-gradient(145deg, rgb(241 248 251 / 57%), rgb(220 237 245 / 45%));
+  --glass-ink: linear-gradient(152deg, rgb(185 217 235 / 17%), rgb(185 217 235 / 10%)), linear-gradient(148deg, rgb(20 40 56 / 65%), rgb(13 23 35 / 70%));
+  --glass-blur: blur(5px) saturate(1.13);
+  --atlas-night: #0d1723;
+  --atlas-text: #f1f5f9;
+  --atlas-secondary: #b3c2d1;
+  --atlas-separator: rgb(185 217 235 / 19%);
+}
+@media screen {
+  .atlas-glass {
+    color: var(--atlas-text);
+    border: 1px solid var(--glass-rim);
+    background: var(--glass-ink);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px .5px rgb(255 255 255 / 20%), inset 0 -1px .5px rgb(185 217 235 / 9%), 0 4px 18px rgb(3 12 22 / 17%);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .atlas-glass { background: #182939 !important; border-color: #73889b; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+  @media (forced-colors: active) {
+    .atlas-glass { background: Canvas !important; color: CanvasText; border: 1px solid CanvasText; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+}
+</style>
+  <style>@font-face {
+  font-family: Inter; src: url('./process-assets/fonts/inter-latin.woff2') format('woff2');
+  font-style: normal; font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk'; src: url('./process-assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-style: normal; font-weight: 300 700; font-display: swap;
+}
+@media screen {
+  :root {
+    color-scheme: dark; --paper: #0d1723; --ink: #eff3f5; --blue: #b9d9eb; --muted: #b4c1ce;
+    --line: rgb(185 217 235 / 22%); --page: clamp(18px, 4.2vw, 104px);
+    --display: 'Space Grotesk', Arial, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  html, body { margin: 0; color: var(--ink); background: var(--paper); }
+  body { -webkit-font-smoothing: antialiased; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(12px, 1.5vw, 30px) var(--page); }
+  .brand { color: var(--ink); font: 500 clamp(.96rem, 1.15vw, 1.28rem)/1.16 var(--display); letter-spacing: -.04em; text-decoration: none; }
+  .site-nav { border-radius: 99px; padding: 3px; display: flex; align-items: center; }
+  .site-nav a { color: inherit; text-decoration: none; border-radius: 99px; padding: 0 .95rem; min-height: 39px; display: inline-flex; align-items: center; justify-content: center; font-size: .87rem; letter-spacing: -.016em; }
+  .site-nav a[aria-current="page"], .site-nav a:hover { background-color: rgb(185 217 235 / 18%); }
+  .site-nav a:focus-visible { outline-offset: -2px; }
+  .begin, .text-link { display: inline-flex; align-items: center; justify-content: center; gap: .8em; min-height: 44px; font-size: clamp(.95rem, 1.05vw, 1.16rem); font-weight: 500; text-decoration: none; }
+  .begin { padding: .48em 1.3em; border: 1px solid var(--blue); border-radius: 100px; background: var(--blue); color: #172837; }
+  .text-link { color: var(--ink); text-decoration: underline; text-underline-offset: .28em; text-decoration-color: #8899a9; }
+  .begin:hover { background: #d4ebf8; }
+  .text-link:hover { color: var(--blue); }
+  :where(a,button,summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .sources-link { color: var(--muted); font-size: .84rem; text-underline-offset: .2em; }
+}
+@media screen and (max-width: 540px) {
+  .site-header { gap: .65rem; }
+  .site-nav a { min-height: 38px; font-size: .82rem; padding-inline: .76rem; }
+  .brand { max-width: 11em; }
+}
+@media (forced-colors: active) {
+  .begin, .site-nav a[aria-current] { border: 1px solid ButtonText; }
+}
+</style>
+  <style>@media screen {
+  body.on-journey .atlas-bar { display: none; }
+  .atlas-bar { min-height: 3.4rem; }
+  .atlas-bar .chapter-index { margin: 0; }
+  .chapter-index a:hover, .source-line a:hover, .action-link:hover, .source-line summary:hover { color: white; }
+  .campus-switch { background: #203142; border-color: #415365; }
+  .campus-switch button[aria-selected="true"] { background: var(--blue); color: #112537; }
+  .campus-switch button[aria-selected="false"]:hover { background: #344b5f; }
+  .scan-symbol { background: #164568; }
+  .scan-marker::before { border-color: #194764; }
+  .scan-tip { background: #14283a; }
+  body.on-journey main { width: auto; max-width: none; }
+  #journey { padding: 0 var(--page); width: 100%; }
+  .journey-intro {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(19rem, .88fr);
+    align-items: end; column-gap: 4vw; padding: clamp(3.6rem, 7vw, 7rem) 0 clamp(1.8rem, 3.6vw, 4.4rem);
+  }
+  #journey-title { color: var(--ink); font: 400 clamp(4.4rem, 8.25vw, 12.5rem)/.95 var(--display); letter-spacing: -.082em; margin-left: -.057em; }
+  .intro-action p { max-width: 29em; color: #d0d9e0; font-size: clamp(1rem, 1.33vw, 1.6rem); line-height: 1.42; letter-spacing: -.028em; text-wrap: pretty; }
+  .intro-links { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; align-items: center; margin-top: .85rem; }
+  .journey-hero { margin: 0; }
+  .hero-image { width: 100%; height: auto; object-fit: cover; object-position: 50% 49%; display: block; }
+  .journey-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; margin: clamp(3.5rem, 8vw, 9rem) 0 clamp(2.7rem, 5vw, 7rem); padding-top: 1.05rem; border-top: 1px solid var(--line); }
+  .journey-note h2 { font: 400 clamp(2.1rem, 3.6vw, 5.1rem)/1.08 var(--display); letter-spacing: -.061em; }
+  .journey-note p { max-width: 44ch; font-size: clamp(1rem, 1.4vw, 1.7rem); line-height: 1.55; letter-spacing: -.025em; color: #d1d9e0; text-wrap: pretty; }
+  .journey-note p + p { margin-top: 1em; }
+  .journey-note .text-link { margin-top: .6rem; }
+  .journey-diptych { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1rem, 2vw, 3rem); }
+  .journey-diptych img { display: block; width: 100%; height: auto; }
+  .journey-diptych figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; color: var(--muted); font-size: clamp(.82rem, 1vw, 1rem); padding-top: .6rem; }
+  .journey-diptych a { color: var(--ink); }
+  .colophon { display: flex; justify-content: flex-end; width: auto; margin: clamp(2.3rem, 4vw, 5rem) var(--page) 0; padding: 1rem 0 1.5rem; border-top: 1px solid var(--line); }
+}
+@media screen and (max-width: 760px) {
+  .journey-intro { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.9rem 0 1.9rem; }
+  #journey-title { font-size: clamp(3.1rem, 10.2vw, 5.8rem); }
+  .intro-action p { max-width: 34ch; }
+  .hero-image { height: clamp(280px, 49svh, 490px); object-position: 55% center; }
+  .journey-note { grid-template-columns: 1fr; gap: 1.15rem; }
+  .journey-diptych { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+@media print {
+  .site-header { font: 600 1.1rem sans-serif; padding-bottom: .12in; }
+  .site-header a { color: inherit; }
+  .site-nav, #journey, .atlas-bar { display: none; }
+}
+</style>
+  <meta name="theme-color" content="#0d1723">
+  
+  
+  
+<link rel="icon" href="data:,"><script>document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement)||!img.src||img.src.startsWith('data:'))return;
+ const base=new URL('./',document.baseURI);
+ const url=img.src;
+ if(!url.startsWith(base.href))return;
+ if(!img.dataset.retried){
+  img.dataset.retried='1';
+  img.src=url+(url.includes('?')?'&':'?')+'retry=1';
+ }else img.src='https://raw.githubusercontent.com/Cisanotheraccount/Cisanotheraccount.github.io/02ebd6ac21fb72cf8c34515967e4e60e4a5fdbc8/gate-to-studio/'+url.slice(base.href.length).split('?')[0];
+},true);</script></head>
+<body class="on-journey">
+  <header class="site-header">
+    <a class="brand" href="./atlas.html" aria-label="Columbia Campus Atlas home">
+      Columbia Campus Atlas
+    </a>
+    <nav class="site-nav atlas-glass" data-atlas-glass aria-label="Project views">
+      <a href="#directory" data-tab="plates">Maps</a>
+      <a href="./field-guide.html">Photographs</a>
+    </nav>
+  </header>
+  <div class="atlas-bar">
+    <nav class="chapter-index" aria-label="Atlas plates">
+      <a href="#directory">Campuses</a><a href="#subway">Subway</a>
+      <a href="#ground">On foot</a><a href="#forecourt">Forecourt</a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="journey" aria-labelledby="journey-title">
+      <div class="journey-intro">
+        <h1 id="journey-title">Gate to Studio</h1>
+        <div class="intro-action">
+          <p class="route-cue"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M8 18l-2 3m10-3 2 3M8 20h8"/><circle cx="8.5" cy="14.5" r=".7"/><circle cx="15.5" cy="14.5" r=".7"/></svg>116 St subway</span><span class="route-cue-arrow" aria-hidden="true">→</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19h5v-4h5v-4h5V7h5"/></svg>Avery studio, 6th floor</span></p>
+          <div class="intro-links"><a class="begin" href="./walk.html">Explore the walk <span aria-hidden="true">→</span></a><a class="text-link" href="./making-of.html">Making of</a></div>
+        </div>
+      </div>
+      <figure class="journey-hero">
+        <img class="hero-image" src="./opening-views/low.jpg" width="1920" height="1080" fetchpriority="high" alt="A bronze urn on Low Plaza stands in front of Low Library’s colonnade.">
+      </figure>
+      <div class="journey-note">
+        <h2>Which door?</h2>
+        <div>
+          <p>My map stopped at Avery Hall. I photographed the doors and stairs to find my way upstairs.</p>
+          <a class="text-link" href="./walk.html?from=studio">Explore the studio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="journey-diptych">
+        <figure><a href="./making-of.html#outside"><img src="./unified-scan-photographs/avery-door-223.jpg" width="880" height="508" loading="lazy" alt="The west doors under Avery’s scaffolding, seen from the outdoor capture."></a><figcaption>West doors <a href="./making-of.html#outside">Fieldwork ↗</a></figcaption></figure>
+        <figure><a href="./making-of.html#first-frame"><img src="./atlas-assets/studio.jpg" width="1480" height="1480" loading="lazy" alt="A central aisle between worktables in the sixth-floor studio."></a><figcaption>Studio <a href="./media/studio-ascent.mp4" aria-label="Play the indoor film, 1 minute 7 seconds"><span aria-hidden="true">▶</span> 1:07</a></figcaption></figure>
+      </div>
+    </section>
+    <section id="directory" aria-labelledby="campus-name">
+      <div class="plate-layout">
+        <div class="plate-heading">
+          <h2 id="campus-name">Morningside</h2>
+          <div class="campus-switch" role="tablist" aria-label="Campus map">
+            <button type="button" role="tab" id="tab-morningside" aria-controls="map-morningside" aria-selected="true">Morningside</button>
+            <button type="button" role="tab" id="tab-manhattanville" aria-controls="map-manhattanville" aria-selected="false" tabindex="-1">Manhattanville</button>
+            <button type="button" role="tab" id="tab-cuimc" aria-controls="map-cuimc" aria-selected="false" tabindex="-1">CUIMC</button>
+          </div>
+        </div>
+        <div class="campus-media">
+          <figure class="campus-panel" id="map-morningside" data-name="Morningside" data-count="70" data-description="Select Avery Hall to enter the building.">
+            <figcaption>Morningside <span>70 locations</span></figcaption>
+            <div class="map-sheet">
+              <img fetchpriority="low" loading="lazy" decoding="async" src="./atlas-assets/morningside.svg" alt="Morningside campus and affiliates, with Avery Hall marked among 70 directory locations. North is up. Scale bar 100 metres." width="420" height="350">
+              <a class="scan-marker" href="./walk.html?from=doorway" aria-label="Enter the Avery Hall 3D scan">
+                <span class="scan-symbol" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m8 1.8 5.6 3.1v6.2L8 14.2l-5.6-3.1V4.9L8 1.8Zm0 6.1 5.6-3M8 7.9v6.3M8 7.9l-5.6-3"/></svg></span>
+                <span class="scan-tip" aria-hidden="true">Enter Avery ↗</span>
+              </a>
+            </div>
+          </figure>
+          <figure class="campus-panel" id="map-manhattanville" data-name="Manhattanville" data-count="9" data-description="Find the Lenfest Center and the Forum along Broadway.">
+            <figcaption>Manhattanville <span>9 locations</span></figcaption>
+            <div class="map-sheet">
+              <img fetchpriority="low" loading="lazy" decoding="async" src="./atlas-assets/manhattanville.svg" alt="Nine Manhattanville directory points. The Lenfest Center and the Forum are near one another. International House is farther south. North is up. Scale bar 100 metres." width="420" height="350">
+            </div>
+          </figure>
+          <figure class="campus-panel" id="map-cuimc" data-name="CUIMC" data-count="5" data-description="Columbia University Irving Medical Center.">
+            <figcaption>CUIMC <span>5 locations</span></figcaption>
+            <div class="map-sheet">
+              <img fetchpriority="low" loading="lazy" decoding="async" src="./atlas-assets/cuimc.svg" alt="Five directory locations at Columbia University Irving Medical Center. North is up. Scale bar 100 metres." width="420" height="350">
+            </div>
+          </figure>
+        </div>
+        <div class="plate-info">
+          <p class="standfirst" id="campus-description">Select Avery Hall to enter the building.</p>
+          <p class="map-count"><strong id="campus-count">70</strong> locations</p>
+          <ul class="map-key" aria-label="Campus map legend">
+            <li><i class="point"></i>Building</li>
+            <li><i class="site"></i>Institution site</li>
+          </ul>
+          <a class="action-link" id="campus-directory" href="./campus/full-page-map.html#campus=Morningside">Campus directory <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <footer class="source-line">
+        <p>University directories · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+        <a href="./atlas-assets/sources.txt">Source notes</a>
+      </footer>
+    </section>
+
+    <section id="subway" aria-labelledby="subway-title">
+      <div class="plate-layout">
+        <div class="plate-heading">
+          <p class="eyebrow">116 St · Broadway</p>
+          <h2 id="subway-title">Subway to <br>Pupin Hall</h2>
+        </div>
+        <figure class="route-media">
+          <img fetchpriority="low" loading="lazy" decoding="async" src="./atlas-assets/pupin-route.svg" alt="The modeled walk turns off Broadway toward Pupin. A dashed line connects the same endpoints directly. Avery is marked separately. North arrow and 50-metre scale included." width="740" height="545">
+        </figure>
+        <div class="plate-info">
+          <p class="standfirst">Modeled distance from the subway exit to the path near Pupin.</p>
+          <dl class="distances"><div><dt><i class="line"></i>On foot</dt><dd>312 <small>m</small></dd></div><div><dt><i class="dashed"></i>Straight line</dt><dd>271 <small>m</small></dd></div></dl>
+        </div>
+      </div>
+      <footer class="source-line"><p>Ci Song, <i>Subway to Campus</i> · <a href="https://data.ny.gov/Transportation/MTA-Subway-Entrances-and-Exits-2024/i9wp-a4ja/about_data">MTA exits</a>. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+      </footer>
+    </section>
+
+    <section id="ground" aria-labelledby="ground-title">
+      <div class="plate-layout">
+        <div class="plate-heading"><h2 id="ground-title">Around <br>Low Library</h2></div>
+        <div class="ground-media">
+          <figure class="overhead"><img fetchpriority="low" loading="lazy" decoding="async" src="./atlas-assets/avery-overhead.png" alt="The full original Google satellite plate showing Avery Hall from above with its imagery credit." width="1280" height="1280"><figcaption>Avery from above</figcaption></figure>
+          <div class="street-frames">
+            <figure><img fetchpriority="low" loading="lazy" decoding="async" src="./opening-views/low.jpg" alt="Stone columns and a pedestal at the upper terrace of Low Library." width="1920" height="1080"><figcaption>Low Plaza</figcaption></figure>
+            <figure><img fetchpriority="low" loading="lazy" decoding="async" src="./opening-views/court.jpg" alt="The black curl sculpture on the lawn between Low Library and Uris Hall." width="1920" height="1080"><figcaption>Low–Uris court</figcaption></figure>
+          </div>
+        </div>
+        <div class="plate-info">
+          <p class="standfirst">Pass the columns. Look for the black sculpture behind Low Library.</p>
+          <a class="action-link" href="./field-guide.html#low">Photographs <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <footer class="source-line"><p>Satellite imagery via Google · Photographs by Ci Song.</p></footer>
+    </section>
+
+    <section id="forecourt" aria-labelledby="forecourt-title">
+      <div class="plate-layout">
+        <div class="plate-heading"><h2 id="forecourt-title">Avery <br>forecourt</h2></div>
+        <figure class="forecourt-media"><img fetchpriority="low" loading="lazy" decoding="async" src="./opening-views/avery.jpg" alt="Scaffolding across Avery’s facade, a lit passage ahead and planting beside the brick path." width="1920" height="1080"><figcaption>Avery from the forecourt</figcaption></figure>
+        <div class="plate-info">
+          <p class="standfirst">Follow the scaffolding to the west doors.</p>
+          <dl class="room"><dt>Upstairs</dt><dd>Sixth-floor studio</dd></dl>
+          <div class="evidence-links"><a class="action-link" href="./walk.html?from=doorway">Enter Avery <span aria-hidden="true">↗</span></a><a href="./field-guide.html#avery">Forecourt panorama</a></div>
+        </div>
+      </div>
+      <footer class="source-line"><p>Photograph by Ci Song. <a href="https://www.arch.columbia.edu/room-reservations">GSAPP rooms</a> · <a href="https://operations.cufo.columbia.edu/content/avery-hall">Avery Hall</a>.</p></footer>
+    </section>
+  </main>
+  <footer class="colophon"><a href="./atlas-assets/sources.txt">Atlas sources</a></footer>
+<script>/*!
+ * liquid-glass.js — Apple-style liquid glass refraction for any element.
+ *
+ * Usage:
+ *   <script src="liquid-glass.js"><\/script>
+ *   const glass = liquidGlass(document.querySelector('.my-card'), { scale: -112 });
+ *
+ * The module owns the SVG filter, displacement map, backdrop-filter wiring,
+ * resize handling, and the frosted-blur fallback for browsers that can't do
+ * SVG-filtered backdrops (Safari, Firefox). Visual dressing (tint, inner
+ * highlight, glare, shadows) stays in your CSS — see GLASS.md for the recipe.
+ *
+ * Technique per https://aave.com/design/building-glass-for-the-web and
+ * https://github.com/rizroze/liquid-glass
+ */
+(function (global) {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  let uid = 0;
+  let svgDefs = null;
+
+  // Chromium can apply SVG filters via backdrop-filter; Safari and Firefox
+  // silently no-op, so they get the frosted fallback instead.
+  const supported = (() => {
+    const ua = navigator.userAgent;
+    const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
+    const isFirefox = /Firefox/.test(ua);
+    if (isSafari || isFirefox) return false;
+    if (!CSS.supports("backdrop-filter", "url(#lg)")) return false;
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 4;
+      c.getContext("2d").getImageData(0, 0, 1, 1);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  })();
+
+  function ensureDefs() {
+    if (svgDefs) return svgDefs;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    // width/height 0 keeps it renderable (display:none would break feImage)
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.position = "absolute";
+    svgDefs = document.createElementNS(SVG_NS, "defs");
+    svg.appendChild(svgDefs);
+    document.body.appendChild(svg);
+    return svgDefs;
+  }
+
+  // Displacement map, gradient-difference method: a red left->right ramp
+  // encodes X displacement, a blue top->bottom ramp encodes Y ("difference"
+  // keeps both since the channels are disjoint). A blurred, inset 50%-gray
+  // rounded rect neutralizes the interior, confining the refraction bulge to
+  // an edge band whose curvature is set by the blur radius.
+  function makeMap(w, h, radius, border, mapBlur) {
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+
+    const gx = ctx.createLinearGradient(0, 0, w, 0);
+    gx.addColorStop(0, "rgb(0,0,0)");
+    gx.addColorStop(1, "rgb(255,0,0)");
+    ctx.fillStyle = gx;
+    ctx.fillRect(0, 0, w, h);
+
+    const gy = ctx.createLinearGradient(0, 0, 0, h);
+    gy.addColorStop(0, "rgb(0,0,0)");
+    gy.addColorStop(1, "rgb(0,0,255)");
+    ctx.globalCompositeOperation = "difference";
+    ctx.fillStyle = gy;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.globalCompositeOperation = "source-over";
+    const inset = border * Math.min(w, h);
+    ctx.filter = "blur(" + mapBlur + "px)";
+    ctx.fillStyle = "rgba(128,128,128,0.93)";
+    ctx.beginPath();
+    ctx.roundRect(inset, inset, w - inset * 2, h - inset * 2,
+                  Math.max(radius - inset, 2));
+    ctx.fill();
+    ctx.filter = "none";
+    return canvas.toDataURL();
+  }
+
+  // Three displacement passes at staggered scales (R strongest), channels
+  // isolated with feColorMatrix and recombined with screen blends — the
+  // faint prism fringe at the rim.
+  function buildFilter(id, scales) {
+    const filter = document.createElementNS(SVG_NS, "filter");
+    filter.setAttribute("id", id);
+    filter.setAttribute("x", "0");
+    filter.setAttribute("y", "0");
+    filter.setAttribute("width", "100%");
+    filter.setAttribute("height", "100%");
+    // Load-bearing: filters default to linearRGB, which re-maps the map's
+    // neutral gray 128 to ~0.216 and injects a constant phantom displacement.
+    filter.setAttribute("color-interpolation-filters", "sRGB");
+
+    const feImage = document.createElementNS(SVG_NS, "feImage");
+    feImage.setAttribute("x", "0");
+    feImage.setAttribute("y", "0");
+    feImage.setAttribute("result", "map");
+    feImage.setAttribute("preserveAspectRatio", "none");
+    filter.appendChild(feImage);
+
+    const keep = [
+      "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",
+      "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0",
+      "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0",
+    ];
+    const channels = [];
+    for (let i = 0; i < 3; i++) {
+      const disp = document.createElementNS(SVG_NS, "feDisplacementMap");
+      disp.setAttribute("in", "SourceGraphic");
+      disp.setAttribute("in2", "map");
+      disp.setAttribute("scale", scales[i]);
+      disp.setAttribute("xChannelSelector", "R");
+      disp.setAttribute("yChannelSelector", "B");
+      disp.setAttribute("result", "d" + i);
+      filter.appendChild(disp);
+
+      const cm = document.createElementNS(SVG_NS, "feColorMatrix");
+      cm.setAttribute("in", "d" + i);
+      cm.setAttribute("type", "matrix");
+      cm.setAttribute("values", keep[i]);
+      cm.setAttribute("result", "c" + i);
+      filter.appendChild(cm);
+      channels.push("c" + i);
+    }
+
+    const blend1 = document.createElementNS(SVG_NS, "feBlend");
+    blend1.setAttribute("in", channels[0]);
+    blend1.setAttribute("in2", channels[1]);
+    blend1.setAttribute("mode", "screen");
+    blend1.setAttribute("result", "c01");
+    filter.appendChild(blend1);
+
+    const blend2 = document.createElementNS(SVG_NS, "feBlend");
+    blend2.setAttribute("in", "c01");
+    blend2.setAttribute("in2", channels[2]);
+    blend2.setAttribute("mode", "screen");
+    filter.appendChild(blend2);
+
+    ensureDefs().appendChild(filter);
+    return { filter, feImage };
+  }
+
+  function resolveRadius(el, w, h, override) {
+    if (override != null) return override;
+    const raw = getComputedStyle(el).borderTopLeftRadius || "0px";
+    const v = parseFloat(raw) || 0;
+    return raw.trim().endsWith("%") ? (v / 100) * Math.min(w, h) : v;
+  }
+
+  /**
+   * Apply liquid glass to an element.
+   *
+   * @param {Element} el
+   * @param {Object} [opts]
+   * @param {number} [opts.scale=-112]     Displacement strength (negative = magnifying bulge).
+   * @param {number} [opts.chroma=6]       Per-channel scale stagger; 0 disables the prism fringe.
+   * @param {number} [opts.border=0.07]    Neutral inset as a fraction of the smaller side.
+   * @param {number} [opts.mapBlur=12]     Edge-curvature softness (px) of the map's gray inset.
+   * @param {number} [opts.blur=3]         Backdrop blur (px) behind the glass interior.
+   * @param {number} [opts.saturate=1.5]   Backdrop saturation boost.
+   * @param {number} [opts.radius]         Corner radius override (px); default reads border-radius.
+   * @param {number} [opts.fallbackBlur=16] Frosted blur (px) where refraction is unsupported.
+   * @returns {{supported: boolean, refresh: Function, destroy: Function}}
+   */
+  function liquidGlass(el, opts) {
+    const o = Object.assign(
+      { scale: -112, chroma: 6, border: 0.07, mapBlur: 12,
+        blur: 3, saturate: 1.5, radius: null, fallbackBlur: 16 },
+      opts
+    );
+
+    if (!supported) {
+      const frosted = "blur(" + o.fallbackBlur + "px) saturate(" + o.saturate + ")";
+      el.style.backdropFilter = frosted;
+      el.style.webkitBackdropFilter = frosted;
+      el.classList.add("lg-fallback");
+      return { supported: false, refresh: function () {}, destroy: function () {
+        el.style.backdropFilter = "";
+        el.style.webkitBackdropFilter = "";
+        el.classList.remove("lg-fallback");
+      } };
+    }
+
+    const id = "lg-filter-" + (++uid);
+    const scales = [o.scale, o.scale + o.chroma, o.scale + 2 * o.chroma];
+    const parts = buildFilter(id, scales);
+
+    function refresh() {
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      if (!w || !h) return;
+      const radius = resolveRadius(el, w, h, o.radius);
+      parts.feImage.setAttribute("href", makeMap(w, h, radius, o.border, o.mapBlur));
+      parts.feImage.setAttribute("width", w);
+      parts.feImage.setAttribute("height", h);
+    }
+
+    refresh();
+    el.style.backdropFilter =
+      "url(#" + id + ") blur(" + o.blur + "px) saturate(" + o.saturate + ")";
+
+    let timer = null;
+    const ro = new ResizeObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 120);
+    });
+    ro.observe(el);
+
+    return {
+      supported: true,
+      refresh: refresh,
+      destroy: function () {
+        ro.disconnect();
+        clearTimeout(timer);
+        parts.filter.remove();
+        el.style.backdropFilter = "";
+      },
+    };
+  }
+
+  global.liquidGlass = liquidGlass;
+})(window);
+</script>
+<script>(() => {
+  const surfaces = [...document.querySelectorAll('[data-atlas-glass]')];
+  if (typeof window.liquidGlass !== 'function' || !surfaces.length) return;
+
+  const solid = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const effects = new Map();
+  function update(surface) {
+    const {offsetWidth: width, offsetHeight: height} = surface;
+    // Keep the normal CSS material for large panels. Only refract compact controls.
+    const eligible = !solid.matches && width > 0 && height > 0 && width <= 800 && height <= 800;
+    if (eligible && !effects.has(surface)) {
+      effects.set(surface, window.liquidGlass(surface, {
+        scale: -62, chroma: 1.35, mapBlur: 6, blur: 1.5, saturate: 1.12, fallbackBlur: 5,
+      }));
+    } else if (!eligible && effects.has(surface)) {
+      effects.get(surface).destroy();
+      effects.delete(surface);
+    }
+  }
+
+  const sizes = new ResizeObserver(entries => {
+    for (const {target} of entries) update(target);
+  });
+  for (const surface of surfaces) sizes.observe(surface);
+  solid.addEventListener('change', () => surfaces.forEach(update));
+})();
+</script>
+<script>(() => {
+  const requested = new URLSearchParams(location.search);
+  const rootEntry = location.pathname.endsWith('/') || location.pathname.endsWith('/index.html');
+  if (rootEntry && (requested.has('from') || requested.has('to'))) {
+    location.replace('./walk.html' + location.search + location.hash);
+    return;
+  }
+  const sections = Array.from(document.querySelectorAll('main > section'));
+  const chapterLinks = Array.from(document.querySelectorAll('.chapter-index a'));
+  const campusTabs = Array.from(document.querySelectorAll('.campus-switch button'));
+  const directory = document.getElementById('directory');
+
+  function showChapter() {
+    const chapter = sections.find(section => '#' + section.id === location.hash) || document.getElementById('journey');
+    const onJourney = chapter.id === 'journey';
+    document.body.classList.toggle('on-journey', onJourney);
+    for (const tab of document.querySelectorAll('.site-nav [data-tab]')) {
+      if (tab.dataset.tab === (onJourney ? 'journey' : 'plates')) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    for (const section of sections) {
+      section.toggleAttribute('data-active', section === chapter);
+    }
+    for (const link of chapterLinks) {
+      if (link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function showCampus(activeTab) {
+    for (const tab of campusTabs) {
+      const selected = tab === activeTab;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.toggleAttribute('data-current', selected);
+      if (!selected) continue;
+      directory.dataset.campus = panel.id;
+      document.getElementById('campus-name').textContent = panel.dataset.name;
+      document.getElementById('campus-description').textContent = panel.dataset.description;
+      document.getElementById('campus-count').textContent = panel.dataset.count;
+      document.getElementById('campus-directory').hash = 'campus=' + panel.dataset.name;
+    }
+  }
+
+  for (const [index, tab] of campusTabs.entries()) {
+    tab.addEventListener('click', () => showCampus(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % campusTabs.length;
+      else if (event.key === 'ArrowLeft') next = (index + campusTabs.length - 1) % campusTabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = campusTabs.length - 1;
+      else return;
+      event.preventDefault();
+      showCampus(campusTabs[next]);
+      campusTabs[next].focus();
+    });
+  }
+
+  showChapter();
+  showCampus(campusTabs[0]);
+  document.documentElement.classList.add('atlas-ready');
+
+  for (const link of [...chapterLinks, ...document.querySelectorAll('.site-nav [data-tab]')]) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showChapter();
+      window.scrollTo(0, 0);
+    });
+  }
+  window.addEventListener('hashchange', showChapter);
+  window.addEventListener('popstate', showChapter);
+
+  const disclosureState = new Map();
+  window.addEventListener('beforeprint', () => {
+    for (const item of document.querySelectorAll('details')) {
+      disclosureState.set(item, item.open);
+      item.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    for (const [item, wasOpen] of disclosureState) item.open = wasOpen;
+    disclosureState.clear();
+  });
+
+})();
+</script><script type="module">(function(k,g){const{engine:w,route:m,scans:B}=k,T=new URL("./",document.baseURI),A="https://raw.githubusercontent.com/Cisanotheraccount/Cisanotheraccount.github.io/gh-pages/gate-to-studio/",y=[...w,m],S=y.reduce((e,t)=>e+t.length,0),d=document.querySelector("#gate-load progress"),p=document.getElementById("gate-label"),C=document.getElementById("gate-load"),v=new Map,I=(async()=>{try{return await caches.open("gate-studio-start-v1")}catch{return null}})(),b=(e,t)=>{if(!d)return;v.set(e,t);const a=[...v.values()].reduce((o,n)=>o+n,0)/S;d.value=a,p.textContent=a>=1?"Opening campus\u2026":"Loading campus \xB7 "+Math.floor(a*100)+"%"};async function L(e,t){if(t.byteLength!==e.length)return!1;const a=await crypto.subtle.digest("SHA-256",t);return e.sha===Array.from(new Uint8Array(a),o=>o.toString(16).padStart(2,"0")).join("")}async function u(e){const t=new URL(e.file,T).href,a=await I;try{const n=await a?.match(t);if(n){const c=await n.arrayBuffer();if(await L(e,c))return b(e,e.length),c;await a.delete(t)}}catch{}const o=[t,new URL(e.file,A).href,t+"?reload="+Date.now()];for(const n of o){let c;const r=new AbortController,f=()=>{clearTimeout(c),c=setTimeout(()=>r.abort(),1e4)};try{f();const i=await fetch(n,{signal:r.signal,credentials:"omit",priority:g?"high":"low",cache:n===t?"default":"no-store"});if(!i.ok||!i.body)throw Error("Missing file");const h=i.body.getReader(),s=new Uint8Array(e.length);let l=0;for(;;){const{value:R,done:j}=await h.read();if(j)break;f(),s.set(R,l),l+=R.length,b(e,l)}if(l!==e.length||!await L(e,s))throw Error("Incomplete file");try{await a?.put(t,new Response(s))}catch{}return s}catch{r.abort(),b(e,0)}finally{clearTimeout(c)}}throw Error("Failed to load "+e.file)}if(!g){let e=!1;const t=()=>{e||document.hidden||navigator.connection?.saveData||(e=!0,Promise.all(y.map(u)).catch(()=>{}))};for(const a of document.querySelectorAll('a[href*="walk.html"]'))for(const o of["pointerenter","focus","touchstart"])a.addEventListener(o,t,{once:!0,passive:!0});if(!/2g/.test(navigator.connection?.effectiveType||"")){const a=document.querySelector(".hero-image");a&&!a.complete?a.addEventListener("load",t,{once:!0}):t()}return}const U=e=>new Response(new Blob(e).stream().pipeThrough(new DecompressionStream("gzip")));function E(e){console.error("Campus startup",e),d.hidden=!0,p.textContent="The campus could not open.";const t=document.getElementById("gate-retry");t.hidden=!1,t.onclick=()=>location.reload()}window.addEventListener("gate-failed",e=>E(e.detail),{once:!0}),window.addEventListener("gate-ready",()=>{requestAnimationFrame(()=>{C.remove(),delete globalThis.__gateFiles})},{once:!0});async function _(){const[e,t]=await Promise.all([Promise.all(w.map(u)),u(m)]),[a,o]=await Promise.all([U(e).arrayBuffer(),U([t]).arrayBuffer()]),n=new DataView(o).getUint32(0,!0),c=JSON.parse(new TextDecoder().decode(new Uint8Array(o,4,n)));let r=4+n;const f=new Map;for(const[h,s]of c)f.set(h,new Uint8Array(o,r,s)),r+=s;if(r!==o.byteLength)throw Error("Incomplete scene data");globalThis.__gateFiles=f,globalThis.__gateParts=B;const i=URL.createObjectURL(new Blob([a],{type:"text/javascript"}));try{await import(i)}finally{URL.revokeObjectURL(i)}}_().catch(E)})({engine:[{length:245760,sha:"a283655b7435b1a0f17d58451f221fd84a1dc4e5fd28aee5d6ec13883b7b3ff2",file:"boot/a283655b7435b1a0f17d58451f221fd84a1dc4e5fd28aee5d6ec13883b7b3ff2.bin"},{length:245760,sha:"c1ff9b7e21383b873ceb28a71a978b64dc671333f1c53ab887328bd69454eb68",file:"boot/c1ff9b7e21383b873ceb28a71a978b64dc671333f1c53ab887328bd69454eb68.bin"},{length:245760,sha:"fdcfec215adb18675ecc22e253cf972c9729a313fe0b3e8c23cc847b50fb0242",file:"boot/fdcfec215adb18675ecc22e253cf972c9729a313fe0b3e8c23cc847b50fb0242.bin"},{length:245760,sha:"566a1bb5845d8942ae138424e0358009deb3873276dfd80ca689fb84a2a31c46",file:"boot/566a1bb5845d8942ae138424e0358009deb3873276dfd80ca689fb84a2a31c46.bin"},{length:122571,sha:"3105ab3972eaeb4b47f70f2eadcf5830913b750a5ac300d7cf04e38fcb9adb36",file:"boot/3105ab3972eaeb4b47f70f2eadcf5830913b750a5ac300d7cf04e38fcb9adb36.bin"}],route:{length:324896,sha:"e1e954efcfba753bae581d11b4a7694d393240f43ddaa38eb9880ee1d50d2320",file:"boot/e1e954efcfba753bae581d11b4a7694d393240f43ddaa38eb9880ee1d50d2320.bin"}},!1);
+</script></body>
+</html>
